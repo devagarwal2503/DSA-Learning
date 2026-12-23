@@ -1,4 +1,4 @@
-﻿# ⛰️ Step 15: Heaps & Priority Queues
+# ⛰️ Step 15: Heaps & Priority Queues
 
 > Min-heap/Max-heap implementations, heapify, Kth largest/smallest, merge K sorted lists, and running median.
 
@@ -6,8 +6,8 @@
 
 ## Navigation & Trackers
 
-- [15.1 Theory & Implementation](./15.1_Theory_Implementation/problems.md)
-- [15.2 FAQs & Hard](./15.2_FAQs/problems.md)
+- [15.01 Theory & Implementation](./15.01_Theory_Implementation/problems.md)
+- [15.02 FAQs & Hard](./15.02_FAQs/problems.md)
 - [Notes & Cheatsheet](./notes.md)
 
 ---

@@ -1,4 +1,4 @@
-﻿# 💰 Step 10: Greedy Algorithms
+# 💰 Step 10: Greedy Algorithms
 
 > Locally optimal choices that lead to globally optimal solutions: intervals, scheduling, and standard interview problems.
 
@@ -6,9 +6,9 @@
 
 ## Navigation & Trackers
 
-- [10.1 Easy Greedy](./10.1_Easy/problems.md)
-- [10.2 Scheduling & Intervals](./10.2_Scheduling_Intervals/problems.md)
-- [10.3 Hard Greedy](./10.3_Hard/problems.md)
+- [10.01 Easy Greedy](./10.01_Easy/problems.md)
+- [10.02 Scheduling & Intervals](./10.02_Scheduling_Intervals/problems.md)
+- [10.03 Hard Greedy](./10.03_Hard/problems.md)
 - [Notes & Cheatsheet](./notes.md)
 
 ---

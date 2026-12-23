@@ -6,11 +6,11 @@
 
 ## Navigation & Trackers
 
-- [7.1 Implementation](./7.1_Implementation/problems.md) *(0 / 5)*
-- [7.2 Subsequence Patterns](./7.2_Subsequence_Patterns/problems.md) *(0 / 4)*
-- [7.3 FAQs (Medium)](./7.3_FAQs_Medium/problems.md) *(0 / 5)*
-- [7.4 Hard](./7.4_Hard/problems.md) *(0 / 1)*
-- [7.5 FAQs (Hard & Backtracking)](./7.5_FAQs_Hard/problems.md) *(0 / 7)*
+- [7.01 Implementation](./7.01_Implementation/problems.md) *(0 / 5)*
+- [7.02 Subsequence Patterns](./7.02_Subsequence_Patterns/problems.md) *(0 / 4)*
+- [7.03 FAQs (Medium)](./7.03_FAQs_Medium/problems.md) *(0 / 5)*
+- [7.04 Hard](./7.04_Hard/problems.md) *(0 / 1)*
+- [7.05 FAQs (Hard & Backtracking)](./7.05_FAQs_Hard/problems.md) *(0 / 7)*
 - [Notes & Cheatsheet](./notes.md)
 
 ---

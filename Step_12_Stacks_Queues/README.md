@@ -1,4 +1,4 @@
-﻿# 🗃️ Step 12: Stacks and Queues
+# 🗃️ Step 12: Stacks and Queues
 
 > Array/LL implementations, infix/prefix/postfix conversions, and monotonic stacks (Next Greater Element, Largest Rectangle).
 
@@ -6,10 +6,10 @@
 
 ## Navigation & Trackers
 
-- [12.1 Implementation](./12.1_Implementation/problems.md)
-- [12.2 Prefix, Infix, Postfix](./12.2_Prefix_Infix_Postfix/problems.md)
-- [12.3 Monotonic Stack](./12.3_Monotonic_Stack/problems.md)
-- [12.4 FAQs](./12.4_FAQs/problems.md)
+- [12.01 Implementation](./12.01_Implementation/problems.md)
+- [12.02 Prefix, Infix, Postfix](./12.02_Prefix_Infix_Postfix/problems.md)
+- [12.03 Monotonic Stack](./12.03_Monotonic_Stack/problems.md)
+- [12.04 FAQs](./12.04_FAQs/problems.md)
 - [Notes & Cheatsheet](./notes.md)
 
 ---

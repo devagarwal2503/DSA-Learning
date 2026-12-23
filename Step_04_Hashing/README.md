@@ -1,4 +1,4 @@
-﻿# 🗂️ Step 4: Hashing Techniques
+# 🗂️ Step 4: Hashing Techniques
 
 > Hash maps, hash sets, collision handling, and frequency counting patterns.
 

@@ -1,4 +1,4 @@
-﻿# 🌳 Step 13: Binary Trees
+# 🌳 Step 13: Binary Trees
 
 > Traversals (Inorder, Preorder, Postorder, Level Order), tree height/diameter, views, ancestor problems, and Morris traversal.
 
@@ -6,11 +6,11 @@
 
 ## Navigation & Trackers
 
-- [13.1 Theory & Traversals](./13.1_Theory_Traversals/problems.md)
-- [13.2 Medium Problems](./13.2_Medium_Problems/problems.md)
-- [13.3 FAQs & Hard](./13.3_FAQs/problems.md)
-- [13.4 Tree Construction](./13.4_Construction/problems.md)
-- [13.5 Constant Space Traversal (Morris)](./13.5_Constant_Space_Traversal/problems.md)
+- [13.01 Theory & Traversals](./13.01_Theory_Traversals/problems.md)
+- [13.02 Medium Problems](./13.02_Medium_Problems/problems.md)
+- [13.03 FAQs & Hard](./13.03_FAQs/problems.md)
+- [13.04 Tree Construction](./13.04_Construction/problems.md)
+- [13.05 Constant Space Traversal (Morris)](./13.05_Constant_Space_Traversal/problems.md)
 - [Notes & Cheatsheet](./notes.md)
 
 ---

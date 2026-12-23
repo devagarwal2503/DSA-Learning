@@ -11,4 +11,4 @@
 
 ---
 
-> 🎯 **Next:** Practice all 22 pattern problems in [1.4 Patterns](../1.4_Patterns/problems.md).
+> 🎯 **Next:** Practice all 22 pattern problems in [1.04 Patterns](../1.04_Patterns/problems.md).

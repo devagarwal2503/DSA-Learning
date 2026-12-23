@@ -98,25 +98,25 @@ graph LR
 
 | # | Step | Topics | Problems | Solved | Tracker | Notes | Status |
 |:---:|:---|:---|:---:|:---:|:---:|:---:|:---:|
-| 🏗️ | [**Learn the Basics**](./Step_01_Basics) | Fundamentals, C++, Patterns, Complexity, STL, Maths, Hashing, Strings, Recursion | 83 | 7 | [→](./Step_01_Basics/1.4_Patterns/problems.md) | [→](./Step_01_Basics/1.1_Fundamentals_of_Programming/notes.md) | 🔄 Active |
+| 🏗️ | [**Learn the Basics**](./Step_01_Basics) | Fundamentals, C++, Patterns, Complexity, STL, Maths, Hashing, Strings, Recursion | 83 | 7 | [→](./Step_01_Basics/1.04_Patterns/problems.md) | [→](./Step_01_Basics/1.01_Fundamentals_of_Programming/notes.md) | 🔄 Active |
 | 🔢 | [**Sorting**](./Step_02_Sorting) | Selection, Bubble, Insertion, Merge, Quick Sort | 7 | 0 | [→](./Step_02_Sorting/problems.md) | [→](./Step_02_Sorting/notes.md) | ⏳ Next Up |
-| 📦 | [**Arrays**](./Step_03_Arrays) | Easy → Medium → Hard FAQs | 32 | 0 | [→](./Step_03_Arrays/3.1_Fundamentals/problems.md) | [→](./Step_03_Arrays/notes.md) | 🔒 |
+| 📦 | [**Arrays**](./Step_03_Arrays) | Easy → Medium → Hard FAQs | 32 | 0 | [→](./Step_03_Arrays/3.01_Fundamentals/problems.md) | [→](./Step_03_Arrays/notes.md) | 🔒 |
 | 🗂️ | [**Hashing**](./Step_04_Hashing) | Maps, Sets, Frequency Counting | 6 | 0 | [→](./Step_04_Hashing/problems.md) | [→](./Step_04_Hashing/notes.md) | 🔒 |
-| 🔍 | [**Binary Search**](./Step_05_Binary_Search) | 1D, 2D Arrays, Search on Answers | 32 | 0 | [→](./Step_05_Binary_Search/5.1_Fundamentals/problems.md) | [→](./Step_05_Binary_Search/notes.md) | 🔒 |
-| 🔤 | [**Strings**](./Step_06_Strings) | Parentheses, Conversions, Substrings | 7 | 0 | [→](./Step_06_Strings/6.1_Parentheses/problems.md) | [→](./Step_06_Strings/notes.md) | 🔒 |
-| 🌀 | [**Recursion & Backtracking**](./Step_07_Recursion) | Subsequences, Combinations, Permutations, Grids | 22 | 0 | [→](./Step_07_Recursion/7.1_Implementation/problems.md) | [→](./Step_07_Recursion/notes.md) | 🔒 |
-| 🔗 | [**Linked List**](./Step_08_Linked_List) | Singly LL, Doubly LL, Hard FAQs | 49 | 0 | [→](./Step_08_Linked_List/8.1_Fundamentals_Single_LL/problems.md) | [→](./Step_08_Linked_List/notes.md) | 🔒 |
-| ⚡ | [**Bit Manipulation**](./Step_09_Bit_Manipulation) | Theory, Bit Tricks, XOR | 14 | 0 | [→](./Step_09_Bit_Manipulation/9.1_Theory/problems.md) | [→](./Step_09_Bit_Manipulation/9.1_Theory/notes.md) | 🔒 |
-| 💰 | [**Greedy**](./Step_10_Greedy) | Scheduling, Intervals, Hard Greedy | 14 | 0 | [→](./Step_10_Greedy/10.1_Easy/problems.md) | [→](./Step_10_Greedy/notes.md) | 🔒 |
-| 🪟 | [**Sliding Window & 2-Pointer**](./Step_11_Sliding_Window_2Pointer) | Pattern Template, Constant Window, Longest/Smallest Window | 13 | 0 | [→](./Step_11_Sliding_Window_2Pointer/11.1_Pattern_and_Template/problems.md) | [→](./Step_11_Sliding_Window_2Pointer/notes.md) | 🔒 |
-| 🗃️ | [**Stacks & Queues**](./Step_12_Stacks_Queues) | Conversions, Monotonic Stack, Min Stack | 31 | 0 | [→](./Step_12_Stacks_Queues/12.1_Implementation/problems.md) | [→](./Step_12_Stacks_Queues/notes.md) | 🔒 |
-| 🌳 | [**Binary Trees**](./Step_13_Binary_Trees) | Traversals, Views, LCA, Diameter, Morris | 32 | 0 | [→](./Step_13_Binary_Trees/13.1_Theory_Traversals/problems.md) | [→](./Step_13_Binary_Trees/notes.md) | 🔒 |
-| 🌲 | [**BST**](./Step_14_BST) | Search, Insert, Delete, LCA, Validation | 15 | 0 | [→](./Step_14_BST/14.1_Theory_Basics/problems.md) | [→](./Step_14_BST/notes.md) | 🔒 |
-| ⛰️ | [**Heaps**](./Step_15_Heaps) | Min/Max Heap, Kth Element, Running Median | 20 | 0 | [→](./Step_15_Heaps/15.1_Theory_Implementation/problems.md) | [→](./Step_15_Heaps/notes.md) | 🔒 |
-| 🕸️ | [**Graphs**](./Step_16_Graphs) | BFS, DFS, Topo Sort, Dijkstra, MST, DSU | 46 | 0 | [→](./Step_16_Graphs/16.1_Theory_Traversals/problems.md) | [→](./Step_16_Graphs/notes.md) | 🔒 |
-| 🧩 | [**Dynamic Programming**](./Step_17_Dynamic_Programming) | 1D, 2D, Grids, Stocks, Subsequences, LIS, MCM | 53 | 0 | [→](./Step_17_Dynamic_Programming/17.1_Introduction/problems.md) | [→](./Step_17_Dynamic_Programming/notes.md) | 🔒 |
-| 🌿 | [**Tries**](./Step_18_Tries) | Prefix Tree, Max XOR, Distinct Substrings | 7 | 0 | [→](./Step_18_Tries/18.1_Theory/problems.md) | [→](./Step_18_Tries/notes.md) | 🔒 |
-| 🔬 | [**Advanced Strings**](./Step_19_Strings_Advanced) | KMP, Rabin-Karp, Z-Algorithm | 9 | 0 | [→](./Step_19_Strings_Advanced/19.1_Medium_Problems/problems.md) | [→](./Step_19_Strings_Advanced/notes.md) | 🔒 |
+| 🔍 | [**Binary Search**](./Step_05_Binary_Search) | 1D, 2D Arrays, Search on Answers | 32 | 0 | [→](./Step_05_Binary_Search/5.01_Fundamentals/problems.md) | [→](./Step_05_Binary_Search/notes.md) | 🔒 |
+| 🔤 | [**Strings**](./Step_06_Strings) | Parentheses, Conversions, Substrings | 7 | 0 | [→](./Step_06_Strings/6.01_Parentheses/problems.md) | [→](./Step_06_Strings/notes.md) | 🔒 |
+| 🌀 | [**Recursion & Backtracking**](./Step_07_Recursion) | Subsequences, Combinations, Permutations, Grids | 22 | 0 | [→](./Step_07_Recursion/7.01_Implementation/problems.md) | [→](./Step_07_Recursion/notes.md) | 🔒 |
+| 🔗 | [**Linked List**](./Step_08_Linked_List) | Singly LL, Doubly LL, Hard FAQs | 49 | 0 | [→](./Step_08_Linked_List/8.01_Fundamentals_Single_LL/problems.md) | [→](./Step_08_Linked_List/notes.md) | 🔒 |
+| ⚡ | [**Bit Manipulation**](./Step_09_Bit_Manipulation) | Theory, Bit Tricks, XOR | 14 | 0 | [→](./Step_09_Bit_Manipulation/9.01_Theory/problems.md) | [→](./Step_09_Bit_Manipulation/9.01_Theory/notes.md) | 🔒 |
+| 💰 | [**Greedy**](./Step_10_Greedy) | Scheduling, Intervals, Hard Greedy | 14 | 0 | [→](./Step_10_Greedy/10.01_Easy/problems.md) | [→](./Step_10_Greedy/notes.md) | 🔒 |
+| 🪟 | [**Sliding Window & 2-Pointer**](./Step_11_Sliding_Window_2Pointer) | Pattern Template, Constant Window, Longest/Smallest Window | 13 | 0 | [→](./Step_11_Sliding_Window_2Pointer/11.01_Pattern_and_Template/problems.md) | [→](./Step_11_Sliding_Window_2Pointer/notes.md) | 🔒 |
+| 🗃️ | [**Stacks & Queues**](./Step_12_Stacks_Queues) | Conversions, Monotonic Stack, Min Stack | 31 | 0 | [→](./Step_12_Stacks_Queues/12.01_Implementation/problems.md) | [→](./Step_12_Stacks_Queues/notes.md) | 🔒 |
+| 🌳 | [**Binary Trees**](./Step_13_Binary_Trees) | Traversals, Views, LCA, Diameter, Morris | 32 | 0 | [→](./Step_13_Binary_Trees/13.01_Theory_Traversals/problems.md) | [→](./Step_13_Binary_Trees/notes.md) | 🔒 |
+| 🌲 | [**BST**](./Step_14_BST) | Search, Insert, Delete, LCA, Validation | 15 | 0 | [→](./Step_14_BST/14.01_Theory_Basics/problems.md) | [→](./Step_14_BST/notes.md) | 🔒 |
+| ⛰️ | [**Heaps**](./Step_15_Heaps) | Min/Max Heap, Kth Element, Running Median | 20 | 0 | [→](./Step_15_Heaps/15.01_Theory_Implementation/problems.md) | [→](./Step_15_Heaps/notes.md) | 🔒 |
+| 🕸️ | [**Graphs**](./Step_16_Graphs) | BFS, DFS, Topo Sort, Dijkstra, MST, DSU | 46 | 0 | [→](./Step_16_Graphs/16.01_Theory_Traversals/problems.md) | [→](./Step_16_Graphs/notes.md) | 🔒 |
+| 🧩 | [**Dynamic Programming**](./Step_17_Dynamic_Programming) | 1D, 2D, Grids, Stocks, Subsequences, LIS, MCM | 53 | 0 | [→](./Step_17_Dynamic_Programming/17.01_Introduction/problems.md) | [→](./Step_17_Dynamic_Programming/notes.md) | 🔒 |
+| 🌿 | [**Tries**](./Step_18_Tries) | Prefix Tree, Max XOR, Distinct Substrings | 7 | 0 | [→](./Step_18_Tries/18.01_Theory/problems.md) | [→](./Step_18_Tries/notes.md) | 🔒 |
+| 🔬 | [**Advanced Strings**](./Step_19_Strings_Advanced) | KMP, Rabin-Karp, Z-Algorithm | 9 | 0 | [→](./Step_19_Strings_Advanced/19.01_Medium_Problems/problems.md) | [→](./Step_19_Strings_Advanced/notes.md) | 🔒 |
 | 🧮 | [**Advanced Maths**](./Step_20_Maths_Advanced) | Sieve, Prime Factorization, Combinatorics | 3 | 0 | [→](./Step_20_Maths_Advanced/problems.md) | [→](./Step_20_Maths_Advanced/notes.md) | 🔒 |
 | | **TOTAL** | **Full Striver A2Z Curriculum** | **495** | **7** | | | **1%** |
 
@@ -146,17 +146,17 @@ DSA-Learning/
 │
 ├── 📂 Step_01_Basics/                  ← Step 1 (83 problems)
 │   ├── README.md                       ← Step overview & quick links
-│   ├── 1.1_Fundamentals_of_Programming/
+│   ├── 1.01_Fundamentals_of_Programming/
 │   │   ├── problems.md                ← 7 fundamentals topics tracker
 │   │   └── notes.md                   ← Theory: Big-O, flowcharts
-│   ├── 1.2_Language_Basics/
+│   ├── 1.02_Language_Basics/
 │   │   ├── problems.md                ← C++, Java, Python basics tracker
 │   │   └── notes.md                   ← C++ syntax cheatsheet
-│   ├── 1.3_Logic_Building_Patterns/   ← Easy/Medium & Hard pattern concepts
-│   ├── 1.4_Patterns/
+│   ├── 1.03_Logic_Building_Patterns/   ← Easy/Medium & Hard pattern concepts
+│   ├── 1.04_Patterns/
 │   │   ├── problems.md                ← 22 pattern problems tracker
 │   │   └── solutions/                 ← Your .cpp files go here
-│   ├── 1.5_Time_Complexity/ ... 1.12_Basic_Recursion/
+│   ├── 1.05_Time_Complexity/ ... 1.12_Basic_Recursion/
 │   └── (each has problems.md + optional notes.md / solutions/)
 │
 ├── 📂 Step_02_Sorting/ ... Step_20_Maths_Advanced/
@@ -174,10 +174,10 @@ DSA-Learning/
 ```bash
 # Step 1 — Pick a problem from the target step's problems.md tracker
 # Step 2 — Copy the template
-cp TEMPLATE.cpp Step_01_Basics/1.8_Basic_Maths/solutions/count_digits.cpp
+cp TEMPLATE.cpp Step_01_Basics/1.08_Basic_Maths/solutions/count_digits.cpp
 
 # Step 3 — Code, test, and compile
-g++ -std=c++20 -O2 -Wall Step_01_Basics/1.8_Basic_Maths/solutions/count_digits.cpp -o sol
+g++ -std=c++20 -O2 -Wall Step_01_Basics/1.08_Basic_Maths/solutions/count_digits.cpp -o sol
 ./sol
 
 # Step 4 — Update status in problems.md: 🔒 → ✅

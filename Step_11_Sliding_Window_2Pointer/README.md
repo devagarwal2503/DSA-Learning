@@ -6,10 +6,10 @@
 
 ## Navigation & Trackers
 
-- [11.1 Pattern and Template](./11.1_Pattern_and_Template/problems.md) *(0 / 1)*
-- [11.2 Constant Window](./11.2_Constant_Window/problems.md) *(0 / 1)*
-- [11.3 Longest & Smallest Window](./11.3_Longest_Smallest_Window/problems.md) *(0 / 7)*
-- [11.4 Counting Subarrays](./11.4_Counting_Subarrays/problems.md) *(0 / 4)*
+- [11.01 Pattern and Template](./11.01_Pattern_and_Template/problems.md) *(0 / 1)*
+- [11.02 Constant Window](./11.02_Constant_Window/problems.md) *(0 / 1)*
+- [11.03 Longest & Smallest Window](./11.03_Longest_Smallest_Window/problems.md) *(0 / 7)*
+- [11.04 Counting Subarrays](./11.04_Counting_Subarrays/problems.md) *(0 / 4)*
 - [Notes & Cheatsheet](./notes.md)
 
 ---

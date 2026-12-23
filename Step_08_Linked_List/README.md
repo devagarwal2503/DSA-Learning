@@ -1,4 +1,4 @@
-﻿# 🔗 Step 8: Linked List (Single, Double, Hard FAQs)
+# 🔗 Step 8: Linked List (Single, Double, Hard FAQs)
 
 > Master pointer manipulation, fast-and-slow pointers, reversing, and complex hard linked list problems.
 
@@ -6,12 +6,12 @@
 
 ## Navigation & Trackers
 
-- [8.1 Fundamentals (Single LL)](./8.1_Fundamentals_Single_LL/problems.md)
-- [8.2 Fundamentals (Doubly LL)](./8.2_Fundamentals_Doubly_LL/problems.md)
-- [8.3 Logic Building](./8.3_Logic_Building/problems.md)
-- [8.4 FAQs (Medium)](./8.4_FAQs_Medium/problems.md)
-- [8.5 FAQs (Hard)](./8.5_FAQs_Hard/problems.md)
-- [8.6 FAQs (Doubly LL)](./8.6_FAQs_DLL/problems.md)
+- [8.01 Fundamentals (Single LL)](./8.01_Fundamentals_Single_LL/problems.md)
+- [8.02 Fundamentals (Doubly LL)](./8.02_Fundamentals_Doubly_LL/problems.md)
+- [8.03 Logic Building](./8.03_Logic_Building/problems.md)
+- [8.04 FAQs (Medium)](./8.04_FAQs_Medium/problems.md)
+- [8.05 FAQs (Hard)](./8.05_FAQs_Hard/problems.md)
+- [8.06 FAQs (Doubly LL)](./8.06_FAQs_DLL/problems.md)
 - [Notes & Cheatsheet](./notes.md)
 
 ---

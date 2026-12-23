@@ -1,4 +1,4 @@
-﻿# 🔤 Step 6: Strings (Basic & Medium)
+# 🔤 Step 6: Strings (Basic & Medium)
 
 > String manipulations, parentheses verification, conversion parsing, and substring problems.
 
@@ -6,9 +6,9 @@
 
 ## Navigation & Trackers
 
-- [6.1 Parentheses](./6.1_Parentheses/problems.md)
-- [6.2 String Conversions](./6.2_String_Conversions/problems.md)
-- [6.3 Substring Problems](./6.3_Substring_Problems/problems.md)
+- [6.01 Parentheses](./6.01_Parentheses/problems.md)
+- [6.02 String Conversions](./6.02_String_Conversions/problems.md)
+- [6.03 Substring Problems](./6.03_Substring_Problems/problems.md)
 - [Notes & Cheatsheet](./notes.md)
 
 ---

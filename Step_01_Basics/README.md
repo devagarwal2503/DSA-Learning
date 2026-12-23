@@ -6,15 +6,15 @@
 
 ## Navigation & Trackers
 
-- [1.1 Fundamentals of Programming](./1.1_Fundamentals_of_Programming/problems.md) *(7 / 7)*
-- [1.2 Language Basics](./1.2_Language_Basics/problems.md) *(0 / 3)*
-- [1.3 Logic Building (Patterns)](./1.3_Logic_Building_Patterns/problems.md) *(0 / 2)*
-- [1.4 Patterns](./1.4_Patterns/problems.md) *(0 / 22)*
-- [1.5 Time Complexity](./1.5_Time_Complexity/problems.md) *(0 / 1)*
-- [1.6 Standard Libraries & Collections](./1.6_Standard_Libraries_Collections/problems.md) *(0 / 4)*
-- [1.7 Concept Basics](./1.7_Concept_Basics/problems.md) *(0 / 4)*
-- [1.8 Basic Maths](./1.8_Basic_Maths/problems.md) *(0 / 13)*
-- [1.9 Basic Arrays](./1.9_Basic_Arrays/problems.md) *(0 / 4)*
+- [1.01 Fundamentals of Programming](./1.01_Fundamentals_of_Programming/problems.md) *(7 / 7)*
+- [1.02 Language Basics](./1.02_Language_Basics/problems.md) *(0 / 3)*
+- [1.03 Logic Building (Patterns)](./1.03_Logic_Building_Patterns/problems.md) *(0 / 2)*
+- [1.04 Patterns](./1.04_Patterns/problems.md) *(0 / 22)*
+- [1.05 Time Complexity](./1.05_Time_Complexity/problems.md) *(0 / 1)*
+- [1.06 Standard Libraries & Collections](./1.06_Standard_Libraries_Collections/problems.md) *(0 / 4)*
+- [1.07 Concept Basics](./1.07_Concept_Basics/problems.md) *(0 / 4)*
+- [1.08 Basic Maths](./1.08_Basic_Maths/problems.md) *(0 / 13)*
+- [1.09 Basic Arrays](./1.09_Basic_Arrays/problems.md) *(0 / 4)*
 - [1.10 Basic Hashing](./1.10_Basic_Hashing/problems.md) *(0 / 3)*
 - [1.11 Basic Strings](./1.11_Basic_Strings/problems.md) *(0 / 8)*
 - [1.12 Basic Recursion](./1.12_Basic_Recursion/problems.md) *(0 / 12)*

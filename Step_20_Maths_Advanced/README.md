@@ -1,4 +1,4 @@
-﻿# 🧮 Step 20: Advanced Mathematics & Number Theory
+# 🧮 Step 20: Advanced Mathematics & Number Theory
 
 > Sieve of Eratosthenes, Prime Factorization, Power Exponential, and Combinatorics.
 

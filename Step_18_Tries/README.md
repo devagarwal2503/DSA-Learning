@@ -1,4 +1,4 @@
-﻿# 🌿 Step 18: Tries
+# 🌿 Step 18: Tries
 
 > Prefix trees: insert, search, startsWith, distinct substrings, and bitwise XOR problems using Trie.
 
@@ -6,8 +6,8 @@
 
 ## Navigation & Trackers
 
-- [18.1 Theory & Implementation](./18.1_Theory/problems.md)
-- [18.2 Interview Problems](./18.2_Problems/problems.md)
+- [18.01 Theory & Implementation](./18.01_Theory/problems.md)
+- [18.02 Interview Problems](./18.02_Problems/problems.md)
 - [Notes & Cheatsheet](./notes.md)
 
 ---

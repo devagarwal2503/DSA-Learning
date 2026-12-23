@@ -1,4 +1,4 @@
-﻿# 🧩 Step 17: Dynamic Programming
+# 🧩 Step 17: Dynamic Programming
 
 > Memoization, tabulation, space optimization across 1D DP, 2D Grid DP, Stocks, Subsequences/Knapsack, LIS, Strings, and MCM.
 
@@ -6,15 +6,15 @@
 
 ## Navigation & Trackers
 
-- [17.1 Introduction](./17.1_Introduction/problems.md)
-- [17.2 1D DP](./17.2_1D_DP/problems.md)
-- [17.3 2D DP](./17.3_2D_DP/problems.md)
-- [17.4 DP on Grids](./17.4_DP_on_Grids/problems.md)
-- [17.5 DP on Stocks](./17.5_DP_on_Stocks/problems.md)
-- [17.6 DP on Subsequences](./17.6_DP_on_Subsequences/problems.md)
-- [17.7 LIS](./17.7_LIS/problems.md)
-- [17.8 DP on Strings](./17.8_DP_on_Strings/problems.md)
-- [17.9 MCM DP](./17.9_MCM_DP/problems.md)
+- [17.01 Introduction](./17.01_Introduction/problems.md)
+- [17.02 1D DP](./17.02_1D_DP/problems.md)
+- [17.03 2D DP](./17.03_2D_DP/problems.md)
+- [17.04 DP on Grids](./17.04_DP_on_Grids/problems.md)
+- [17.05 DP on Stocks](./17.05_DP_on_Stocks/problems.md)
+- [17.06 DP on Subsequences](./17.06_DP_on_Subsequences/problems.md)
+- [17.07 LIS](./17.07_LIS/problems.md)
+- [17.08 DP on Strings](./17.08_DP_on_Strings/problems.md)
+- [17.09 MCM DP](./17.09_MCM_DP/problems.md)
 - [Notes & Cheatsheet](./notes.md)
 
 ---

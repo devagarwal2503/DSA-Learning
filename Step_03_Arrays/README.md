@@ -1,4 +1,4 @@
-﻿# 📦 Step 3: Solve Problems on Arrays
+# 📦 Step 3: Solve Problems on Arrays
 
 > Arrays are the cornerstone of DSA. Covering Easy, Medium, and Hard problem patterns.
 
@@ -6,10 +6,10 @@
 
 ## Navigation & Trackers
 
-- [3.1 Fundamentals](./3.1_Fundamentals/problems.md)
-- [3.2 Logic Building](./3.2_Logic_Building/problems.md)
-- [3.3 FAQs (Medium)](./3.3_FAQs_Medium/problems.md)
-- [3.4 FAQs (Hard)](./3.4_FAQs_Hard/problems.md)
+- [3.01 Fundamentals](./3.01_Fundamentals/problems.md)
+- [3.02 Logic Building](./3.02_Logic_Building/problems.md)
+- [3.03 FAQs (Medium)](./3.03_FAQs_Medium/problems.md)
+- [3.04 FAQs (Hard)](./3.04_FAQs_Hard/problems.md)
 - [Notes & Cheatsheet](./notes.md)
 
 ---

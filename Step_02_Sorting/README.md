@@ -1,4 +1,4 @@
-﻿# 🔢 Step 2: Sorting Techniques
+# 🔢 Step 2: Sorting Techniques
 
 > Master comparison-based sorting algorithms: Selection Sort, Bubble Sort, Insertion Sort, Merge Sort, Quick Sort, and Recursive variants.
 

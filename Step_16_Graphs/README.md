@@ -1,4 +1,4 @@
-﻿# 🕸️ Step 16: Graph Data Structure & Algorithms
+# 🕸️ Step 16: Graph Data Structure & Algorithms
 
 > BFS, DFS, cycle detection, topological sort (Kahn's), Dijkstra, Bellman-Ford, Floyd-Warshall, Prim's, Kruskal's (DSU), and bridges/articulation points.
 
@@ -6,14 +6,14 @@
 
 ## Navigation & Trackers
 
-- [16.1 Theory & Traversals](./16.1_Theory_Traversals/problems.md)
-- [16.2 Traversal Problems](./16.2_Traversal_Problems/problems.md)
-- [16.3 Cycle Detection](./16.3_Cycles/problems.md)
-- [16.4 Topological Sort & DAGs](./16.4_Hard_Problems/problems.md)
-- [16.5 Shortest Path Algorithms](./16.5_Shortest_Path/problems.md)
-- [16.6 MST & DSU](./16.6_MST/problems.md)
-- [16.7 Advanced Graph Problems](./16.7_Hard_Problems_II/problems.md)
-- [16.8 Bridges & Articulation Points](./16.8_Additional_Algorithms/problems.md)
+- [16.01 Theory & Traversals](./16.01_Theory_Traversals/problems.md)
+- [16.02 Traversal Problems](./16.02_Traversal_Problems/problems.md)
+- [16.03 Cycle Detection](./16.03_Cycles/problems.md)
+- [16.04 Topological Sort & DAGs](./16.04_Hard_Problems/problems.md)
+- [16.05 Shortest Path Algorithms](./16.05_Shortest_Path/problems.md)
+- [16.06 MST & DSU](./16.06_MST/problems.md)
+- [16.07 Advanced Graph Problems](./16.07_Hard_Problems_II/problems.md)
+- [16.08 Bridges & Articulation Points](./16.08_Additional_Algorithms/problems.md)
 - [Notes & Cheatsheet](./notes.md)
 
 ---

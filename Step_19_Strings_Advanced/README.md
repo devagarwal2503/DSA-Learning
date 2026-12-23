@@ -1,4 +1,4 @@
-﻿# 🔬 Step 19: Advanced String Algorithms
+# 🔬 Step 19: Advanced String Algorithms
 
 > Pattern matching (KMP, Rabin-Karp, Z-algorithm), shortest palindrome, and repeated substrings.
 
@@ -6,8 +6,8 @@
 
 ## Navigation & Trackers
 
-- [19.1 Medium Problems](./19.1_Medium_Problems/problems.md)
-- [19.2 Advanced Problems](./19.2_Advanced_Problems/problems.md)
+- [19.01 Medium Problems](./19.01_Medium_Problems/problems.md)
+- [19.02 Advanced Problems](./19.02_Advanced_Problems/problems.md)
 - [Notes & Cheatsheet](./notes.md)
 
 ---

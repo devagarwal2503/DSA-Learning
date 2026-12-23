@@ -1,4 +1,4 @@
-﻿# 🌲 Step 14: Binary Search Trees
+# 🌲 Step 14: Binary Search Trees
 
 > BST search, insertion, deletion, LCA, validation, Two Sum in BST, and BST iterators.
 
@@ -6,9 +6,9 @@
 
 ## Navigation & Trackers
 
-- [14.1 Theory & Basics](./14.1_Theory_Basics/problems.md)
-- [14.2 Medium Problems](./14.2_Medium/problems.md)
-- [14.3 FAQs & Hard](./14.3_FAQs/problems.md)
+- [14.01 Theory & Basics](./14.01_Theory_Basics/problems.md)
+- [14.02 Medium Problems](./14.02_Medium/problems.md)
+- [14.03 FAQs & Hard](./14.03_FAQs/problems.md)
 - [Notes & Cheatsheet](./notes.md)
 
 ---
