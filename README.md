@@ -2,7 +2,7 @@
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=200&section=header&text=Dev%20Agarwal&fontSize=60&fontColor=fff&animation=twinkling&fontAlignY=35&desc=A2Z%20DSA%20%7C%20Striver's%20Course%20%7C%20C%2B%2B20&descAlignY=55&descSize=18" alt="Header" />
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=24&duration=2800&pause=900&color=38BDF8&center=true&vCenter=true&width=700&height=50&lines=%F0%9F%9A%80+Striver%27s+A2Z+DSA+Course;%F0%9F%A7%A0+Intuition+Over+Memorization;%F0%9F%94%A5+Brute+%E2%86%92+Better+%E2%86%92+Optimal;%F0%9F%8C%9F+471+Problems.+20+Steps.+1+Goal." alt="Typing SVG" />
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=24&duration=2800&pause=900&color=38BDF8&center=true&vCenter=true&width=700&height=50&lines=%F0%9F%9A%80+Striver%27s+A2Z+DSA+Course;%F0%9F%A7%A0+Intuition+Over+Memorization;%F0%9F%94%A5+Brute+%E2%86%92+Better+%E2%86%92+Optimal;%F0%9F%8C%9F+495+Problems.+20+Steps.+1+Goal." alt="Typing SVG" />
 
 <br/>
 
@@ -14,7 +14,7 @@
 <br/>
 
 ![Language](https://img.shields.io/badge/Language-C%2B%2B20-0EA5E9?style=for-the-badge&logo=cplusplus&logoColor=white)
-![Total Problems](https://img.shields.io/badge/Problems-0%20%2F%20471-10B981?style=for-the-badge&logo=leetcode&logoColor=white)
+![Total Problems](https://img.shields.io/badge/Problems-7%20%2F%20495-10B981?style=for-the-badge&logo=leetcode&logoColor=white)
 ![Steps](https://img.shields.io/badge/Steps-0%20%2F%2020-8B5CF6?style=for-the-badge)
 ![Started](https://img.shields.io/badge/Started-October%202026-F59E0B?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Status-🔥%20Actively%20Grinding-EF4444?style=for-the-badge)
@@ -29,7 +29,7 @@
 
 This is my **personal, structured DSA operating system** — built to follow [Striver's A2Z DSA Course](https://takeuforward.org/strivers-a2z-dsa-course/strivers-a2z-dsa-course-sheet-2) from zero to interview-ready, in public.
 
-I transitioned from a pattern-based playlist to the **gold standard** of DSA prep. Every file here reflects real-time learning — raw problem-solving, annotated C++ solutions with complexity proofs, "Aha!" intuition notes, and a fully scaffolded 471-problem tracker across 20 steps.
+I transitioned from a pattern-based playlist to the **gold standard** of DSA prep. Every file here reflects real-time learning — raw problem-solving, annotated C++ solutions with complexity proofs, "Aha!" intuition notes, and a fully scaffolded 495-problem tracker across 20 steps.
 
 > **Fork this repo → Replace my name → Track your own A2Z journey.** 🚀
 
@@ -98,17 +98,17 @@ graph LR
 
 | # | Step | Topics | Problems | Solved | Tracker | Notes | Status |
 |:---:|:---|:---|:---:|:---:|:---:|:---:|:---:|
-| 🏗️ | [**Learn the Basics**](./Step_01_Basics) | C++, Patterns, Maths, Hashing, Strings, Recursion | 62 | 0 | [→](./Step_01_Basics/1.3_Logic_Building_Patterns/problems.md) | [→](./Step_01_Basics/1.1_Fundamentals_of_Programming/notes.md) | 🔄 Active |
+| 🏗️ | [**Learn the Basics**](./Step_01_Basics) | Fundamentals, C++, Patterns, Complexity, STL, Maths, Hashing, Strings, Recursion | 83 | 7 | [→](./Step_01_Basics/1.4_Patterns/problems.md) | [→](./Step_01_Basics/1.1_Fundamentals_of_Programming/notes.md) | 🔄 Active |
 | 🔢 | [**Sorting**](./Step_02_Sorting) | Selection, Bubble, Insertion, Merge, Quick Sort | 7 | 0 | [→](./Step_02_Sorting/problems.md) | [→](./Step_02_Sorting/notes.md) | ⏳ Next Up |
 | 📦 | [**Arrays**](./Step_03_Arrays) | Easy → Medium → Hard FAQs | 32 | 0 | [→](./Step_03_Arrays/3.1_Fundamentals/problems.md) | [→](./Step_03_Arrays/notes.md) | 🔒 |
 | 🗂️ | [**Hashing**](./Step_04_Hashing) | Maps, Sets, Frequency Counting | 6 | 0 | [→](./Step_04_Hashing/problems.md) | [→](./Step_04_Hashing/notes.md) | 🔒 |
 | 🔍 | [**Binary Search**](./Step_05_Binary_Search) | 1D, 2D Arrays, Search on Answers | 32 | 0 | [→](./Step_05_Binary_Search/5.1_Fundamentals/problems.md) | [→](./Step_05_Binary_Search/notes.md) | 🔒 |
 | 🔤 | [**Strings**](./Step_06_Strings) | Parentheses, Conversions, Substrings | 7 | 0 | [→](./Step_06_Strings/6.1_Parentheses/problems.md) | [→](./Step_06_Strings/notes.md) | 🔒 |
-| 🌀 | [**Recursion & Backtracking**](./Step_07_Recursion) | Subsequences, Combinations, Permutations, Grids | 21 | 0 | [→](./Step_07_Recursion/7.1_Implementation/problems.md) | [→](./Step_07_Recursion/notes.md) | 🔒 |
+| 🌀 | [**Recursion & Backtracking**](./Step_07_Recursion) | Subsequences, Combinations, Permutations, Grids | 22 | 0 | [→](./Step_07_Recursion/7.1_Implementation/problems.md) | [→](./Step_07_Recursion/notes.md) | 🔒 |
 | 🔗 | [**Linked List**](./Step_08_Linked_List) | Singly LL, Doubly LL, Hard FAQs | 49 | 0 | [→](./Step_08_Linked_List/8.1_Fundamentals_Single_LL/problems.md) | [→](./Step_08_Linked_List/notes.md) | 🔒 |
-| ⚡ | [**Bit Manipulation**](./Step_09_Bit_Manipulation) | Theory, Bit Tricks, XOR | 13 | 0 | [→](./Step_09_Bit_Manipulation/9.2_Bit_Fundamentals/problems.md) | [→](./Step_09_Bit_Manipulation/9.1_Theory/notes.md) | 🔒 |
+| ⚡ | [**Bit Manipulation**](./Step_09_Bit_Manipulation) | Theory, Bit Tricks, XOR | 14 | 0 | [→](./Step_09_Bit_Manipulation/9.1_Theory/problems.md) | [→](./Step_09_Bit_Manipulation/9.1_Theory/notes.md) | 🔒 |
 | 💰 | [**Greedy**](./Step_10_Greedy) | Scheduling, Intervals, Hard Greedy | 14 | 0 | [→](./Step_10_Greedy/10.1_Easy/problems.md) | [→](./Step_10_Greedy/notes.md) | 🔒 |
-| 🪟 | [**Sliding Window & 2-Pointer**](./Step_11_Sliding_Window_2Pointer) | Constant Window, Longest/Smallest Window | 12 | 0 | [→](./Step_11_Sliding_Window_2Pointer/11.1_Constant_Window/problems.md) | [→](./Step_11_Sliding_Window_2Pointer/notes.md) | 🔒 |
+| 🪟 | [**Sliding Window & 2-Pointer**](./Step_11_Sliding_Window_2Pointer) | Pattern Template, Constant Window, Longest/Smallest Window | 13 | 0 | [→](./Step_11_Sliding_Window_2Pointer/11.1_Pattern_and_Template/problems.md) | [→](./Step_11_Sliding_Window_2Pointer/notes.md) | 🔒 |
 | 🗃️ | [**Stacks & Queues**](./Step_12_Stacks_Queues) | Conversions, Monotonic Stack, Min Stack | 31 | 0 | [→](./Step_12_Stacks_Queues/12.1_Implementation/problems.md) | [→](./Step_12_Stacks_Queues/notes.md) | 🔒 |
 | 🌳 | [**Binary Trees**](./Step_13_Binary_Trees) | Traversals, Views, LCA, Diameter, Morris | 32 | 0 | [→](./Step_13_Binary_Trees/13.1_Theory_Traversals/problems.md) | [→](./Step_13_Binary_Trees/notes.md) | 🔒 |
 | 🌲 | [**BST**](./Step_14_BST) | Search, Insert, Delete, LCA, Validation | 15 | 0 | [→](./Step_14_BST/14.1_Theory_Basics/problems.md) | [→](./Step_14_BST/notes.md) | 🔒 |
@@ -118,7 +118,7 @@ graph LR
 | 🌿 | [**Tries**](./Step_18_Tries) | Prefix Tree, Max XOR, Distinct Substrings | 7 | 0 | [→](./Step_18_Tries/18.1_Theory/problems.md) | [→](./Step_18_Tries/notes.md) | 🔒 |
 | 🔬 | [**Advanced Strings**](./Step_19_Strings_Advanced) | KMP, Rabin-Karp, Z-Algorithm | 9 | 0 | [→](./Step_19_Strings_Advanced/19.1_Medium_Problems/problems.md) | [→](./Step_19_Strings_Advanced/notes.md) | 🔒 |
 | 🧮 | [**Advanced Maths**](./Step_20_Maths_Advanced) | Sieve, Prime Factorization, Combinatorics | 3 | 0 | [→](./Step_20_Maths_Advanced/problems.md) | [→](./Step_20_Maths_Advanced/notes.md) | 🔒 |
-| | **TOTAL** | **Full Striver A2Z Curriculum** | **471** | **0** | | | **0%** |
+| | **TOTAL** | **Full Striver A2Z Curriculum** | **495** | **7** | | | **1%** |
 
 ---
 
@@ -144,17 +144,20 @@ DSA-Learning/
 ├── 📄 README.md                        ← You are here — Master dashboard
 ├── 📄 TEMPLATE.cpp                     ← Universal C++ solution template
 │
-├── 📂 Step_01_Basics/                  ← Step 1 (62 problems)
+├── 📂 Step_01_Basics/                  ← Step 1 (83 problems)
 │   ├── README.md                       ← Step overview & quick links
 │   ├── 1.1_Fundamentals_of_Programming/
+│   │   ├── problems.md                ← 7 fundamentals topics tracker
 │   │   └── notes.md                   ← Theory: Big-O, flowcharts
 │   ├── 1.2_Language_Basics/
+│   │   ├── problems.md                ← C++, Java, Python basics tracker
 │   │   └── notes.md                   ← C++ syntax cheatsheet
-│   ├── 1.3_Logic_Building_Patterns/
+│   ├── 1.3_Logic_Building_Patterns/   ← Easy/Medium & Hard pattern concepts
+│   ├── 1.4_Patterns/
 │   │   ├── problems.md                ← 22 pattern problems tracker
 │   │   └── solutions/                 ← Your .cpp files go here
-│   ├── 1.4_Basic_Maths/ ... 1.8_Basic_Recursion/
-│   └── (each has problems.md + solutions/ + optional notes.md)
+│   ├── 1.5_Time_Complexity/ ... 1.12_Basic_Recursion/
+│   └── (each has problems.md + optional notes.md / solutions/)
 │
 ├── 📂 Step_02_Sorting/ ... Step_20_Maths_Advanced/
 │   └── (each step: README.md + problems.md + notes.md + solutions/)
@@ -171,10 +174,10 @@ DSA-Learning/
 ```bash
 # Step 1 — Pick a problem from the target step's problems.md tracker
 # Step 2 — Copy the template
-cp TEMPLATE.cpp Step_01_Basics/1.4_Basic_Maths/solutions/count_digits.cpp
+cp TEMPLATE.cpp Step_01_Basics/1.8_Basic_Maths/solutions/count_digits.cpp
 
 # Step 3 — Code, test, and compile
-g++ -std=c++20 -O2 -Wall Step_01_Basics/1.4_Basic_Maths/solutions/count_digits.cpp -o sol
+g++ -std=c++20 -O2 -Wall Step_01_Basics/1.8_Basic_Maths/solutions/count_digits.cpp -o sol
 ./sol
 
 # Step 4 — Update status in problems.md: 🔒 → ✅
@@ -185,7 +188,7 @@ g++ -std=c++20 -O2 -Wall Step_01_Basics/1.4_Basic_Maths/solutions/count_digits.c
 
 ## 🤝 Fork & Use This Template
 
-> **This repo is designed to be forked.** The entire scaffold — 20 steps, 90+ folders, 471 problem trackers, and all notes templates — is ready to use.
+> **This repo is designed to be forked.** The entire scaffold — 20 steps, 100+ folders, 495 problem trackers, and all notes templates — is ready to use.
 
 ```bash
 # 1. Fork on GitHub, then:
@@ -203,13 +206,13 @@ cd DSA-Learning
 | Milestone | Target | Status |
 |---|---|:---:|
 | 🌱 First Solve | Solve 1 problem | ⬜ |
-| 🔥 Step 1 Complete | All 62 Basics problems | ⬜ |
-| ⚡ Phase 1 Clear | Steps 1–4 done (107 problems) | ⬜ |
+| 🔥 Step 1 Complete | All 83 Basics problems | ⬜ |
+| ⚡ Phase 1 Clear | Steps 1–4 done (128 problems) | ⬜ |
 | 🚀 100 Problems | Hit the century mark | ⬜ |
-| 🎯 Phase 2 Clear | Steps 5–9 done (240 problems) | ⬜ |
-| 💪 Phase 3 Clear | Steps 10–12 done (297 problems) | ⬜ |
-| 🌳 Phase 4 Clear | Steps 13–16 done (411 problems) | ⬜ |
-| 👑 A2Z Complete | All 471 problems solved | ⬜ |
+| 🎯 Phase 2 Clear | Steps 5–9 done (262 problems) | ⬜ |
+| 💪 Phase 3 Clear | Steps 10–12 done (320 problems) | ⬜ |
+| 🌳 Phase 4 Clear | Steps 13–16 done (434 problems) | ⬜ |
+| 👑 A2Z Complete | All 495 problems solved | ⬜ |
 
 ---
 

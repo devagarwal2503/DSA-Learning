@@ -1,14 +1,15 @@
-﻿# 🪟 Step 11: Sliding Window & Two Pointers
+# 🪟 Step 11: Sliding Window & Two Pointers
 
-> Constant window, longest/smallest valid subarray window, and counting subarray patterns.
+> Pattern templates, constant window, longest/smallest valid subarray window, and counting subarray patterns.
 
 ---
 
 ## Navigation & Trackers
 
-- [11.1 Constant Window](./11.1_Constant_Window/problems.md)
-- [11.2 Longest & Smallest Window](./11.2_Longest_Smallest_Window/problems.md)
-- [11.3 Counting Subarrays](./11.3_Counting_Subarrays/problems.md)
+- [11.1 Pattern and Template](./11.1_Pattern_and_Template/problems.md) *(0 / 1)*
+- [11.2 Constant Window](./11.2_Constant_Window/problems.md) *(0 / 1)*
+- [11.3 Longest & Smallest Window](./11.3_Longest_Smallest_Window/problems.md) *(0 / 7)*
+- [11.4 Counting Subarrays](./11.4_Counting_Subarrays/problems.md) *(0 / 4)*
 - [Notes & Cheatsheet](./notes.md)
 
 ---

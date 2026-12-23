@@ -1,4 +1,4 @@
-﻿# ⚡ Step 9: Bit Manipulation
+# ⚡ Step 9: Bit Manipulation
 
 > Binary tricks, bitwise masking, XOR properties, and subset generation.
 
@@ -6,9 +6,9 @@
 
 ## Navigation & Trackers
 
-- [9.1 Theory & Operators](./9.1_Theory/notes.md)
-- [9.2 Bit Fundamentals](./9.2_Bit_Fundamentals/problems.md)
-- [9.3 Interview Problems](./9.3_Problems/problems.md)
+- [9.1 Theory & Operators](./9.1_Theory/problems.md) *(0 / 1 — [Notes](./9.1_Theory/notes.md))*
+- [9.2 Bit Fundamentals](./9.2_Bit_Fundamentals/problems.md) *(0 / 6)*
+- [9.3 Interview Problems](./9.3_Problems/problems.md) *(0 / 7)*
 - [Notes & Cheatsheet](./notes.md)
 
 ---
