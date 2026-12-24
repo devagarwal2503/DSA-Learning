@@ -39,9 +39,11 @@ A computer system is split into two mutually dependent layers:
 When you interact with a computer or smartphone, four core components coordinate:
 
 1. **Storage (`HDD`, `SSD`, `Pen Drive`):** Persistent memory that keeps apps, code, photos, videos, and OS files even after power is turned off. *(Note: Persistent does not mean indestructible—files can still be deleted or corrupted.)* Accessing storage directly is relatively slow.
-2. **RAM (Random Access Memory):** Fast, temporary (volatile) memory that holds active working data and instructions currently in use. When power is lost, RAM is cleared. More RAM allows more applications and active data to run simultaneously.
+2. **RAM (Random Access Memory):** Fast, temporary (volatile) memory that holds active working data and instructions currently in use. When power is lost, RAM is cleared. Because fetching from Storage every time is slow, the OS **caches** recently fetched code or data (like gallery photos) in RAM so repeated requests return much faster.
 3. **CPU (Central Processing Unit):** The processor that executes instructions, performs calculations, and evaluates comparisons. Often called the "brain" of the computer, though it processes rules mechanically rather than understanding meaning.
 4. **Operating System (`OS`):** The resource manager (Windows, macOS, Linux, Android, iOS). It handles opening/closing apps, memory allocation, file access, permissions, input devices (touch, keyboard, mouse), and hardware coordination. Apps cannot directly grab arbitrary files from storage; they must request them through the OS, which enforces permission rules.
+
+- **Hardware Scaling Summary:** More **RAM** allows more apps/active data to stay loaded concurrently; more **Storage** holds more persistent files; a faster **CPU** executes instructions more quickly (though overall speed also depends on software quality).
 
 **The Study-Table Analogy:**
 
@@ -88,6 +90,7 @@ At the lowest hardware level, computers only understand **Binary (`0` and `1`)**
 - **Abstraction:** Hiding complex internal details behind a simpler interface.
   - *Car Analogy:* Pressing the accelerator speeds up the car without requiring you to manually control fuel injection or combustion.
   - *Code Analogy:* Calling a built-in `sort()` function sorts data without you rewriting the underlying comparison swaps or binary instructions.
+  - *Important Limit:* Abstraction saves time, but it does **not** remove the need to understand what you are asking the computer to do.
 - **Why Many Languages Exist:** Different languages optimize for different strengths and ecosystems (not strict boundaries):
   - **Python:** Readable automation, data science, AI.
   - **Java:** Structured backend, enterprise systems, Android.
@@ -120,6 +123,8 @@ Notice how the order of instructions matters and how we must guard against edge 
 using namespace std;
 
 // Simulating an ATM withdrawal: Input -> Decision -> Action -> Output
+// Note: accountBalance is passed by reference (&) so the deduction persists across calls.
+// In real concurrent systems, check-and-deduct must also be atomic/locked against simultaneous requests.
 void withdrawCash(int &accountBalance, int enteredPin, int actualPin, int amount) {
     // 1. Decision: Verify PIN first
     if (enteredPin != actualPin) {
@@ -133,7 +138,7 @@ void withdrawCash(int &accountBalance, int enteredPin, int actualPin, int amount
         return;
     }
 
-    // 3. Decision: Check sufficient balance
+    // 3. Decision: Check sufficient balance (allows exact full withdrawal when amount == accountBalance)
     if (amount > accountBalance) {
         cout << "Error: Insufficient balance.\n";
         return;
