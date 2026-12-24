@@ -18,6 +18,7 @@ A **Computer** is a fast, obedient machine that executes millions of stored inst
 - If you say *"Bring water"* without specifying the container, the servant may bring water in an unexpected way.
 - If you ask a human to jump off a terrace, they refuse using common sense. If you instruct a computer to delete a critical system file (and permissions allow it), it deletes it immediately without questioning your intent. Features like confirmation dialogs, backups, permissions, and undo exist only because programmers explicitly coded them.
 
+> [!IMPORTANT]
 > **Core Mental Model:** `Computer = Speed + Obedience - Human Common Sense`. Precision belongs entirely to the programmer.
 
 ---
@@ -45,16 +46,9 @@ When you interact with a computer or smartphone, four core components coordinate
 
 - **Hardware Scaling Summary:** More **RAM** allows more apps/active data to stay loaded concurrently; more **Storage** holds more persistent files; a faster **CPU** executes instructions more quickly (though overall speed also depends on software quality).
 
-**The Study-Table Analogy:**
+**The Study-Table Analogy (2.5D Architecture):**
 
-```text
-+-------------------+       OS loads active       +-------------------+       CPU reads &       +-------------------+
-|     STORAGE       | --------------------------> |        RAM        | ----------------------> |        CPU        |
-|  (Bookshelf)      |       working data          |   (Study Table)   |     executes fast       |   (Active Work)   |
-| Persistent, Large |                             | Volatile, Fast    |                         | Calculations &    |
-| Slow to fetch     | <-------------------------- | Holds open apps   |                         | Logic Execution   |
-+-------------------+   Saves changes / frees     +-------------------+                         +-------------------+
-```
+![2.5D architecture diagram showing Storage, OS, RAM, and CPU coordination](./assets/02_cpu_ram_storage_25d.svg)
 
 - **Analogy Boundary:** Real computers move electrical signals between electronic memory and processors, not physical books.
 
@@ -81,9 +75,12 @@ At the lowest hardware level, computers only understand **Binary (`0` and `1`)**
 
 **Programming Languages** provide human-readable, structured rules (**syntax**) and formal **abstractions**.
 
-```text
-[Human Solution] --> [Source Code: C++ / Java / Python] --> [Compiler / Runtime] --> [Binary: 01001010...] --> [CPU Execution]
-                          (Human-readable)                      (Translator)              (Machine-readable)
+```mermaid
+flowchart LR
+    A["Human Solution"] --> B["Source Code (C++ / Java / Python)"]
+    B --> C["Compiler / Runtime (Translator)"]
+    C --> D["Binary (0s & 1s)"]
+    D --> E["CPU Execution"]
 ```
 
 - **Translator Analogy:** If one person speaks Hindi and another speaks Japanese, a translator bridges the gap. Compilers and runtimes act as translators between human code and machine binary. **Important Limit:** A translator accurately translates a wrong instruction; compilers do *not* fix flawed logic.
@@ -104,7 +101,8 @@ Daily systems follow a common pattern: `Input => Decision => Action => Output`.
 - **Messaging:** `Type text -> Store draft -> Press Send -> Network request -> Server routes -> Friend receives -> Show notification`.
 - **Food Delivery / Traffic Lights:** Cart calculations, payments, order tracking, or timed sensor-driven light transitions.
 
-**The Concurrency Edge Case:** Programming is not just writing happy-path code; it requires handling edge cases. Imagine your bank balance is `500`, and at the **exact same instant**, you withdraw `400` at an ATM and transfer `400` via a mobile app. Proper software engineering ensures both transactions cannot succeed simultaneously.
+> [!WARNING]
+> **The Concurrency Edge Case:** Programming is not just writing happy-path code; it requires handling edge cases. Imagine your bank balance is `500`, and at the **exact same instant**, you withdraw `400` at an ATM and transfer `400` via a mobile app. Proper software engineering ensures both transactions cannot succeed simultaneously.
 
 ### 2.7 The Learner's Journey
 - **Role Transition:** `Use programs => Understand programs => Write instructions => Build programs`.
