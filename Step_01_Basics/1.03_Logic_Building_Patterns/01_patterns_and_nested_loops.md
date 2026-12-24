@@ -31,15 +31,19 @@ Think of pattern problems like arranging chairs in an auditorium or laying repea
 Almost every pattern can be solved systematically using **nested loops** (an outer loop and one or more inner loops). Instead of guessing loop bounds by trial and error, you can apply a 4-step framework to derive the exact code for any pattern.
 
 ### Deep-Dive Breakdown
-```text
-Outer Loop (i)  ---> Controls the ROWS (lines top to bottom)
-  |
-  +--> Inner Loop (j) ---> Controls the COLUMNS (characters left to right in row i)
-         |
-         +--> Print symbol / space / number
-  |
-  +--> Print newline (endl) after finishing row i
+```mermaid
+flowchart TD
+    R1["Rule 1: Outer Loop (i) -> Count Total Rows"] --> R2["Rule 2: Inner Loop (j) -> Connect Columns to Row i and n"]
+    R2 --> R3["Rule 3: Print Symbol / Space inside Inner Loop + endl After Row"]
+    R3 --> R4{"Rule 4 (Optional): Does Shape Flip?"}
+    R4 -- "Repeated Middle Row" --> TWO["Split into Two n-Row Loops (Patterns 9, 19)"]
+    R4 -- "Single Middle Peak" --> ONE["Single 2*n - 1 Loop + Symmetry Toggle (Patterns 10, 20)"]
 ```
+
+![Nested loop sweep and Rule 4 symmetry split](./assets/01_nested_loops_and_symmetry.svg)
+
+> [!IMPORTANT]
+> Every complex pattern decomposes into sequential horizontal inner loops (such as `[spaces | stars | spaces]` or `[stars | spaces | stars]`) inside each outer row iteration `i`.
 
 1. **Rule 1 (Outer Loop = Lines):** Count the total number of lines (rows) in the pattern. This determines the outer loop range.
 2. **Rule 2 (Inner Loop = Columns connected to Rows):** Focus on what happens in each column of a given row, and find a mathematical relationship connecting the number of columns (or spaces/symbols) to the current row index `i` (and `n`).
@@ -991,6 +995,12 @@ void print18(int n) {
 ### Edge Cases & Interview Pitfalls
 - **Hardcoding `'E'`:** Hardcoding `'E' - i` to `'E'` works only for `n = 5` and produces wrong letters (e.g., `E`, `D E`, `C D E` instead of `C`, `B C`, `A B C`) for any other `n`. Use `'A' + n - 1` for general `1 <= n <= 26`.
 
+```diff
+- for (char ch = 'E' - i; ch <= 'E'; ch++) { // Breaks when n != 5
++ char endChar = 'A' + n - 1;
++ for (char ch = endChar - i; ch <= endChar; ch++) {
+```
+
 ---
 
 ## 22. Pattern 19: Symmetric-Void Pattern
@@ -1251,20 +1261,7 @@ Target Matrix (n = 4)         Transformed Matrix (n - target)
 
 In this transformed matrix, every cell `(i, j)` in the `(2 * n - 1) x (2 * n - 1)` grid stores its **minimum distance to any of the four borders** (`top`, `left`, `right`, `down`). Once we compute `minDist`, we reverse the transformation via `n - minDist` to obtain the original value to print.
 
-```text
-Grid Dimensions: (2*n - 1) rows x (2*n - 1) cols
-Last valid index: (2*n - 1) - 1 = 2*n - 2
-
-          top = i
-             ^
-             |
-left = j <-- (i, j) --> right = (2*n - 2) - j
-             |
-             v
-       down = (2*n - 2) - i
-
-Printed Value = n - min(min(top, down), min(left, right))
-```
+![Pattern 22 concentric ring distance calculation for n=4](./assets/01_pattern22_concentric_rings.svg)
 
 ### Optimal Approach: Direct Coordinate Distance Formula
 - **Thought Process:**
@@ -1319,6 +1316,15 @@ void print22(int n) {
 
 ### Edge Cases & Interview Pitfalls
 - **Off-by-One on `right` and `down`:** Since 0-based indexing on a `(2 * n - 1)` grid ends at index `(2 * n - 1) - 1 = 2 * n - 2`, writing `(2 * n - 1) - j` instead of `(2 * n - 2) - j` shifts the symmetry by `1` and breaks the right and bottom borders.
+
+> [!WARNING]
+> **Last Index Off-by-One Fix (`2 * n - 2`, not `2 * n - 1`):**
+> ```diff
+> - int right = (2 * n - 1) - j;
+> - int down = (2 * n - 1) - i;
+> + int right = (2 * n - 2) - j;
+> + int down = (2 * n - 2) - i;
+> ```
 - **`std::min` Argument Count:** Calling `min(top, down, left, right)` directly causes a compilation error in C++. Use nested `min(min(top, down), min(left, right))` or initializer-list syntax `min({top, down, left, right})`.
 - **Minimum Input (`n = 1`):** `2 * 1 - 1 = 1` iteration (`i = 0, j = 0`), `top = left = right = down = 0`, prints `1`.
 
