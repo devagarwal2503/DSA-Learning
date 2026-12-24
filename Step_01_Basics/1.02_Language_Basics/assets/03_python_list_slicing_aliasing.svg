@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" role="img" aria-label="Python list positive and negative indexing, slicing [1:3], reference aliasing, and shallow copy">
+  <style>
+    .bg { fill: #0d1117; stroke: #30363d; stroke-width: 2; }
+    .panel { fill: #161b22; stroke: #30363d; stroke-width: 1.5; }
+    .panel-warn { fill: #161b22; stroke: #f78166; stroke-opacity: 0.55; stroke-width: 1.5; }
+    .panel-ok { fill: #161b22; stroke: #3fb950; stroke-opacity: 0.55; stroke-width: 1.5; }
+    .cell { fill: #161b22; stroke: #30363d; stroke-width: 1.5; }
+    .pill { fill: #21262d; stroke: #8b949e; stroke-width: 1.2; }
+    .title { font: 700 16px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e6edf3; }
+    .subtitle { font: 400 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #8b949e; }
+    .label-blue { font: 600 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #58a6ff; }
+    .label-purple { font: 600 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #d2a8ff; }
+    .label-white { font: 700 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e6edf3; }
+    .label-small { font: 400 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #8b949e; }
+    .code { font: 600 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e6edf3; }
+    .warn-title { font: 700 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #f78166; }
+    .ok-title { font: 700 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #3fb950; }
+    .warn-note { font: 600 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #ffa198; }
+    .ok-note { font: 600 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #7ee787; }
+
+    @keyframes slicePulse {
+      0%, 15% { stroke-opacity: 0.25; fill-opacity: 0.04; }
+      30%, 60% { stroke-opacity: 1; fill-opacity: 0.16; }
+      75%, 100% { stroke-opacity: 0.25; fill-opacity: 0.04; }
+    }
+    @keyframes warnPulse {
+      0%, 40% { stroke: #30363d; }
+      55%, 85% { stroke: #f78166; }
+      100% { stroke: #30363d; }
+    }
+    @keyframes okPulse {
+      0%, 40% { stroke: #30363d; }
+      55%, 85% { stroke: #3fb950; }
+      100% { stroke: #30363d; }
+    }
+    .slice-box {
+      fill: #58a6ff;
+      stroke: #58a6ff;
+      stroke-width: 2;
+      stroke-dasharray: 6 3;
+      animation: slicePulse 6s ease-in-out infinite;
+    }
+    .shared-box {
+      fill: #21262d;
+      stroke-width: 2;
+      animation: warnPulse 6s ease-in-out infinite;
+    }
+    .copy-box {
+      fill: #21262d;
+      stroke-width: 2;
+      animation: okPulse 6s ease-in-out infinite;
+    }
+  </style>
+
+  <defs>
+    <marker id="arrow-warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f78166"/>
+    </marker>
+    <marker id="arrow-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3fb950"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#58a6ff"/>
+    </marker>
+  </defs>
+
+  <!-- Main Card -->
+  <rect x="2" y="2" width="816" height="346" rx="12" class="bg"/>
+  <text x="410" y="30" text-anchor="middle" class="title">Python List Indexing, Slicing &amp; Reference Semantics</text>
+  <text x="410" y="50" text-anchor="middle" class="subtitle">marks = [85, 72, 91, 80]   |   Half-Open Slice [start:stop)   |   Alias vs Shallow Copy</text>
+
+  <!-- Top Section: Indexing & Slicing -->
+  <text x="206" y="88" text-anchor="end" class="label-blue">Positive Index</text>
+  <text x="206" y="124" text-anchor="end" class="label-white">marks</text>
+  <text x="206" y="160" text-anchor="end" class="label-purple">Negative Index</text>
+
+  <!-- Positive Indices -->
+  <text x="266" y="88" text-anchor="middle" class="label-blue">0</text>
+  <text x="354" y="88" text-anchor="middle" class="label-blue">1</text>
+  <text x="442" y="88" text-anchor="middle" class="label-blue">2</text>
+  <text x="530" y="88" text-anchor="middle" class="label-blue">3</text>
+
+  <!-- Array Cells -->
+  <rect x="226" y="99" width="80" height="40" rx="6" class="cell"/>
+  <rect x="314" y="99" width="80" height="40" rx="6" class="cell"/>
+  <rect x="402" y="99" width="80" height="40" rx="6" class="cell"/>
+  <rect x="490" y="99" width="80" height="40" rx="6" class="cell"/>
+
+  <text x="266" y="124" text-anchor="middle" class="label-white">85</text>
+  <text x="354" y="124" text-anchor="middle" class="label-white">72</text>
+  <text x="442" y="124" text-anchor="middle" class="label-white">91</text>
+  <text x="530" y="124" text-anchor="middle" class="label-white">80</text>
+
+  <!-- Animated Slice Window marks[1:3] -->
+  <rect x="310" y="95" width="176" height="48" rx="8" class="slice-box"/>
+
+  <!-- Negative Indices -->
+  <text x="266" y="160" text-anchor="middle" class="label-purple">-4</text>
+  <text x="354" y="160" text-anchor="middle" class="label-purple">-3</text>
+  <text x="442" y="160" text-anchor="middle" class="label-purple">-2</text>
+  <text x="530" y="160" text-anchor="middle" class="label-purple">-1</text>
+
+  <!-- Right Callout Card -->
+  <rect x="594" y="74" width="202" height="94" rx="8" class="panel"/>
+  <text x="610" y="96" class="code">marks[0]   -&gt; 85</text>
+  <text x="610" y="116" class="code">marks[-1]  -&gt; 80</text>
+  <text x="610" y="138" class="label-blue">marks[1:3] -&gt; [72, 91]</text>
+  <text x="610" y="156" class="label-small">(1 included, 3 excluded)</text>
+
+  <!-- Bottom Left Panel: Aliasing -->
+  <rect x="24" y="186" width="374" height="142" rx="8" class="panel-warn"/>
+  <text x="211" y="210" text-anchor="middle" class="warn-title">1. Alias Assignment: backup = marks</text>
+
+  <rect x="44" y="226" width="80" height="28" rx="6" class="pill"/>
+  <text x="84" y="244" text-anchor="middle" class="code">marks</text>
+
+  <rect x="44" y="266" width="80" height="28" rx="6" class="pill"/>
+  <text x="84" y="284" text-anchor="middle" class="code">backup</text>
+
+  <line x1="124" y1="240" x2="196" y2="254" stroke="#f78166" stroke-width="2" marker-end="url(#arrow-warn)"/>
+  <line x1="124" y1="280" x2="196" y2="266" stroke="#f78166" stroke-width="2" marker-end="url(#arrow-warn)"/>
+
+  <rect x="202" y="232" width="176" height="54" rx="6" class="shared-box"/>
+  <text x="290" y="254" text-anchor="middle" class="code">[85, 72, 91, 80]</text>
+  <text x="290" y="274" text-anchor="middle" class="label-small">SAME object in memory</text>
+
+  <text x="211" y="314" text-anchor="middle" class="warn-note">Mutating backup also mutates marks!</text>
+
+  <!-- Bottom Right Panel: Shallow Copy -->
+  <rect x="422" y="186" width="374" height="142" rx="8" class="panel-ok"/>
+  <text x="609" y="210" text-anchor="middle" class="ok-title">2. Shallow Copy: backup = marks.copy()</text>
+
+  <rect x="442" y="224" width="80" height="28" rx="6" class="pill"/>
+  <text x="482" y="242" text-anchor="middle" class="code">marks</text>
+
+  <rect x="442" y="266" width="80" height="28" rx="6" class="pill"/>
+  <text x="482" y="284" text-anchor="middle" class="code">backup</text>
+
+  <line x1="522" y1="238" x2="594" y2="238" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <line x1="522" y1="280" x2="594" y2="280" stroke="#3fb950" stroke-width="2" marker-end="url(#arrow-ok)"/>
+
+  <rect x="600" y="222" width="178" height="32" rx="6" class="cell"/>
+  <text x="689" y="242" text-anchor="middle" class="code">[85, 72, 91, 80]</text>
+
+  <rect x="600" y="264" width="178" height="32" rx="6" class="copy-box"/>
+  <text x="689" y="284" text-anchor="middle" class="code">[85, 72, 91, 80] (new)</text>
+
+  <text x="609" y="314" text-anchor="middle" class="ok-note">New outer list (nested mutables still shared)</text>
+</svg>
