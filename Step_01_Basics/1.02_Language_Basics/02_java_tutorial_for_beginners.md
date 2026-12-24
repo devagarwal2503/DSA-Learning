@@ -27,12 +27,10 @@
 | **JRE** | Java Runtime Environment | Contains the JVM plus supporting standard libraries needed to run Java programs. |
 | **JVM** | Java Virtual Machine | Executes compiled Java **bytecode** (`.class` files) on the host operating system. |
 
-```text
-+-------------------+     javac      +--------------------+      JVM       +------------------+
-|   Main.java       | -------------> |    Main.class      | -------------> |  Running Program |
-| (Human-readable   |   (Compile)    | (Platform-neutral  |   (Execute)    |  (OS-specific    |
-|   Source Code)    |                |     Bytecode)      |                |    Execution)    |
-+-------------------+                +--------------------+                +------------------+
+```mermaid
+flowchart LR
+    A["Main.java (Source)"] -- "javac (JDK)" --> B["Main.class (Bytecode)"]
+    B -- "JVM (JRE)" --> C["Windows / macOS / Linux Execution"]
 ```
 
 - **Verification Commands:** Run `java -version` and `javac -version` in your terminal. If either fails, ensure the JDK's `bin` folder is added to your system **`PATH`** environment variable and reopen the terminal.
@@ -98,7 +96,12 @@ Every standalone Java program needs a class and a `main` method as its entry poi
 | **Unary Inc/Dec** | `++`, `--` | Increase or decrease by `1` |
 | **Ternary** | `cond ? val1 : val2` | Inline conditional expression |
 
-- **Integer Division Rule:** Dividing two integers discards the fractional part (`157 / 2` evaluates to `78`). To get `78.5`, cast at least one operand **before** dividing: `(double) totalMarks / studentCount` or divide by `2.0`. Casting after (`(double) (157 / 2)`) yields `78.0` because truncation already occurred.
+- **Integer Division Rule:** Dividing two integers discards the fractional part (`157 / 2` evaluates to `78`). Cast at least one operand **before** dividing, or divide by `2.0`:
+
+```diff
+- double avg = (double) (157 / 2); // BUG: 157 / 2 truncates to 78 first -> 78.0
++ double avg = (double) 157 / 2;   // FIX: casts 157 before dividing -> 78.5
+```
 
 ---
 
@@ -110,7 +113,8 @@ Every standalone Java program needs a class and a `main` method as its entry poi
   - `name.length()`: Number of UTF-16 `char` units.
   - `name.charAt(0)`: Character at index `0`.
   - `name.substring(0, 2)`: Characters from index `0` (inclusive) to `2` (exclusive) -> `"As"`.
-- **Equality:** Always use `name.equals("Asha")` to compare text content. `==` compares **object references** (memory addresses), not characters.
+> [!WARNING]
+> **String Equality (`equals` vs `==`):** Always use `name.equals("Asha")` to compare text content. `==` compares **object references** (memory addresses), not characters.
 
 ---
 
@@ -176,29 +180,20 @@ Every standalone Java program needs a class and a `main` method as its entry poi
 2. **Objects, References & Pass-by-Value:**
    - Variables hold **references** to objects, not the objects themselves. `Student alias = first;` makes both variables point to the **same** object in memory.
 
-```text
-   Stack Variables                 Heap Memory
-  +---------------+             +------------------------+
-  | first  -------+-----------> | Student Object 1       |
-  +---------------+      +----> | name: "Asha", marks:85 |
-  | alias  -------+------+      +------------------------+
-  +---------------+
-  | second -------+-----------> +------------------------+
-  +---------------+             | Student Object 2       |
-                                | name: "Ravi", marks:72 |
-                                +------------------------+
-```
+   ![Java Stack references pointing to Heap Student objects](./assets/02_java_stack_heap_references.svg)
 
-   - **Java is ALWAYS Pass-by-Value:** Primitives pass a copy of their value; objects pass a copy of their **reference**. A method can mutate the referenced object, but reassigning the parameter inside the method does not change the caller's reference.
+   > [!IMPORTANT]
+   > **Java is ALWAYS Pass-by-Value:** Primitives pass a copy of their value; objects pass a copy of their **reference**. A method can mutate the referenced object, but reassigning the parameter inside the method does not change the caller's reference.
+
    - **`null` & GC:** A `null` reference points to no object (calling a method on it throws `NullPointerException`). Unreachable objects are reclaimed automatically by **Garbage Collection**.
 3. **Constructor Rules:**
    - Same name as the class, **no return type** (not even `void`).
-   - **Default constructor** is auto-generated *only* if you write zero constructors. **Constructor overloading** allows multiple constructors with different parameter lists.
+   - **Default constructor** (compiler-supplied when zero constructors are declared) vs. **no-argument constructor** (any zero-parameter constructor, written or default) vs. **parameterized constructor**. **Constructor overloading** allows multiple constructors with different parameter lists.
 4. **Access Modifiers & `static`:**
    - `public` (everywhere), `protected` (same package + subclasses), *no modifier / package-private* (same package), `private` (same top-level class).
    - `static` members belong to the **class** (shared across all instances; cannot directly access instance fields without an object reference).
 5. **Inheritance, Overriding & Polymorphism:**
-   - `class Student extends Person` inherits behavior (single direct parent class only). Constructors are not inherited; use `super(...)` to call a parent constructor.
+   - `class Student extends Person` inherits behavior (single direct parent class only). Constructors are not inherited; use `super(...)` to call a parent constructor and `super.methodName()` to call a parent method.
    - **`@Override`:** Subclass replaces a parent instance method. When `Person p = new Student(); p.role();` runs, Java selects `Student`'s `role()` at runtime (**runtime polymorphism**).
    - **Overloading vs. Overriding:** Overloading = same name, different parameter list (return type alone isn't enough). Overriding = subclass redefines an inherited instance method.
 6. **Abstraction (`abstract` Classes & `interface`):**
@@ -324,24 +319,13 @@ public class Main {
 - **Core Gotchas:** Use `.equals()` for `String`s, cast before integer division, use `Integer` in `ArrayList<Integer>`, and remember `.length` (array) vs `.length()` (String) vs `.size()` (ArrayList).
 - **OOP Pillars:** Encapsulation (`private` + getters/setters), Inheritance (`extends`), Polymorphism (`@Override` + dynamic dispatch), Abstraction (`abstract` classes for shared state/code vs `interface` for shared capabilities).
 
-<details>
-<summary>Self-Test Q1: What does `(double) (157 / 2)` output vs `(double) 157 / 2`?</summary>
+### Self-Test Q&A
 
-- `(double) (157 / 2)` outputs `78.0` because `157 / 2` is evaluated first using integer division (`78`), and only then cast to `double`.
-- `(double) 157 / 2` outputs `78.5` because `157` is cast to `double` *before* division, promoting `2` to `2.0`.
+1. **What does `(double) (157 / 2)` output vs `(double) 157 / 2`?**
+   <details><summary>Answer</summary><code>(double) (157 / 2)</code> outputs <code>78.0</code> because <code>157 / 2</code> is evaluated first using integer division (<code>78</code>), and only then cast to <code>double</code>. <code>(double) 157 / 2</code> outputs <code>78.5</code> because <code>157</code> is cast to <code>double</code> <em>before</em> division, promoting <code>2</code> to <code>2.0</code>.</details>
 
-</details>
+2. **Why does `ArrayList<int>` fail to compile, and how do you fix it?**
+   <details><summary>Answer</summary>Java collections and generics require <strong>reference types</strong> as type arguments, not primitives. Fix it by using the <code>Integer</code> wrapper class: <code>ArrayList&lt;Integer&gt; list = new ArrayList&lt;&gt;();</code>. Java handles <code>int</code> &lt;-&gt; <code>Integer</code> conversion automatically via autoboxing.</details>
 
-<details>
-<summary>Self-Test Q2: Why does `ArrayList&lt;int&gt;` fail to compile, and how do you fix it?</summary>
-
-Java collections and generics require **reference types** as type arguments, not primitives. Fix it by using the `Integer` wrapper class: `ArrayList<Integer> list = new ArrayList<>();`. Java handles `int` <-> `Integer` conversion automatically via autoboxing.
-
-</details>
-
-<details>
-<summary>Self-Test Q3: If `Student a = new Student("Asha", 85);` and `Student b = a;`, what happens when `b.setMarks(90)` is called?</summary>
-
-`a.getMarks()` will also return `90`. `b = a` copies the **reference**, not the object, so both `a` and `b` point to the exact same `Student` instance on the heap.
-
-</details>
+3. **If `Student a = new Student("Asha", 85);` and `Student b = a;`, what happens when `b.setMarks(90)` is called?**
+   <details><summary>Answer</summary><code>a.getMarks()</code> will also return <code>90</code>. <code>b = a</code> copies the <strong>reference</strong>, not the object, so both <code>a</code> and <code>b</code> point to the exact same <code>Student</code> instance on the heap.</details>
