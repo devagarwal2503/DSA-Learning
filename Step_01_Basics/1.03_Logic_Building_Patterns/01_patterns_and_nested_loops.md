@@ -2,34 +2,35 @@
 
 > **Sources:** [Watch on YouTube](https://youtu.be/tNm_NNSB3_w) | [Read Article](https://takeuforward.org/blogs/data-structure-and-algorithm/dsa-learning-resources/patterns-logic-building-for-beginners-with-easy-and-medium-problems?source=strivers-a2z-dsa-sheet)  
 > **Step:** Step 1: Learn the Basics | **Module:** 1.03 Logic Building (Patterns) | **Type:** Mixed (Theory + DSA Problems)  
-> **Key Topics:** `patterns`, `nested-loops`, `logic-building`, `symmetry`, `dry-run`
+> **Key Topics:** `patterns`, `nested-loops`, `logic-building`, `symmetry`, `dry-run`  
+> **Chapters:** `00:00` Why Patterns | `01:43` 4 Universal Rules | `04:10` P1 & Online Compilers | `14:18` P2 | `17:32` P3 | `19:50` P4 | `21:00` P5 | `23:38` P6 | `24:33` P7 | `31:10` P8 | `34:16` P9 | `35:10` P10 | `39:21` P11 | `42:15` P12 | `46:52` P13 | `48:42` P14 | `50:57` P15 | `53:03` P16 | `54:43` P17 | `59:44` P18 | `01:01:28` P19 | `01:06:37` P20 | `01:12:27` P21 | `01:15:39` P22
 
 ---
 
-## Part 1: 00:00:00 - 00:40:00
+## 1. Why Pattern Problems Matter & Interview Relevance
 
-### 1. Why Pattern Problems Matter & Interview Relevance
-
-#### Core Intuition & Why It Matters
+### Core Intuition & Why It Matters
 Across almost every topic in Data Structures and Algorithms—whether Dynamic Programming, Graphs, Trees, Arrays, or Binary Search—one programming construct appears everywhere: **loops**. If you do not understand how loops behave in depth or cannot improvise with loop boundaries and conditions, solving DSA problems becomes a struggle.
 
-Think of pattern problems like learning scales on a musical instrument or arranging chairs in an auditorium: before playing complex songs, you practice controlling how many rows of chairs to set up and how many chairs belong in each row. Pattern problems make a program's loop decisions visually obvious on the screen, giving immediate feedback when a boundary condition is off by one.
+Think of pattern problems like arranging chairs in an auditorium or laying repeating floor tiles: some patterns **repeat** a fixed rule (alternating black and white tiles), while others **grow** row by row (row 1 has 1 chair, row 2 has 2 chairs, row 3 has 3 chairs). Pattern problems make a program's loop decisions visually obvious on the screen, forcing you to answer two foundational questions:
+1. **How many times should an action repeat?** (loop bounds)
+2. **What should happen each time?** (printed character, space, or state update)
 
-#### Deep-Dive Breakdown
+### Deep-Dive Breakdown
 1. **Mastering Nested Loops:** Pattern problems force you to separate row control (outer loop) from column control (inner loop) and express column counts as a mathematical function of the current row.
 2. **Interview Reality Check:** Top-tier product-based companies generally do **not** ask star/number pattern printing questions directly in interviews (though some service-based companies like TCS may occasionally ask them). Their real value is building rock-solid loop fluency before you start core DSA.
 
-#### Common Pitfalls & Misconceptions
+### Common Pitfalls & Misconceptions
 - **Skipping patterns because they aren't asked in interviews:** Treating patterns as "too basic" often leads to off-by-one bugs later in 2D matrices, DP tables, and sliding window loops.
 
 ---
 
-### 2. The 4 Universal Rules for Printing Any Pattern
+## 2. The 4 Universal Rules for Printing Any Pattern
 
-#### Core Intuition & Why It Matters
+### Core Intuition & Why It Matters
 Almost every pattern can be solved systematically using **nested loops** (an outer loop and one or more inner loops). Instead of guessing loop bounds by trial and error, you can apply a 4-step framework to derive the exact code for any pattern.
 
-#### Deep-Dive Breakdown
+### Deep-Dive Breakdown
 ```text
 Outer Loop (i)  ---> Controls the ROWS (lines top to bottom)
   |
@@ -47,12 +48,12 @@ Outer Loop (i)  ---> Controls the ROWS (lines top to bottom)
 
 ---
 
-### 3. Online Compilers, Test Cases, and Output Formatting
+## 3. Online Compilers, Test Cases, and Output Formatting
 
-#### Core Intuition & Why It Matters
+### Core Intuition & Why It Matters
 When practicing locally in VS Code, you write `int main()` and test a single input `n`. In online coding platforms (CodeStudio, LeetCode, GFG) and technical assessments, `main()` is hidden on the backend and executes your function against **multiple test cases**.
 
-#### Deep-Dive Breakdown
+### Deep-Dive Breakdown
 1. **Backend Test Case Driver:** Online judges read an integer `t` (number of test cases) and run a loop `t` times, reading `n` and calling your function each time:
 ```cpp
 int main() {
@@ -66,17 +67,17 @@ int main() {
     return 0;
 }
 ```
-2. **Spacing & Formatting Precision:** Always check whether the judge expects a space between characters (`cout << "* ";`) or no space (`cout << "*";`). Missing spaces will fail sample test cases even if the loop logic is right.
+2. **Spacing & Formatting Precision:** Always check whether the judge expects a space between characters (`cout << "* ";`) or no space (`cout << "*";`). Missing or extra spaces will fail sample test cases even when the loop logic is right.
 
 ---
 
-### 4. Pattern 1: Rectangular Star Pattern (`N x N`)
+## 4. Pattern 1: Rectangular Star Pattern (`N x N`)
 
-#### Problem Statement & Constraints
-Given an integer `n`, print an `n x n` grid filled with `*`.
+### Problem Statement & Constraints
+Given an integer `n` (`n >= 1`), print an `n x n` grid filled with `*`.
 
-**Sample Input:** `n = 4`  
-**Sample Output:**
+- **Sample Input:** `n = 4`
+- **Sample Output:**
 ```text
 * * * *
 * * * *
@@ -84,12 +85,12 @@ Given an integer `n`, print an `n x n` grid filled with `*`.
 * * * *
 ```
 
-#### Intuition & Pattern Recognition
+### Intuition & Pattern Recognition
 - **Rule 1:** There are `n` rows (`i = 0` to `n - 1`).
 - **Rule 2:** Every single row (`0, 1, 2, ..., n - 1`) prints `n` stars (`j = 0` to `n - 1`).
 - **Rule 3:** Print `"* "` inside the inner loop and `endl` after the inner loop.
 
-#### Optimal Approach
+### Optimal Approach
 **Step-by-Step Dry Run (`n = 4`):**
 ```text
 i = 0: j = 0, 1, 2, 3 -> prints * * * * -> endl
@@ -114,26 +115,21 @@ void print1(int n) {
 ```
 
 - **Time Complexity:** `O(N^2)` (outer loop runs `N` times, inner loop runs `N` times per row).
-- **Space Complexity:** `O(1)` (no extra data structures used).
+- **Space Complexity:** `O(1)` auxiliary space.
 
-#### Complexity Comparison
-| Approach | Time Complexity | Space Complexity | Trade-offs |
-| :--- | :--- | :--- | :--- |
-| Nested Loops | `O(N^2)` | `O(1)` | Optimal; `N^2` characters must be printed |
-
-#### Edge Cases & Interview Pitfalls
+### Edge Cases & Interview Pitfalls
 - Using the same loop variable `i` for both outer and inner loops causes an infinite loop or premature termination—always use a distinct variable `j` for the inner loop.
 - Forgetting `cout << endl;` prints all `N^2` stars on a single line.
 
 ---
 
-### 5. Pattern 2: Right-Angled Triangle Star Pattern
+## 5. Pattern 2: Right-Angled Triangle Star Pattern
 
-#### Problem Statement & Constraints
-Given `n`, print a lower-left right-angled triangle of `*` with `n` rows.
+### Problem Statement & Constraints
+Given `n` (`n >= 1`), print a lower-left right-angled triangle of `*` with `n` rows.
 
-**Sample Input:** `n = 5`  
-**Sample Output:**
+- **Sample Input:** `n = 5`
+- **Sample Output:**
 ```text
 *
 * *
@@ -142,14 +138,14 @@ Given `n`, print a lower-left right-angled triangle of `*` with `n` rows.
 * * * * *
 ```
 
-#### Intuition & Pattern Recognition
+### Intuition & Pattern Recognition
 Using 0-based row indexing (`i = 0` to `n - 1`):
 - Row `0` -> `1` star
 - Row `1` -> `2` stars
 - Row `2` -> `3` stars
 - Row `i` -> `i + 1` stars (`j` runs from `0` to `i` inclusive).
 
-#### Optimal Approach
+### Optimal Approach
 **Dry Run (`n = 3`):**
 - `i = 0`: `j` runs `0..0` (1 star) -> `*`
 - `i = 1`: `j` runs `0..1` (2 stars) -> `* *`
@@ -168,22 +164,20 @@ void print2(int n) {
 ```
 
 - **Time Complexity:** `O(N^2)` (total prints = `1 + 2 + ... + N = N * (N + 1) / 2`).
-- **Space Complexity:** `O(1)`.
+- **Space Complexity:** `O(1)` auxiliary space.
 
-#### Complexity Comparison
-| Approach | Time Complexity | Space Complexity | Trade-offs |
-| :--- | :--- | :--- | :--- |
-| Nested Loops (`j <= i`) | `O(N^2)` | `O(1)` | Optimal for triangular output |
+### Edge Cases & Interview Pitfalls
+- Using `j < i` instead of `j <= i` leaves row `0` blank and prints one fewer star per row.
 
 ---
 
-### 6. Pattern 3: Right-Angled Number Pyramid
+## 6. Pattern 3: Right-Angled Number Pyramid
 
-#### Problem Statement & Constraints
-Given `n`, print `n` rows where row `i` (1-indexed) prints integers from `1` to `i`.
+### Problem Statement & Constraints
+Given `n` (`n >= 1`), print `n` rows where row `i` (1-indexed) prints integers from `1` to `i`.
 
-**Sample Input:** `n = 5`  
-**Sample Output:**
+- **Sample Input:** `n = 5`
+- **Sample Output:**
 ```text
 1
 1 2
@@ -192,10 +186,10 @@ Given `n`, print `n` rows where row `i` (1-indexed) prints integers from `1` to 
 1 2 3 4 5
 ```
 
-#### Intuition & Pattern Recognition
+### Intuition & Pattern Recognition
 Switching to 1-based indexing (`i = 1` to `n`) makes the column values match `j` directly: in row `i`, `j` goes from `1` to `i`, and we print `j`.
 
-#### Optimal Approach
+### Optimal Approach
 ```cpp
 void print3(int n) {
     for (int i = 1; i <= n; i++) {
@@ -209,22 +203,17 @@ void print3(int n) {
 ```
 
 - **Time Complexity:** `O(N^2)`.
-- **Space Complexity:** `O(1)`.
-
-#### Complexity Comparison
-| Approach | Time Complexity | Space Complexity | Trade-offs |
-| :--- | :--- | :--- | :--- |
-| 1-Based Nested Loops | `O(N^2)` | `O(1)` | Cleanest mapping between `j` and printed value |
+- **Space Complexity:** `O(1)` auxiliary space.
 
 ---
 
-### 7. Pattern 4: Right-Angled Number Pyramid II
+## 7. Pattern 4: Right-Angled Number Pyramid II
 
-#### Problem Statement & Constraints
-Given `n`, print `n` rows where row `i` (1-indexed) prints the row number `i`, repeated `i` times.
+### Problem Statement & Constraints
+Given `n` (`n >= 1`), print `n` rows where row `i` (1-indexed) prints the row number `i`, repeated `i` times.
 
-**Sample Input:** `n = 5`  
-**Sample Output:**
+- **Sample Input:** `n = 5`
+- **Sample Output:**
 ```text
 1
 2 2
@@ -233,10 +222,10 @@ Given `n`, print `n` rows where row `i` (1-indexed) prints the row number `i`, r
 5 5 5 5 5
 ```
 
-#### Intuition & Pattern Recognition
+### Intuition & Pattern Recognition
 The grid shape is identical to Pattern 3 (`i` goes `1..n`, `j` goes `1..i`). The only difference is **what** we print inside the inner loop: instead of the column counter `j`, we print the row number `i`.
 
-#### Optimal Approach
+### Optimal Approach
 ```cpp
 void print4(int n) {
     for (int i = 1; i <= n; i++) {
@@ -250,22 +239,17 @@ void print4(int n) {
 ```
 
 - **Time Complexity:** `O(N^2)`.
-- **Space Complexity:** `O(1)`.
-
-#### Complexity Comparison
-| Approach | Time Complexity | Space Complexity | Trade-offs |
-| :--- | :--- | :--- | :--- |
-| 1-Based Nested Loops | `O(N^2)` | `O(1)` | Same loop structure as Pattern 3; prints `i` |
+- **Space Complexity:** `O(1)` auxiliary space.
 
 ---
 
-### 8. Pattern 5: Inverted Right Pyramid (Stars)
+## 8. Pattern 5: Inverted Right Pyramid (Stars)
 
-#### Problem Statement & Constraints
-Given `n`, print an inverted right-angled star triangle starting with `n` stars on the first row down to `1` star on the `n`-th row.
+### Problem Statement & Constraints
+Given `n` (`n >= 1`), print an inverted right-angled star triangle starting with `n` stars on the first row down to `1` star on the `n`-th row.
 
-**Sample Input:** `n = 5`  
-**Sample Output:**
+- **Sample Input:** `n = 5`
+- **Sample Output:**
 ```text
 * * * * *
 * * * *
@@ -274,7 +258,7 @@ Given `n`, print an inverted right-angled star triangle starting with `n` stars 
 *
 ```
 
-#### Intuition & Pattern Recognition
+### Intuition & Pattern Recognition
 Using 1-based row indexing (`i = 1` to `n`) for `n = 5`:
 - Row `1` -> `5` stars (`5 - 1 + 1`)
 - Row `2` -> `4` stars (`5 - 2 + 1`)
@@ -282,9 +266,9 @@ Using 1-based row indexing (`i = 1` to `n`) for `n = 5`:
 - Row `4` -> `2` stars (`5 - 4 + 1`)
 - Row `5` -> `1` star (`5 - 5 + 1`)
 
-General formula for stars in row `i`: `n - i + 1`.
+General formula for stars in 1-indexed row `i`: `n - i + 1`.
 
-#### Optimal Approach
+### Optimal Approach
 ```cpp
 void print5(int n) {
     for (int i = 1; i <= n; i++) {
@@ -298,25 +282,20 @@ void print5(int n) {
 ```
 
 - **Time Complexity:** `O(N^2)`.
-- **Space Complexity:** `O(1)`.
+- **Space Complexity:** `O(1)` auxiliary space.
 
-#### Complexity Comparison
-| Approach | Time Complexity | Space Complexity | Trade-offs |
-| :--- | :--- | :--- | :--- |
-| Formula `n - i + 1` | `O(N^2)` | `O(1)` | Optimal; avoids reverse-loop confusion |
-
-#### Edge Cases & Interview Pitfalls
+### Edge Cases & Interview Pitfalls
 - If you start `i` from `0` instead of `1`, the formula changes to `n - i` (not `n - i + 1`). Always verify row `0` or row `1` by hand.
 
 ---
 
-### 9. Pattern 6: Inverted Numbered Right Pyramid
+## 9. Pattern 6: Inverted Numbered Right Pyramid
 
-#### Problem Statement & Constraints
-Given `n`, print `n` rows where row `i` (1-indexed) prints integers from `1` to `n - i + 1`.
+### Problem Statement & Constraints
+Given `n` (`n >= 1`), print `n` rows where row `i` (1-indexed) prints integers from `1` to `n - i + 1`.
 
-**Sample Input:** `n = 5`  
-**Sample Output:**
+- **Sample Input:** `n = 5`
+- **Sample Output:**
 ```text
 1 2 3 4 5
 1 2 3 4
@@ -325,10 +304,10 @@ Given `n`, print `n` rows where row `i` (1-indexed) prints integers from `1` to 
 1
 ```
 
-#### Intuition & Pattern Recognition
+### Intuition & Pattern Recognition
 Identical count per row as Pattern 5 (`n - i + 1`), except `j` starts at `1` (`j <= n - i + 1`) and we print `j`.
 
-#### Optimal Approach
+### Optimal Approach
 ```cpp
 void print6(int n) {
     for (int i = 1; i <= n; i++) {
@@ -341,22 +320,17 @@ void print6(int n) {
 ```
 
 - **Time Complexity:** `O(N^2)`.
-- **Space Complexity:** `O(1)`.
-
-#### Complexity Comparison
-| Approach | Time Complexity | Space Complexity | Trade-offs |
-| :--- | :--- | :--- | :--- |
-| 1-Based Inverted Loop | `O(N^2)` | `O(1)` | Optimal |
+- **Space Complexity:** `O(1)` auxiliary space.
 
 ---
 
-### 10. Pattern 7: Star Pyramid (Centered Equilateral Triangle)
+## 10. Pattern 7: Star Pyramid (Centered Equilateral Triangle)
 
-#### Problem Statement & Constraints
-Given `n`, print a centered star pyramid of height `n` with `2 * n - 1` maximum width.
+### Problem Statement & Constraints
+Given `n` (`n >= 1`), print a centered star pyramid of height `n` with `2 * n - 1` maximum width.
 
-**Sample Input:** `n = 5`  
-**Sample Output:**
+- **Sample Input:** `n = 5`
+- **Sample Output:**
 ```text
     *
    ***
@@ -365,7 +339,7 @@ Given `n`, print a centered star pyramid of height `n` with `2 * n - 1` maximum 
 *********
 ```
 
-#### Intuition & Pattern Recognition
+### Intuition & Pattern Recognition
 Break each row into three sequential parts: `[leading spaces, stars, trailing spaces]`. For `n = 5` using 0-based `i` (`0` to `4`):
 
 ```text
@@ -381,7 +355,7 @@ Row i | Spaces | Stars | Spaces
 - **Spaces formula:** `n - i - 1`
 - **Stars formula:** `2 * i + 1`
 
-#### Optimal Approach
+### Optimal Approach
 Use three sequential inner loops inside the outer row loop.
 
 ```cpp
@@ -405,22 +379,20 @@ void print7(int n) {
 ```
 
 - **Time Complexity:** `O(N^2)` (each row prints `2 * N - 1` characters).
-- **Space Complexity:** `O(1)`.
+- **Space Complexity:** `O(1)` auxiliary space.
 
-#### Complexity Comparison
-| Approach | Time Complexity | Space Complexity | Trade-offs |
-| :--- | :--- | :--- | :--- |
-| 3 Sequential Inner Loops | `O(N^2)` | `O(1)` | Clean separation of spaces and stars |
+### Edge Cases & Interview Pitfalls
+- Some online judges strip or forbid trailing spaces after the stars—if a judge fails on whitespace, omit the 3rd (trailing spaces) loop while keeping the leading spaces.
 
 ---
 
-### 11. Pattern 8: Inverted Star Pyramid
+## 11. Pattern 8: Inverted Star Pyramid
 
-#### Problem Statement & Constraints
-Given `n`, print an inverted centered star pyramid of height `n`.
+### Problem Statement & Constraints
+Given `n` (`n >= 1`), print an inverted centered star pyramid of height `n`.
 
-**Sample Input:** `n = 5`  
-**Sample Output:**
+- **Sample Input:** `n = 5`
+- **Sample Output:**
 ```text
 *********
  *******
@@ -429,7 +401,7 @@ Given `n`, print an inverted centered star pyramid of height `n`.
     *
 ```
 
-#### Intuition & Pattern Recognition
+### Intuition & Pattern Recognition
 Again break each row (`0`-based `i = 0` to `n - 1`) into `[spaces, stars, spaces]`:
 
 ```text
@@ -445,7 +417,7 @@ Row i | Spaces | Stars | Spaces
 - **Spaces formula:** `i`
 - **Stars formula:** `2 * n - (2 * i + 1)`
 
-#### Optimal Approach
+### Optimal Approach
 ```cpp
 void print8(int n) {
     for (int i = 0; i < n; i++) {
@@ -467,24 +439,34 @@ void print8(int n) {
 ```
 
 - **Time Complexity:** `O(N^2)`.
-- **Space Complexity:** `O(1)`.
-
-#### Complexity Comparison
-| Approach | Time Complexity | Space Complexity | Trade-offs |
-| :--- | :--- | :--- | :--- |
-| 3 Sequential Inner Loops | `O(N^2)` | `O(1)` | Mirrors Pattern 7 cleanly |
+- **Space Complexity:** `O(1)` auxiliary space.
 
 ---
 
-### 12. Pattern 9: Diamond Star Pattern
+## 12. Pattern 9: Diamond Star Pattern
 
-#### Problem Statement & Constraints
-Given `n`, print a diamond shape formed by an upright pyramid of `n` rows followed directly by an inverted pyramid of `n` rows (`2 * n` rows total).
+### Problem Statement & Constraints
+Given `n` (`n >= 1`), print a diamond shape formed by an upright pyramid of `n` rows followed directly by an inverted pyramid of `n` rows (`2 * n` rows total).
 
-#### Intuition & Pattern Recognition
+- **Sample Input:** `n = 5`
+- **Sample Output:**
+```text
+    *
+   ***
+  *****
+ *******
+*********
+*********
+ *******
+  *****
+   ***
+    *
+```
+
+### Intuition & Pattern Recognition
 This pattern is an exact vertical concatenation of **Pattern 7** (`print7(n)`) and **Pattern 8** (`print8(n)`), where the two middle rows both have `2 * n - 1` stars. Instead of rewriting loops, we compose the two functions.
 
-#### Optimal Approach
+### Optimal Approach
 ```cpp
 void print9(int n) {
     print7(n);
@@ -493,22 +475,17 @@ void print9(int n) {
 ```
 
 - **Time Complexity:** `O(N^2)`.
-- **Space Complexity:** `O(1)`.
-
-#### Complexity Comparison
-| Approach | Time Complexity | Space Complexity | Trade-offs |
-| :--- | :--- | :--- | :--- |
-| Function Composition (`print7` + `print8`) | `O(N^2)` | `O(1)` | Reusable, modular, zero duplicate code |
+- **Space Complexity:** `O(1)` auxiliary space.
 
 ---
 
-### 13. Pattern 10: Half Diamond Star Pattern
+## 13. Pattern 10: Half Diamond Star Pattern
 
-#### Problem Statement & Constraints
-Given `n`, print a half-diamond of `2 * n - 1` rows where stars grow from `1` to `n` and then shrink back down to `1`.
+### Problem Statement & Constraints
+Given `n` (`n >= 1`), print a half-diamond of `2 * n - 1` rows where stars grow from `1` to `n` and then shrink back down to `1`.
 
-**Sample Input:** `n = 5`  
-**Sample Output:**
+- **Sample Input:** `n = 5`
+- **Sample Output:**
 ```text
 *
 **
@@ -521,14 +498,14 @@ Given `n`, print a half-diamond of `2 * n - 1` rows where stars grow from `1` to
 *
 ```
 
-#### Intuition & Pattern Recognition
+### Intuition & Pattern Recognition
 Unlike Pattern 9, the middle peak (`5` stars) appears **only once**—we cannot simply stack Pattern 2 and Pattern 5 without adjustment. Here we apply **Rule 4 (Observe Symmetry)**:
 - Total rows = `2 * n - 1` (`i = 1` to `2 * n - 1`).
 - Line of symmetry is at row `n` (`i = 5`).
 - For `i <= n`: `stars = i` (`1, 2, 3, 4, 5`).
 - For `i > n`: `stars = 2 * n - i` (for `n = 5`: row `6 -> 4`, row `7 -> 3`, row `8 -> 2`, row `9 -> 1`).
 
-#### Optimal Approach
+### Optimal Approach
 **Dry Run (`n = 5`):**
 - `i = 1..5`: `i > 5` is false -> `stars = i` (`1, 2, 3, 4, 5`).
 - `i = 6`: `6 > 5` is true -> `stars = 10 - 6 = 4`.
@@ -549,22 +526,17 @@ void print10(int n) {
 ```
 
 - **Time Complexity:** `O(N^2)`.
-- **Space Complexity:** `O(1)`.
-
-#### Complexity Comparison
-| Approach | Time Complexity | Space Complexity | Trade-offs |
-| :--- | :--- | :--- | :--- |
-| Symmetry Split (`if (i > n)`) | `O(N^2)` | `O(1)` | Single outer loop; avoids duplicating the peak row |
+- **Space Complexity:** `O(1)` auxiliary space.
 
 ---
 
-### 14. Pattern 11: Binary Number Triangle Pattern *(In Progress — Continues in Part 2)*
+## 14. Pattern 11: Binary Number Triangle Pattern
 
-#### Problem Statement & Constraints
-Given `n`, print a right-angled triangle of alternating `1`s and `0`s.
+### Problem Statement & Constraints
+Given `n` (`n >= 1`), print a right-angled triangle of `n` rows filled with alternating `1`s and `0`s.
 
-**Sample Input:** `n = 5`  
-**Sample Output:**
+- **Sample Input:** `n = 5`
+- **Sample Output:**
 ```text
 1
 0 1
@@ -573,23 +545,12 @@ Given `n`, print a right-angled triangle of alternating `1`s and `0`s.
 1 0 1 0 1
 ```
 
-#### Intuition & Setup Covered in This Segment
-- **Rule 1 (Outer Loop):** There are `n` rows (`for (int i = 0; i < n; i++)`).
-- The inner loop logic (determining whether row `i` starts with `1` or `0` and flipping the digit across columns) begins at the end of this segment and is completed in Part 2.
+### Intuition & Pattern Recognition
+Observing the first column down the rows, the starting digit depends strictly on row parity:
+- Under **0-based** indexing (`i = 0, 1, 2, ...`): **even** rows (`i = 0, 2, 4, ...`) start with `1`, and **odd** rows (`i = 1, 3, ...`) start with `0`. *(If using 1-based row numbers `1, 2, 3, ...`, the rule flips: odd rows start with `1`, even rows start with `0`.)*
+- Within any row, every subsequent column **flips** the previous bit (`1 -> 0` and `0 -> 1`), computed cleanly in arithmetic as `start = 1 - start`.
 
----
-
-## Part 2: 00:40:00 - 01:20:00
-
-### Pattern 11: Binary Number Triangle (Continuation)
-
-#### Intuition & Pattern Recognition
-Picking up from the row-level observation of the binary triangle (`1`, `01`, `101`, `0101`, `10101`), the starting digit of each row depends strictly on whether the 0-indexed row number `i` is even or odd:
-- **Even rows** (`i = 0, 2, 4, ...`) always start with `1`.
-- **Odd rows** (`i = 1, 3, 5, ...`) always start with `0`.
-- Within any row, every subsequent column simply **flips** the previous bit (`1 -> 0` and `0 -> 1`), which is cleanly computed in arithmetic as `start = 1 - start`.
-
-#### Approach: Row-Parity Initialization with Bit Flipping
+### Optimal Approach: Row-Parity Initialization with Bit Flipping
 - **Thought Process:**
   1. Run the outer loop `i` from `0` to `n - 1`.
   2. Initialize `start = 1` if `i % 2 == 0`, else `start = 0`.
@@ -611,12 +572,12 @@ i = 4 (even) -> start = 1 | j = 0..4: prints 1 0 1 0 1
 void print11(int n) {
     int start = 1;
     for (int i = 0; i < n; i++) {
-        // Even rows start with 1, odd rows start with 0
+        // 0-based: even rows start with 1, odd rows start with 0
         if (i % 2 == 0) start = 1;
         else start = 0;
 
         for (int j = 0; j <= i; j++) {
-            cout << start;
+            cout << start << " "; // Omit << " " if judge expects contiguous digits
             // Flip between 1 and 0
             start = 1 - start;
         }
@@ -625,23 +586,21 @@ void print11(int n) {
 }
 ```
 
-- **Complexity Analysis:**
-  - **Time Complexity:** `O(N^2)` — The inner loop runs `1 + 2 + ... + N = N * (N + 1) / 2` times.
-  - **Space Complexity:** `O(1)` — Only a single `start` variable is used.
+- **Time Complexity:** `O(N^2)` — the inner loop runs `1 + 2 + ... + N = N * (N + 1) / 2` times.
+- **Space Complexity:** `O(1)` auxiliary space.
 
-#### Edge Cases & Interview Pitfalls
+### Edge Cases & Interview Pitfalls
 - **Off-by-one inner loop bound (`j < i` vs `j <= i`):** Using `j < i` skips row `0` completely (printing nothing on the first line) and prints one fewer character per row. Always use `j <= i` for 0-indexed right-angled triangles.
 
 ---
 
-### Pattern 12: Number Crown
+## 15. Pattern 12: Number Crown
 
-#### Problem Statement & Constraints
-Given an integer `n`, print a symmetric number crown of `n` rows where each row `i` (`1`-indexed) prints numbers `1` to `i`, followed by spaces, followed by `i` down to `1`.
+### Problem Statement & Constraints
+Given an integer `n` (`n >= 1`), print a symmetric number crown of `n` rows where each row `i` (`1`-indexed) prints numbers `1` to `i`, followed by spaces, followed by `i` down to `1`.
 
 - **Sample Input:** `n = 4`
 - **Sample Output:**
-
 ```text
 1      1
 12    21
@@ -649,7 +608,7 @@ Given an integer `n`, print a symmetric number crown of `n` rows where each row 
 12344321
 ```
 
-#### Intuition & Pattern Recognition
+### Intuition & Pattern Recognition
 This pattern mirrors the three-part horizontal structure `[numbers | spaces | numbers]`, similar to Pattern 7's `[spaces | stars | spaces]`. Counting the components per row for `n = 4`:
 
 ```text
@@ -665,7 +624,7 @@ Row (i) | Left Numbers | Spaces | Right Numbers
 - **Left numbers:** `1` up to `i`.
 - **Right numbers:** `i` down to `1`.
 
-#### Approach: Three Sequential Inner Loops
+### Optimal Approach: Three Sequential Inner Loops
 - **Thought Process:**
   1. Initialize `space = 2 * (n - 1)` before the outer loop.
   2. For each row `i` from `1` to `n`:
@@ -705,24 +664,22 @@ void print12(int n) {
 }
 ```
 
-- **Complexity Analysis:**
-  - **Time Complexity:** `O(N^2)` — Each row prints `2 * n` characters in total across numbers and spaces.
-  - **Space Complexity:** `O(1)`.
+- **Time Complexity:** `O(N^2)` — each row prints `2 * N` characters in total across numbers and spaces.
+- **Space Complexity:** `O(1)` auxiliary space.
 
-#### Edge Cases & Interview Pitfalls
+### Edge Cases & Interview Pitfalls
 - **Initializing `space` with a hardcoded constant:** Always compute `2 * (n - 1)` dynamically rather than hardcoding `6` (for `n = 4`) so the function works for any `n`.
 - **Right-side loop termination:** Ensure the decrementing loop checks `j >= 1` (not `j >= 0`).
 
 ---
 
-### Pattern 13: Increasing Number Triangle
+## 16. Pattern 13: Increasing Number Triangle
 
-#### Problem Statement & Constraints
-Given an integer `n`, print a right-angled triangle of `n` rows filled with consecutive natural numbers starting from `1`.
+### Problem Statement & Constraints
+Given an integer `n` (`n >= 1`), print a right-angled triangle of `n` rows filled with consecutive natural numbers starting from `1`.
 
 - **Sample Input:** `n = 5`
 - **Sample Output:**
-
 ```text
 1 
 2 3 
@@ -731,10 +688,10 @@ Given an integer `n`, print a right-angled triangle of `n` rows filled with cons
 11 12 13 14 15 
 ```
 
-#### Intuition & Pattern Recognition
+### Intuition & Pattern Recognition
 Row `i` (`1`-indexed) contains `i` numbers. Unlike earlier number triangles where each row restarted from `1`, the value continues incrementing across rows. A single persistent counter `num = 1` declared outside the outer loop handles this seamlessly.
 
-#### Approach: Persistent Counter in Right-Angled Triangle
+### Optimal Approach: Persistent Counter in Right-Angled Triangle
 - **Thought Process:**
   1. Declare `int num = 1;` before the outer loop.
   2. Run `i` from `1` to `n` and `j` from `1` to `i`.
@@ -758,23 +715,21 @@ void print13(int n) {
 }
 ```
 
-- **Complexity Analysis:**
-  - **Time Complexity:** `O(N^2)`.
-  - **Space Complexity:** `O(1)`.
+- **Time Complexity:** `O(N^2)`.
+- **Space Complexity:** `O(1)` auxiliary space.
 
-#### Edge Cases & Interview Pitfalls
+### Edge Cases & Interview Pitfalls
 - **Resetting `num` inside the outer loop:** If `int num = 1;` is placed inside the outer `for` loop, every row will restart at `1` (reproducing Pattern 3 instead of Pattern 13).
 
 ---
 
-### Pattern 14: Increasing Letter Triangle
+## 17. Pattern 14: Increasing Letter Triangle
 
-#### Problem Statement & Constraints
-Given an integer `n`, print a right-angled triangle of `n` rows where row `i` (`0`-indexed) prints uppercase English letters starting from `'A'` up to `'A' + i`.
+### Problem Statement & Constraints
+Given an integer `n` (`1 <= n <= 26`), print a right-angled triangle of `n` rows where row `i` (`0`-indexed) prints uppercase English letters starting from `'A'` up to `'A' + i`.
 
 - **Sample Input:** `n = 5`
 - **Sample Output:**
-
 ```text
 A 
 A B 
@@ -783,16 +738,16 @@ A B C D
 A B C D E 
 ```
 
-#### Intuition & Pattern Recognition
+### Intuition & Pattern Recognition
 Characters in C++ are stored as **ASCII** integer values (`'A'` is `65`, `'B'` is `66`, `'C'` is `67`, etc.). Therefore, we can loop directly over a `char` variable `ch` starting at `'A'` and ending at `'A' + i`.
 - When `i = 0`: `'A' + 0` is `'A'` -> loops `'A'` to `'A'`.
 - When `i = 2`: `'A' + 2` is `'C'` -> loops `'A'` to `'C'`.
 
-#### Approach: Direct Character Looping via ASCII Arithmetic
+### Optimal Approach: Direct Character Looping via ASCII Arithmetic
 - **Thought Process:**
   1. Outer loop `i` from `0` to `n - 1`.
   2. Inner loop `char ch = 'A'; ch <= 'A' + i; ch++`.
-  3. Print `ch` (with a trailing space if desired) and `endl` after each row.
+  3. Print `ch` (with a trailing space) and `endl` after each row.
 - **Step-by-Step Dry Run (`n = 3`):**
   - `i = 0`: `ch` runs `'A'` to `'A'` -> `A`
   - `i = 1`: `ch` runs `'A'` to `'B'` -> `A B`
@@ -811,23 +766,21 @@ void print14(int n) {
 }
 ```
 
-- **Complexity Analysis:**
-  - **Time Complexity:** `O(N^2)`.
-  - **Space Complexity:** `O(1)`.
+- **Time Complexity:** `O(N^2)`.
+- **Space Complexity:** `O(1)` auxiliary space.
 
-#### Edge Cases & Interview Pitfalls
-- **Overflowing past `'Z'`:** For `n <= 26`, `'A' + i` stays within uppercase `'A'..'Z'`. Standard pattern problems assume `1 <= n <= 26`.
+### Edge Cases & Interview Pitfalls
+- **Overflowing past `'Z'`:** For `1 <= n <= 26`, `'A' + i` stays within uppercase `'A'..'Z'`.
 
 ---
 
-### Pattern 15: Reverse Letter Triangle
+## 18. Pattern 15: Reverse Letter Triangle
 
-#### Problem Statement & Constraints
-Given an integer `n`, print an inverted right-angled triangle of `n` rows starting from `'A'` up to `'A' + (n - i - 1)` on row `i` (`0`-indexed).
+### Problem Statement & Constraints
+Given an integer `n` (`1 <= n <= 26`), print an inverted right-angled triangle of `n` rows starting from `'A'` up to `'A' + (n - i - 1)` on row `i` (`0`-indexed).
 
 - **Sample Input:** `n = 5`
 - **Sample Output:**
-
 ```text
 A B C D E 
 A B C D 
@@ -836,10 +789,10 @@ A B
 A 
 ```
 
-#### Intuition & Pattern Recognition
-In row `0` (for `n = 5`), we print `5` characters (`A` to `E`), which corresponds to `'A' + 4`, NOT `'A' + 5`. In general, the last character on 0-indexed row `i` is `'A' + (n - i - 1)`.
+### Intuition & Pattern Recognition
+In row `0` (for `n = 5`), we print `5` characters (`A` to `E`), which corresponds to `'A' + 4`, **not** `'A' + 5`. In general, the last character on 0-indexed row `i` is `'A' + (n - i - 1)`.
 
-#### Approach: Shrinking ASCII Upper Bound
+### Optimal Approach: Shrinking ASCII Upper Bound
 - **Thought Process:**
   1. Outer loop `i` from `0` to `n - 1`.
   2. Inner loop `char ch = 'A'; ch <= 'A' + (n - i - 1); ch++`.
@@ -860,23 +813,21 @@ void print15(int n) {
 }
 ```
 
-- **Complexity Analysis:**
-  - **Time Complexity:** `O(N^2)`.
-  - **Space Complexity:** `O(1)`.
+- **Time Complexity:** `O(N^2)`.
+- **Space Complexity:** `O(1)` auxiliary space.
 
-#### Edge Cases & Interview Pitfalls
+### Edge Cases & Interview Pitfalls
 - **Using `'A' + (n - i)` instead of `'A' + (n - i - 1)`:** Because `'A'` itself is counted as the 1st character (`'A' + 0`), adding `n - i` prints `n - i + 1` characters (starting at `A B C D E F` for `n = 5`).
 
 ---
 
-### Pattern 16: Alpha-Ramp
+## 19. Pattern 16: Alpha-Ramp
 
-#### Problem Statement & Constraints
-Given an integer `n`, print a right-angled triangle of `n` rows where row `i` (`0`-indexed) repeats the character `'A' + i` a total of `i + 1` times.
+### Problem Statement & Constraints
+Given an integer `n` (`1 <= n <= 26`), print a right-angled triangle of `n` rows where row `i` (`0`-indexed) repeats the character `'A' + i` a total of `i + 1` times.
 
 - **Sample Input:** `n = 5`
 - **Sample Output:**
-
 ```text
 A 
 B B 
@@ -885,10 +836,10 @@ D D D D
 E E E E E 
 ```
 
-#### Intuition & Pattern Recognition
+### Intuition & Pattern Recognition
 Every element in a single row is identical and depends solely on the row index `i`: `char ch = 'A' + i;`. The inner loop simply repeats `i + 1` times (`j = 0` to `j <= i`).
 
-#### Approach: Row-Fixed Character Repetition
+### Optimal Approach: Row-Fixed Character Repetition
 - **Thought Process:**
   1. Loop `i` from `0` to `n - 1`.
   2. Compute `char ch = 'A' + i;`.
@@ -911,23 +862,21 @@ void print16(int n) {
 }
 ```
 
-- **Complexity Analysis:**
-  - **Time Complexity:** `O(N^2)`.
-  - **Space Complexity:** `O(1)`.
+- **Time Complexity:** `O(N^2)`.
+- **Space Complexity:** `O(1)` auxiliary space.
 
-#### Edge Cases & Interview Pitfalls
-- **Using `j < i` instead of `j <= i`:** As demonstrated in the live run, `j < i` omits `'A'` on row `0` and prints one fewer character on every row.
+### Edge Cases & Interview Pitfalls
+- **Using `j < i` instead of `j <= i`:** As demonstrated in the lecture's live run, `j < i` omits `'A'` on row `0` and prints one fewer character on every row.
 
 ---
 
-### Pattern 17: Alpha-Hill
+## 20. Pattern 17: Alpha-Hill
 
-#### Problem Statement & Constraints
-Given an integer `n`, print a centered palindromic alphabet pyramid of `n` rows.
+### Problem Statement & Constraints
+Given an integer `n` (`1 <= n <= 26`), print a centered palindromic alphabet pyramid of `n` rows.
 
 - **Sample Input:** `n = 5`
 - **Sample Output:**
-
 ```text
     A    
    ABA   
@@ -936,7 +885,7 @@ Given an integer `n`, print a centered palindromic alphabet pyramid of `n` rows.
 ABCDEDCBA
 ```
 
-#### Intuition & Pattern Recognition
+### Intuition & Pattern Recognition
 This shares the exact `[spaces | characters | spaces]` frame of Pattern 7:
 - Leading/trailing spaces per row: `n - i - 1`.
 - Total characters in row `i`: `2 * i + 1`.
@@ -947,7 +896,7 @@ This shares the exact `[spaces | characters | spaces]` frame of Pattern 7:
   - `j = 4`: prints `B`, `4 > 2` -> `ch` becomes `A`
   - `j = 5`: prints `A`, `5 > 2` -> `ch` becomes `@` (loop ends)
 
-#### Approach: Pyramid Frame with Breakpoint Toggle
+### Optimal Approach: Pyramid Frame with Breakpoint Toggle
 - **Thought Process:**
   1. Outer loop `i` from `0` to `n - 1`.
   2. Print `n - i - 1` spaces.
@@ -982,23 +931,21 @@ void print17(int n) {
 }
 ```
 
-- **Complexity Analysis:**
-  - **Time Complexity:** `O(N^2)`.
-  - **Space Complexity:** `O(1)`.
+- **Time Complexity:** `O(N^2)`.
+- **Space Complexity:** `O(1)` auxiliary space.
 
-#### Edge Cases & Interview Pitfalls
+### Edge Cases & Interview Pitfalls
 - **Mixing `0`-based `j` with `breakpoint = (2 * i + 1) / 2`:** Using `1`-based `j = 1` to `2 * i + 1` makes `j <= breakpoint` align cleanly with the exact number of increments needed before the peak.
 
 ---
 
-### Pattern 18: Alpha-Triangle
+## 21. Pattern 18: Alpha-Triangle
 
-#### Problem Statement & Constraints
-Given an integer `n` (shown for `n = 5`), print a right-angled triangle where each row ends at the `n`-th uppercase letter (`'E'` for `n = 5`) and starts one letter earlier per row.
+### Problem Statement & Constraints
+Given an integer `n` (`1 <= n <= 26`), print a right-angled triangle where each row ends at the `n`-th uppercase letter (`'A' + n - 1`, i.e., `'E'` for `n = 5`) and starts one letter earlier per row.
 
 - **Sample Input:** `n = 5`
 - **Sample Output:**
-
 ```text
 E 
 D E 
@@ -1007,18 +954,20 @@ B C D E
 A B C D E 
 ```
 
-#### Intuition & Pattern Recognition
-On 0-indexed row `i`:
-- `i = 0`: prints `'E'` to `'E'` (`'E' - 0` to `'E'`)
-- `i = 1`: prints `'D'` to `'E'` (`'E' - 1` to `'E'`)
-- `i = 2`: prints `'C'` to `'E'` (`'E' - 2` to `'E'`)
-In general for any `n`, `'E'` is `'A' + n - 1`, so the row runs from `'A' + n - 1 - i` up to `'A' + n - 1` (in the video demo for `n = 5`, `'E'` is written directly).
+### Intuition & Pattern Recognition
+On 0-indexed row `i` (with `endChar = 'A' + n - 1`, which is `'E'` when `n = 5`):
+- `i = 0`: prints `'E'` to `'E'` (`endChar - 0` to `endChar`)
+- `i = 1`: prints `'D'` to `'E'` (`endChar - 1` to `endChar`)
+- `i = 2`: prints `'C'` to `'E'` (`endChar - 2` to `endChar`)
 
-#### Approach: Reverse-Offset Character Start
+In the lecture demo for `n = 5`, Striver writes `'E'` directly; computing `char endChar = 'A' + n - 1;` generalizes the loop to any valid `n`.
+
+### Optimal Approach: Reverse-Offset Character Start
 - **Thought Process:**
-  1. Outer loop `i` from `0` to `n - 1`.
-  2. Inner loop `char ch = 'E' - i; ch <= 'E'; ch++` (or generalized with `char endChar = 'A' + n - 1;`).
-- **Step-by-Step Dry Run (`n = 5`):**
+  1. Compute `char endChar = 'A' + n - 1;`.
+  2. Outer loop `i` from `0` to `n - 1`.
+  3. Inner loop `char ch = endChar - i; ch <= endChar; ch++`.
+- **Step-by-Step Dry Run (`n = 5`, `endChar = 'E'`):**
   - `i = 0`: `ch` runs `'E'` to `'E'` -> `E`
   - `i = 1`: `ch` runs `'D'` to `'E'` -> `D E`
   - `i = 4`: `ch` runs `'A'` to `'E'` -> `A B C D E`
@@ -1026,9 +975,9 @@ In general for any `n`, `'E'` is `'A' + n - 1`, so the row runs from `'A' + n - 
 
 ```cpp
 void print18(int n) {
+    char endChar = 'A' + n - 1; // 'E' when n = 5
     for (int i = 0; i < n; i++) {
-        // Note: For general n, replace 'E' with ('A' + n - 1)
-        for (char ch = 'E' - i; ch <= 'E'; ch++) {
+        for (char ch = endChar - i; ch <= endChar; ch++) {
             cout << ch << " ";
         }
         cout << endl;
@@ -1036,23 +985,21 @@ void print18(int n) {
 }
 ```
 
-- **Complexity Analysis:**
-  - **Time Complexity:** `O(N^2)`.
-  - **Space Complexity:** `O(1)`.
+- **Time Complexity:** `O(N^2)`.
+- **Space Complexity:** `O(1)` auxiliary space.
 
-#### Edge Cases & Interview Pitfalls
-- **Hardcoding `'E'`:** Hardcoding `'E'` works for `n = 5`, whereas `'A' + n - 1` makes the solution work for any `n` (`1 <= n <= 26`).
+### Edge Cases & Interview Pitfalls
+- **Hardcoding `'E'`:** Hardcoding `'E' - i` to `'E'` works only for `n = 5` and produces wrong letters (e.g., `E`, `D E`, `C D E` instead of `C`, `B C`, `A B C`) for any other `n`. Use `'A' + n - 1` for general `1 <= n <= 26`.
 
 ---
 
-### Pattern 19: Symmetric-Void Pattern
+## 22. Pattern 19: Symmetric-Void Pattern
 
-#### Problem Statement & Constraints
-Given an integer `n`, print a `2 * n`-row symmetric hollow diamond inside a solid star rectangle.
+### Problem Statement & Constraints
+Given an integer `n` (`n >= 1`), print a `2 * n`-row symmetric hollow diamond inside a solid star rectangle.
 
 - **Sample Input:** `n = 5`
 - **Sample Output:**
-
 ```text
 **********
 ****  ****
@@ -1066,7 +1013,7 @@ Given an integer `n`, print a `2 * n`-row symmetric hollow diamond inside a soli
 **********
 ```
 
-#### Intuition & Pattern Recognition
+### Intuition & Pattern Recognition
 Because the middle two rows (`*        *`) are identical, the figure splits cleanly into **two symmetric halves** of `n` rows each, where every row follows `[stars | spaces | stars]`:
 - **Top Half (`i = 0` to `n - 1`):**
   - Stars: `n - i` (`5, 4, 3, 2, 1`)
@@ -1075,7 +1022,7 @@ Because the middle two rows (`*        *`) are identical, the figure splits clea
   - Stars: `i` (`1, 2, 3, 4, 5`)
   - Spaces (`iniS`): starts at `2 * n - 2` (`8` for `n = 5`), decreases by `2` each row (`8, 6, 4, 2, 0`)
 
-#### Approach: Two Symmetric `n`-Row Halves
+### Optimal Approach: Two Symmetric `n`-Row Halves
 - **Thought Process:**
   1. Initialize `iniS = 0` and run top half (`i = 0` to `n - 1`): print `n - i` stars, `iniS` spaces, `n - i` stars, then `iniS += 2`.
   2. Re-initialize `iniS = 2 * n - 2` and run bottom half (`i = 1` to `n`): print `i` stars, `iniS` spaces, `i` stars, then `iniS -= 2`.
@@ -1123,23 +1070,21 @@ void print19(int n) {
 }
 ```
 
-- **Complexity Analysis:**
-  - **Time Complexity:** `O(N^2)` — `2 * n` rows, each printing `2 * n` characters.
-  - **Space Complexity:** `O(1)`.
+- **Time Complexity:** `O(N^2)` — `2 * N` rows, each printing `2 * N` characters.
+- **Space Complexity:** `O(1)` auxiliary space.
 
-#### Edge Cases & Interview Pitfalls
+### Edge Cases & Interview Pitfalls
 - **Hardcoding `iniS = 8` for the bottom half:** As corrected on-screen in the lecture, `iniS` must be `2 * n - 2` (not `8`) so it generalizes beyond `n = 5`.
 
 ---
 
-### Pattern 20: Symmetric-Butterfly Pattern
+## 23. Pattern 20: Symmetric-Butterfly Pattern
 
-#### Problem Statement & Constraints
-Given an integer `n`, print a `2 * n - 1`-row butterfly star pattern.
+### Problem Statement & Constraints
+Given an integer `n` (`n >= 1`), print a `2 * n - 1`-row butterfly star pattern.
 
 - **Sample Input:** `n = 5`
 - **Sample Output:**
-
 ```text
 *        *
 **      **
@@ -1152,12 +1097,12 @@ Given an integer `n`, print a `2 * n - 1`-row butterfly star pattern.
 *        *
 ```
 
-#### Intuition & Pattern Recognition
+### Intuition & Pattern Recognition
 Unlike Pattern 19, the middle solid row (`**********`) appears **only once**, so there are `2 * n - 1` rows total (`i = 1` to `2 * n - 1`). Just like Pattern 10:
 - **Stars per side:** `stars = i` for `i <= n`, and `stars = 2 * n - i` once `i > n`.
 - **Spaces in the middle:** Starts at `spaces = 2 * n - 2` (`8` for `n = 5`). After printing row `i`, if `i < n` we decrease `spaces -= 2`, otherwise (`i >= n`) we increase `spaces += 2`.
 
-#### Approach: Single `(2 * n - 1)`-Row Loop with Dynamic Stars & Spaces
+### Optimal Approach: Single `(2 * n - 1)`-Row Loop with Dynamic Stars & Spaces
 - **Thought Process:**
   1. Initialize `int spaces = 2 * n - 2;`.
   2. Loop `i` from `1` to `2 * n - 1`:
@@ -1200,24 +1145,22 @@ void print20(int n) {
 }
 ```
 
-- **Complexity Analysis:**
-  - **Time Complexity:** `O(N^2)`.
-  - **Space Complexity:** `O(1)`.
+- **Time Complexity:** `O(N^2)`.
+- **Space Complexity:** `O(1)` auxiliary space.
 
-#### Edge Cases & Interview Pitfalls
-- **Inverting `spaces -= 2` and `spaces += 2`:** As seen in the live dry run, putting `spaces += 2` for `i < n` causes the gap to grow instead of shrink, producing a diamond-like void in the wrong direction.
+### Edge Cases & Interview Pitfalls
+- **Inverting `spaces -= 2` and `spaces += 2`:** As seen in the lecture's live dry run, putting `spaces += 2` for `i < n` causes the gap to grow instead of shrink, producing a diamond-like void in the wrong direction.
 - **Using `i <= n` instead of `i < n` for space update:** On row `i == n` (`spaces == 0`), we need `spaces` to become `2` for row `n + 1`, so `i < n` must be strict.
 
 ---
 
-### Pattern 21: Hollow Square Pattern
+## 24. Pattern 21: Hollow Square Pattern
 
-#### Problem Statement & Constraints
-Given an integer `n`, print an `n x n` hollow square of stars where only the outer boundary is filled with `*` and the interior is filled with spaces.
+### Problem Statement & Constraints
+Given an integer `n` (`n >= 1`), print an `n x n` hollow square of stars where only the outer boundary is filled with `*` and the interior is filled with spaces.
 
 - **Sample Input:** `n = 4`
 - **Sample Output:**
-
 ```text
 ****
 *  *
@@ -1225,16 +1168,16 @@ Given an integer `n`, print an `n x n` hollow square of stars where only the out
 ****
 ```
 
-#### Intuition & Pattern Recognition
+### Intuition & Pattern Recognition
 Think of the `n x n` output as a 2D grid with `0`-indexed coordinates `(i, j)` where `0 <= i, j <= n - 1`. A cell lies on the **boundary** if and only if at least one of these four conditions holds:
 - Top border: `i == 0`
 - Left border: `j == 0`
 - Bottom border: `i == n - 1`
 - Right border: `j == n - 1`
 
-All other cells print a space `" "`.
+All other interior cells print a space `" "`.
 
-#### Approach: Boundary Condition Check in `n x n` Grid
+### Optimal Approach: Boundary Condition Check in `n x n` Grid
 - **Thought Process:**
   1. Run `i` from `0` to `n - 1` and `j` from `0` to `n - 1`.
   2. If `i == 0 || j == 0 || i == n - 1 || j == n - 1`, print `"*"`; else print `" "`.
@@ -1266,23 +1209,47 @@ void print21(int n) {
 }
 ```
 
-- **Complexity Analysis:**
-  - **Time Complexity:** `O(N^2)`.
-  - **Space Complexity:** `O(1)`.
+- **Time Complexity:** `O(N^2)`.
+- **Space Complexity:** `O(1)` auxiliary space.
 
-#### Edge Cases & Interview Pitfalls
-- **Printing `endl` inside `else` instead of `
+### Edge Cases & Interview Pitfalls
+- **Printing `endl` inside `else` or omitting the `else` space:** Every interior position `(i, j)` must explicitly print `" "` (not nothing, and not `endl`); otherwise the right border collapses inward against the left border.
+- **Minimum Input (`n = 1`):** `i == 0` and `j == 0` both hold for the single cell `(0, 0)`, correctly printing `*`.
 
 ---
 
-## Part 3: 01:20:00 - 01:22:00
+## 25. Pattern 22: Concentric Square Number Pattern
 
-### Pattern 22: Concentric Square Number Pattern (Implementation & Verification)
+### Problem Statement & Constraints
+Given an integer `n` (`n >= 1`), print a `(2 * n - 1) x (2 * n - 1)` square matrix of concentric rings where the outermost border has value `n`, the next inner ring has value `n - 1`, and so on down to `1` at the center.
 
-#### Intuition & Key Transformation (Continued)
-In the previous segment, we transformed the original pattern (where outer rings have value `n` and inner rings decrease down to `1`) into a **distance-from-boundary matrix** by subtracting every cell's value from `n`. In that transformed matrix:
-- Each cell `(i, j)` in the `(2*n - 1) x (2*n - 1)` grid stores its **minimum distance to any of the four borders** (`top`, `left`, `right`, `down`).
-- Once we compute that minimum distance `minDist`, we reverse the transformation by computing `n - minDist` to obtain the exact number to print.
+- **Sample Input:** `n = 4`
+- **Sample Output:**
+```text
+4444444
+4333334
+4322234
+4321234
+4322234
+4333334
+4444444
+```
+
+### Intuition & Pattern Recognition
+At first glance, printing concentric layers of numbers directly looks awkward without a 2D array. The key insight is to **subtract every cell's target value from `n`** (`newCell = n - targetCell`):
+
+```text
+Target Matrix (n = 4)         Transformed Matrix (n - target)
+4 4 4 4 4 4 4                 0 0 0 0 0 0 0
+4 3 3 3 3 3 4                 0 1 1 1 1 1 0
+4 3 2 2 2 3 4   -- (4 - x) -> 0 1 2 2 2 1 0
+4 3 2 1 2 3 4                 0 1 2 3 2 1 0
+4 3 2 2 2 3 4                 0 1 2 2 2 1 0
+4 3 3 3 3 3 4                 0 1 1 1 1 1 0
+4 4 4 4 4 4 4                 0 0 0 0 0 0 0
+```
+
+In this transformed matrix, every cell `(i, j)` in the `(2 * n - 1) x (2 * n - 1)` grid stores its **minimum distance to any of the four borders** (`top`, `left`, `right`, `down`). Once we compute `minDist`, we reverse the transformation via `n - minDist` to obtain the original value to print.
 
 ```text
 Grid Dimensions: (2*n - 1) rows x (2*n - 1) cols
@@ -1299,19 +1266,19 @@ left = j <-- (i, j) --> right = (2*n - 2) - j
 Printed Value = n - min(min(top, down), min(left, right))
 ```
 
-#### Optimal Approach: Direct Coordinate Distance Formula
+### Optimal Approach: Direct Coordinate Distance Formula
 - **Thought Process:**
-  1. Iterate `i` from `0` to `2*n - 2` (rows) and `j` from `0` to `2*n - 2` (columns).
+  1. Iterate `i` from `0` to `2 * n - 2` (rows) and `j` from `0` to `2 * n - 2` (columns).
   2. For each `(i, j)`, compute the four boundary distances:
      - `top = i`
      - `left = j`
-     - `right = (2*n - 2) - j`
-     - `down = (2*n - 2) - i`
-  3. Because C++'s standard `min(a, b)` function accepts two arguments, nest two calls: `min(min(top, down), min(left, right))`.
-  4. Print `n - minDist` without spaces (or with spaces depending on platform requirements) and emit a newline `endl` after each row.
+     - `right = (2 * n - 2) - j`
+     - `down = (2 * n - 2) - i`
+  3. Because C++'s two-argument `std::min(a, b)` accepts two values, nest two calls: `min(min(top, down), min(left, right))` (or use `min({top, down, left, right})`).
+  4. Print `n - minDist` (or with a space if required by the judge) and emit `endl` after each row.
 
 - **Step-by-Step Dry Run (`n = 4`):**
-  Grid size = `2*4 - 1 = 7` (`0` to `6`), last index = `2*4 - 2 = 6`.
+  Grid size = `2 * 4 - 1 = 7` (`0` to `6`), last index = `2 * 4 - 2 = 6`.
 
   | Row `i` | Col `j` | `top = i` | `left = j` | `right = 6 - j` | `down = 6 - i` | `minDist` | Printed `n - minDist` |
   | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -1321,93 +1288,77 @@ Printed Value = n - min(min(top, down), min(left, right))
   | `3` | `3` | `3` | `3` | `3` | `3` | `3` | `4 - 3 = 1` |
   | `5` | `1` | `5` | `1` | `5` | `1` | `1` | `4 - 1 = 3` |
 
-  Resulting output for `n = 4`:
-  ```text
-  4444444
-  4333334
-  4322234
-  4321234
-  4322234
-  4333334
-  4444444
-  ```
-
 - **Clean Commented C++ Code:**
-  ```cpp
-  #include <iostream>
-  #include <algorithm>
-  using namespace std;
 
-  void print22(int n) {
-      // Outer loop for (2*n - 1) rows
-      for (int i = 0; i < 2 * n - 1; i++) {
-          // Inner loop for (2*n - 1) columns
-          for (int j = 0; j < 2 * n - 1; j++) {
-              int top = i;
-              int left = j;
-              int right = (2 * n - 2) - j;
-              int down = (2 * n - 2) - i;
+```cpp
+#include <iostream>
+#include <algorithm>
+using namespace std;
 
-              // Find minimum distance to any boundary and subtract from n
-              int minDist = min(min(top, down), min(left, right));
-              cout << (n - minDist);
-          }
-          cout << endl;
-      }
-  }
+void print22(int n) {
+    // Outer loop for (2*n - 1) rows
+    for (int i = 0; i < 2 * n - 1; i++) {
+        // Inner loop for (2*n - 1) columns
+        for (int j = 0; j < 2 * n - 1; j++) {
+            int top = i;
+            int left = j;
+            int right = (2 * n - 2) - j;
+            int down = (2 * n - 2) - i;
 
-  int main() {
-      int t;
-      cin >> t;
-      for (int i = 0; i < t; i++) {
-          int n;
-          cin >> n;
-          print22(n);
-      }
-      return 0;
-  }
-  ```
+            // Find minimum distance to any boundary and subtract from n
+            int minDist = min(min(top, down), min(left, right));
+            cout << (n - minDist);
+        }
+        cout << endl;
+    }
+}
+```
 
-- **Time & Space Complexity:**
-  - **Time Complexity:** `O(N^2)` — specifically `(2*N - 1)^2` iterations, which simplifies to `O(N^2)`.
-  - **Space Complexity:** `O(1)` — only four integer variables (`top`, `left`, `right`, `down`) are used per cell; no auxiliary matrix is allocated.
+- **Time Complexity:** `O(N^2)` — specifically `(2 * N - 1)^2` iterations, which simplifies to `O(N^2)`.
+- **Space Complexity:** `O(1)` auxiliary space — only four integer variables (`top`, `left`, `right`, `down`) are computed per cell; no 2D matrix is allocated.
 
-#### Edge Cases & Interview Pitfalls
-1. **Off-by-One on `right` and `down`:** Since 0-based indexing on a `(2*n - 1)` grid ends at index `(2*n - 1) - 1 = 2*n - 2`, writing `(2*n - 1) - j` instead of `(2*n - 2) - j` shifts the symmetry by 1 and breaks the right/bottom borders.
-2. **`std::min` Argument Count:** Calling `min(top, down, left, right)` directly causes a compilation error in C++. Use nested `min(min(top, down), min(left, right))` or initializer-list syntax `min({top, down, left, right})`.
-3. **Minimum Input (`n = 1`):** `2*1 - 1 = 1` iteration (`i = 0, j = 0`), `top = left = right = down = 0`, prints `1`.
+### Edge Cases & Interview Pitfalls
+- **Off-by-One on `right` and `down`:** Since 0-based indexing on a `(2 * n - 1)` grid ends at index `(2 * n - 1) - 1 = 2 * n - 2`, writing `(2 * n - 1) - j` instead of `(2 * n - 2) - j` shifts the symmetry by `1` and breaks the right and bottom borders.
+- **`std::min` Argument Count:** Calling `min(top, down, left, right)` directly causes a compilation error in C++. Use nested `min(min(top, down), min(left, right))` or initializer-list syntax `min({top, down, left, right})`.
+- **Minimum Input (`n = 1`):** `2 * 1 - 1 = 1` iteration (`i = 0, j = 0`), `top = left = right = down = 0`, prints `1`.
 
 ---
 
 ## Overall Complexity Comparison
 
-| Pattern / Problem | Approach | Time Complexity | Space Complexity | Trade-offs |
+| Pattern / Category | Approach | Time Complexity | Space Complexity | Trade-offs |
 | :--- | :--- | :--- | :--- | :--- |
-| Pattern 22 (Concentric Square) | 2D Matrix Allocation + Layer Filling | `O(N^2)` | `O(N^2)` | Easy to visualize, but wastes `O(N^2)` memory. |
-| Pattern 22 (Concentric Square) | Direct Boundary-Distance Formula | `O(N^2)` | `O(1)` | Optimal space; computes each cell's value on the fly in `O(1)` per cell. |
+| Basic Grids & Triangles (Patterns 1–6, 11, 13–16, 18) | Nested Loops (`i`, `j`) | `O(N^2)` | `O(1)` | Optimal; `N^2` or `N * (N + 1) / 2` cells must be printed |
+| Centered Pyramids & Alpha-Hill (Patterns 7–9, 17) | Sequential Inner Loops (`spaces`, `symbols`, `spaces`) | `O(N^2)` | `O(1)` | Clean separation of leading spaces and centered symbols |
+| Symmetric Diamonds, Crowns & Butterflies (Patterns 10, 12, 19, 20) | Symmetry Split / Dynamic `spaces` Counter | `O(N^2)` | `O(1)` | Single-pass row printing without allocating buffers |
+| Hollow Square (Pattern 21) | Coordinate Boundary Check | `O(N^2)` | `O(1)` | Prints `*` on borders and `" "` inside in `O(1)` per cell |
+| Concentric Square (Pattern 22 — Matrix) | 2D Matrix Allocation + Layer Filling | `O(N^2)` | `O(N^2)` | Easy to visualize, but wastes `O(N^2)` auxiliary memory |
+| Concentric Square (Pattern 22 — Formula) | Direct Boundary-Distance Formula | `O(N^2)` | `O(1)` | Optimal space; computes each cell's value on the fly in `O(1)` per cell |
 
 ---
 
 ## Common Pitfalls & Edge Cases
-- **Confusing Grid Size with Last Index:** A grid of size `2*n - 1` has indices `0` through `2*n - 2`. Always subtract `i` or `j` from `2*n - 2` (not `2*n - 1`) when computing distances from the bottom or right edges.
-- **Forgetting the Reverse Transformation:** After computing the minimum distance to the four edges, remember to print `n - minDist` rather than `minDist` itself.
-- **C++ `min()` Syntax:** Standard two-argument `std::min(a, b)` must be nested when comparing four values (`min(min(top, down), min(left, right))`), unless using `std::min({a, b, c, d})`.
-- **Output Formatting:** Check whether the online judge expects spaces between numbers (`cout << (n - minDist) << " ";`) or contiguous digits (`cout << (n - minDist);`).
+- **Reusing the Outer Loop Variable:** Using `i` instead of `j` in the inner loop corrupts the row counter and causes infinite loops or early termination.
+- **0-Based vs 1-Based Formula Drift:** Switching between `i = 0..n-1` and `i = 1..n` shifts boundary formulas (`n - i` vs `n - i + 1`, `j <= i` vs `j < i`, and row-parity checks in Pattern 11). Always test row `0` (or `1`) and the last row by hand.
+- **Hardcoding Constants Instead of `n`:** Hardcoding `space = 6`, `iniS = 8`, or `'E'` only works for one sample size (`n = 4` or `n = 5`). Express initial spaces (`2 * (n - 1)`, `2 * n - 2`) and ending letters (`'A' + n - 1`) in terms of `n`.
+- **Judge Whitespace Sensitivity:** Check whether the platform expects spaces between characters (`"* "` vs `"*"`) or forbids trailing spaces after centered pyramids.
+- **Grid Size vs Last Index (Pattern 22):** A grid of size `2 * n - 1` has indices `0` through `2 * n - 2`. Subtract `i` and `j` from `2 * n - 2` (not `2 * n - 1`), and remember to print `n - minDist` rather than `minDist`.
 
 ---
 
 ## Quick Revision Summary
-- **Core Pattern Trick:** Transform hard concentric number patterns by subtracting values from `n` to reveal a simple **distance-to-nearest-border** grid.
-- **Four Distances (`0`-indexed):** `top = i`, `left = j`, `right = (2*n - 2) - j`, `down = (2*n - 2) - i`.
-- **Final Formula:** Print `n - min(min(top, down), min(left, right))` for every `(i, j)` in a `(2*n - 1) x (2*n - 1)` loop.
-- **Complexity:** `O(N^2)` time to print all cells, `O(1)` extra space.
+- **4 Universal Rules:** (1) Outer loop = number of lines/rows; (2) Inner loop = columns expressed in terms of row `i` and `n`; (3) Print inside inner loop + `endl` after inner loop; (4) Observe symmetry when growth reverses mid-pattern.
+- **Multi-Segment Rows:** Complex rows (pyramids, crowns, voids, butterflies) decompose cleanly into sequential inner loops such as `[spaces | symbols | spaces]` or `[stars | spaces | stars]`.
+- **Symmetry Handling:** Concatenated shapes with a repeated middle row (Patterns 9, 19) split into two loops/functions; shapes with a single middle peak row (Patterns 10, 20) use one `2 * n - 1` outer loop with a symmetry branch at `i > n` / `i < n`.
+- **ASCII & State Tricks:** Loop directly over `char` (`'A' + i`) for alphabet patterns, toggle binary parity with `start = 1 - start`, and use a persistent counter outside the outer loop for continuous number sequences.
+- **Concentric Matrix Trick (Pattern 22):** Subtract values from `n` to reveal the distance-to-nearest-border grid, then print `n - min(min(i, 2*n - 2 - i), min(j, 2*n - 2 - j))` in `O(1)` auxiliary space.
 
 **Self-Test Q&A:**
-1. **Why do we subtract `i` and `j` from `2*n - 2` instead of `2*n - 1` when calculating `down` and `right`?**
-   <details><summary>Answer</summary>Because the grid has <code>2*n - 1</code> rows and columns, and under 0-based indexing the last valid row/column index is <code>(2*n - 1) - 1 = 2*n - 2</code>. Subtracting from <code>2*n - 2</code> ensures the bottom and right edges have a boundary distance of <code>0</code>.</details>
+1. **When should you split a symmetric pattern into two separate `n`-row loops vs one `(2 * n - 1)`-row loop with an `if (i > n)` branch?**
+   <details><summary>Answer</summary>Split into two <code>n</code>-row loops (or compose two functions) when the middle peak row appears twice (e.g., Pattern 9 Diamond and Pattern 19 Symmetric-Void, totaling <code>2 * n</code> rows). Use a single <code>2 * n - 1</code> loop with a symmetry branch when the middle peak row appears only once (e.g., Pattern 10 Half Diamond and Pattern 20 Butterfly).</details>
 
-2. **What is the space complexity of the boundary-distance approach, and why is it preferred over storing a 2D array?**
-   <details><summary>Answer</summary>It uses <code>O(1)</code> auxiliary space because each cell's value is calculated directly from its coordinates <code>(i, j)</code> and printed immediately, avoiding an <code>O(N^2)</code> 2D matrix.</details>
+2. **Why do we subtract `i` and `j` from `2 * n - 2` instead of `2 * n - 1` when calculating `down` and `right` in Pattern 22?**
+   <details><summary>Answer</summary>Because the grid has <code>2 * n - 1</code> rows and columns, and under 0-based indexing the last valid row/column index is <code>(2 * n - 1) - 1 = 2 * n - 2</code>. Subtracting from <code>2 * n - 2</code> ensures the bottom and right edges have a boundary distance of <code>0</code>.</details>
 
-3. **For `n = 5`, what value is printed at cell `(i = 2, j = 6)`?**
-   <details><summary>Answer</summary>The last index is <code>2*5 - 2 = 8</code>. The distances are <code>top = 2</code>, <code>left = 6</code>, <code>right = 8 - 6 = 2</code>, and <code>down = 8 - 2 = 6</code>. The minimum distance is <code>2</code>, so the printed value is <code>5 - 2 = 3</code>.</details>
+3. **For `n = 5` in Pattern 22, what value is printed at cell `(i = 2, j = 6)`?**
+   <details><summary>Answer</summary>The last index is <code>2 * 5 - 2 = 8</code>. The distances are <code>top = 2</code>, <code>left = 6</code>, <code>right = 8 - 6 = 2</code>, and <code>down = 8 - 2 = 6</code>. The minimum distance is <code>2</code>, so the printed value is <code>5 - 2 = 3</code>.</details>
