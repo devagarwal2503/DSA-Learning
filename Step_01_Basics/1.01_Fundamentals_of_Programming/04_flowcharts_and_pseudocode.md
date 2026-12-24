@@ -1,6 +1,6 @@
 # How to Convert Any Problem into an Algorithm? (Flowcharts & Pseudocode)
 
-> **Sources:** [Watch on YouTube](https://www.youtube.com/watch?v=Lf9kpRqkkmQ) | [Read Article](https://www.youtube.com/watch?v=Lf9kpRqkkmQ)  
+> **Sources:** [Watch on YouTube](https://www.youtube.com/watch?v=Lf9kpRqkkmQ) | [Read Article](https://takeuforward.org/blogs/data-structure-and-algorithm/programming-fundamentals/flowcharts-and-pseudocode?source=strivers-a2z-dsa-sheet)  
 > **Step:** Step 1: Basics | **Module:** 1.1 Fundamentals of Programming | **Type:** Concept  
 > **Key Topics:** `flowcharts`, `pseudocode`, `algorithms`, `control-flow`, `iteration`, `nested-control`
 
@@ -13,10 +13,12 @@ When given a programming problem, jumping straight into writing C++, Java, or Py
 ### The Representation Ladder
 Every problem-solving journey follows a structured ladder:
 
-```text
-[ Problem ] ---> [ Algorithm ] ---> [ Flowchart ] ---> [ Pseudocode ] ---> [ Program ]
-  Analyze         Finite steps      Visual route       Structured          Language
-  contract        to solve it       of operations      language-free       syntax
+```mermaid
+flowchart LR
+    A["1. Problem (Contract)"] --> B["2. Algorithm (Finite Steps)"]
+    B --> C["3. Flowchart (Visual Route)"]
+    C --> D["4. Pseudocode (Language-Free)"]
+    D --> E["5. Program (Code Syntax)"]
 ```
 
 1. **Problem:** Analyze the statement and build your **contract** (inputs, conditions, assumptions, corner cases, and expected output).
@@ -65,24 +67,17 @@ Standardized shapes ensure anyone reading your diagram understands the exact ope
 | **Flow Line** | Arrow | Shows the next step in control flow (backward arrow = loop) | `--->` |
 | **Connector** | Small Circle (labeled) | Joins separated parts of a multi-page flowchart | `( A )` |
 
+> [!IMPORTANT]
 > **Golden Rule for Decisions:** Always write the condition inside the diamond and label every outgoing branch (`Yes`/`No` or `True`/`False`). Never make the reader guess which branch means `Yes`.
 
 ### 2.2 The Control-Flow Token
-To trace any flowchart accurately, imagine a single **control-flow token** moving through the diagram:
-
-```text
-[ Start ] ---> [ Process ] ---> < Condition? > --Yes--> [ Action ] ---> [ End ]
-                                      |
-                                      No (or backward arrow to repeat)
-```
+To trace any flowchart accurately, imagine a single **control-flow token** moving through the diagram—one arrow at a time. Not every visible box in a flowchart executes on a given run; the chosen route for a specific input determines which boxes execute.
 
 1. The token begins at **Start** and follows **one arrow** at a time (representing main sequential execution, excluding background tasks).
 2. At a **Process** box (rectangle), the token performs the computation or state change.
 3. At a **Decision** (diamond), the token evaluates the condition and picks **exactly one** outgoing branch.
 4. A **backward arrow** routes the token back to an earlier condition to repeat steps.
 5. Reaching **End** terminates execution.
-
-**Key Insight:** Not every visible box in a flowchart executes on a given run. The chosen route for a specific input determines which boxes execute.
 
 ### 2.3 Sequence, Selection, and Multi-Way Selection
 
@@ -107,16 +102,17 @@ Read `age`. Print `"Eligible"` if `age >= 18`, otherwise print `"Not eligible"`.
 #### C. Multi-Way Selection: Number Sign
 Read `number`. Print `"Positive"`, `"Negative"`, or `"Zero"`.
 
-```text
-[ Start ] -> [ Read number ] -> < number > 0? > --Yes--> [ Display "Positive" ] --+
-                                      |                                            |
-                                      No                                           |
-                                      v                                            |
-                                < number < 0? > --Yes--> [ Display "Negative" ] --+--> [ End ]
-                                      |                                            |
-                                      No                                           |
-                                      v                                            |
-                                [ Display "Zero" ] -------------------------------+
+```mermaid
+flowchart TD
+    S(["Start"]) --> R[/"Read number"/]
+    R --> D1{"number > 0?"}
+    D1 -- "Yes" --> P1[/"Display Positive"/]
+    D1 -- "No" --> D2{"number < 0?"}
+    D2 -- "Yes" --> P2[/"Display Negative"/]
+    D2 -- "No" --> P3[/"Display Zero"/]
+    P1 --> E(["End"])
+    P2 --> E
+    P3 --> E
 ```
 
 - **Why no third diamond for `number == 0`?** A number that is neither greater than `0` nor less than `0` **must** equal `0`. The final `No` branch is logically guaranteed.
@@ -130,38 +126,36 @@ Read `number`. Print `"Positive"`, `"Negative"`, or `"Zero"`.
 #### A. Why Hardcoding Fails: Print `1` to `N`
 If `N = 3`, printing `1`, `2`, `3` sequentially works—but breaks immediately if `N` changes to `5`. Since the print step is what repeats, we use **iteration**:
 
-```text
-[ Start ] -> [ Read N ] -> [ i = 1 ] -> < i <= N? > --No--> [ End ]
-                               ^              |
-                               |             Yes
-                               |              v
-                         [ i = i + 1 ] <- [ Display i ]
-```
+![Animated control-flow token tracing Print 1 to N](./assets/04_control_flow_token_loop.svg)
 
-- **Termination Rule:** Without progress (`i = i + 1`), `i <= N` stays true forever, causing an **infinite loop**.
-- **Step-by-Step Trace (`N = 3`):**
-  - Init: `i = 1`.
-  - Step 1: `1 <= 3` (`Yes`) -> Display `1` -> Update `i = 2` -> Loop back.
-  - Step 2: `2 <= 3` (`Yes`) -> Display `2` -> Update `i = 3` -> Loop back.
-  - Step 3: `3 <= 3` (`Yes`) -> Display `3` -> Update `i = 4` -> Loop back.
-  - Step 4: `4 <= 3` (`No`) -> Exit to `End`.
+Every working loop requires **four essential parts** (and can validly execute **zero times**, e.g., when `N = 0` makes `1 <= 0` immediately false):
+
+| Loop Part | Purpose | Example (`1` to `N`) |
+| :--- | :--- | :--- |
+| **Initialization** | Starting state before repetition begins | `i = 1` |
+| **Condition** | Decides whether to continue | `i <= N` |
+| **Body** | Repeated work | `DISPLAY i` |
+| **Update** | Moves state toward termination | `i = i + 1` |
+
+> [!WARNING]
+> **Termination Rule:** Without progress (`i = i + 1`), `i <= N` stays true forever for positive `N`, causing an **infinite loop**. Using `i < N` instead of `i <= N` drops `N`.
 
 #### B. Combined Structures: Pass/Fail for `N` Students
 Read `N`. For each of the `N` students, read their `marks` and print `"Pass"` if `marks >= 40`, else print `"Fail"`.
 
-```text
-[ Start ] -> [ Read N ] -> [ i = 1 ] -> < i <= N? > --No--> [ End ]
-                               ^              |
-                               |             Yes
-                               |              v
-                               |       [ Read marks ]
-                               |              |
-                               |              v
-                               |      < marks >= 40? > --No--> [ Display "Fail" ] --+
-                               |              |                                     |
-                               |             Yes                                    |
-                               |              v                                     |
-                         [ i = i + 1 ] <- [ Display "Pass" ] <----------------------+
+```mermaid
+flowchart TD
+    S(["Start"]) --> RN[/"Read N"/]
+    RN --> INIT["i = 1"]
+    INIT --> COND{"i <= N?"}
+    COND -- "No" --> E(["End"])
+    COND -- "Yes" --> RM[/"Read marks"/]
+    RM --> PASS{"marks >= 40?"}
+    PASS -- "Yes" --> DP[/"Display Pass"/]
+    PASS -- "No" --> DF[/"Display Fail"/]
+    DP --> UPD["i = i + 1"]
+    DF --> UPD
+    UPD --> COND
 ```
 
 - **Dry Run (`N = 3`, Marks: `42`, `39`, `40`):**
@@ -180,9 +174,17 @@ Read `N`. For each of the `N` students, read their `marks` and print `"Pass"` if
 - **Collaboration Benefit:** A Python developer and a C++ interviewer can inspect order, branches, and termination effortlessly without syntax distractions.
 
 #### Common Pseudocode Action Words
-- `READ` (take input) | `DISPLAY` (print output)
-- `SET` (assign/update state) | `IF` / `ELSE` (branching)
+- `READ` / `INPUT` (take input) | `DISPLAY` / `PRINT` (show output)
+- `SET` (assign/update state) | `IF` / `ELSE IF` / `ELSE` (branching)
 - `WHILE` / `FOR` (iteration) | `RETURN` / `STOP` (termination)
+
+> **Assignment Note (`SET count = count + 1`):** In pseudocode and programming, `=` is **assignment**, not algebraic equality—it reads the current value of `count`, adds `1`, and stores the updated value back into `count`.
+
+| Representation | Best Use | Limitation |
+| :--- | :--- | :--- |
+| **Flowchart** | Seeing paths, branches, and loops visually | Large logic becomes crowded across pages |
+| **Pseudocode** | Writing clear language-independent steps | Cannot be executed directly by a machine |
+| **Program** | Running the solution on a computer | Syntax can distract from unfinished logic |
 
 ---
 
