@@ -12,7 +12,8 @@ A program that compiles and runs without crashing is **not** guaranteed to be co
 
 Therefore, **debugging is investigation, not random editing**. Instead of guessing and changing lines hoping the bug disappears, we use **dry runs**, **trace tables**, and **deliberate edge-case testing** to ask one fundamental question:
 
-> **"At which exact step did the actual logic first become different from the intended logic?"**
+> [!IMPORTANT]
+> **"At which exact step did the actual logic first become different from the intended logic?"** The final wrong output is only evidence—debugging investigates the transition into the **first wrong state**.
 
 ### Relatable Real-World Analogy: The Courier Checkpoints
 Imagine a parcel traveling through 10 delivery checkpoints before reaching the customer:
@@ -58,6 +59,8 @@ If you accidentally wrote `N % 100`, the trace table would immediately expose `d
 Debugging requires comparing two versions of the story at every step:
 - **Expected State:** What *should* happen according to the problem requirement.
 - **Actual State:** What your current algorithm *actually* does.
+
+![Animated trace comparing Expected vs Actual state to locate first divergence](./assets/06_first_divergence_trace.svg)
 
 Suppose the goal is to find the sum from `1` to `5`, and you accidentally wrote `sum = sum + 1` instead of `sum = sum + i`:
 
@@ -118,10 +121,16 @@ Use this **Deliberate Test Kit** when validating any algorithm:
 ### 2.6 The Eight-Step Debugging Loop
 Follow this disciplined loop whenever your code fails:
 
-```text
-[1. Reproduce] --> [2. Predict] --> [3. Reduce] --> [4. Trace]
-                                                        |
-[8. Retest]    <-- [7. Fix]     <-- [6. Explain] <-- [5. Locate]
+```mermaid
+flowchart LR
+    S1["1. Reproduce"] --> S2["2. Predict"]
+    S2 --> S3["3. Reduce"]
+    S3 --> S4["4. Trace"]
+    S4 --> S5["5. Locate"]
+    S5 --> S6["6. Explain"]
+    S6 --> S7["7. Fix"]
+    S7 --> S8["8. Retest"]
+    S8 -- "Regression found" --> S4
 ```
 
 1. **Reproduce:** Find an input that reliably triggers the failure.
@@ -136,9 +145,10 @@ Follow this disciplined loop whenever your code fails:
 ---
 
 ### 2.7 Invariants: Truth That Stays True
-An **invariant** is a statement that remains true at a specific point during every iteration of a loop. Developing the habit of finishing this sentence makes loops easy to verify and debug:
+An **invariant** is a statement that remains true at a specific point during every iteration of a loop.
 
-> *"After every iteration, this variable represents ______."*
+> [!TIP]
+> **Invariant Habit:** Finish this sentence for every loop variable: *"After every iteration, this variable represents ______."*
 
 - **Sum from `1` to `N`:** Before processing `i`, `sum` holds the total of all numbers from `1` to `i - 1`.
 - **Find Maximum:** After processing each element, `largest` holds the maximum value seen so far.
@@ -148,15 +158,21 @@ An **invariant** is a statement that remains true at a specific point during eve
 ## 3. Practical Examples & C++ Snippets
 
 ### Example 1: Factorial Always Returns Zero (Initialization Bug)
-If `answer` is initialized to `0`, every multiplication `0 * i` yields `0`. Using the multiplicative identity `1` fixes the bug.
+If `answer` is initialized to `0`, every multiplication `0 * i` yields `0`. Using the multiplicative identity `1` fixes the bug:
+
+```diff
+- long long answer = 0; // BUG: 0 * 1 * 2 * ... * n = 0
++ long long answer = 1; // FIX: 1 is the multiplicative identity (0! = 1)
+```
 
 ```cpp
 #include <iostream>
 using namespace std;
 
-int factorial(int n) {
-    // BUGGY: int answer = 0; -> 0 * 1 * 2 * ... * n = 0
-    int answer = 1; // FIX: 1 is the multiplicative identity
+// Note: 32-bit int overflows at n >= 13 (13! > 2^31 - 1); use long long up to n = 20.
+// Assumes n >= 0.
+long long factorial(int n) {
+    long long answer = 1;
 
     for (int i = 1; i <= n; i++) {
         answer = answer * i;
@@ -182,6 +198,7 @@ void printOneToN(int n) {
 Using strict `>` instead of `>=` fails right on the boundary values (`90`, `75`, `60`, `40`).
 
 ```cpp
+// Assumes 0 <= marks <= 100 (validate range first if inputs can be out of bounds)
 char getGrade(int marks) {
     // BUGGY: if (marks > 90) -> marks = 90 falls through to 'B'
     if (marks >= 90) return 'A';      // Boundary test: 89, 90, 91
