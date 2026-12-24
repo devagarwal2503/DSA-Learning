@@ -4,7 +4,8 @@
 > **Key Topics:** `language-independence`, `computer-architecture`, `computational-thinking`, `flowcharts`, `pseudocode`, `dry-run`, `debugging`, `language-choice`  
 > **Tracker:** [problems.md](./problems.md) | **Next Module:** [1.02 Language Basics](../1.02_Language_Basics/notes.md)
 
-> **Note:** Big-O & Time/Space Complexity notes belong in [1.05 Time Complexity](../1.05_Time_Complexity/notes.md). This hub summarizes and links to all **7 foundational topic notes** inside `1.01_Fundamentals_of_Programming`.
+> [!NOTE]
+> Big-O & Time/Space Complexity notes belong in [1.05 Time Complexity](../1.05_Time_Complexity/notes.md). This hub summarizes and links to all **7 foundational topic notes** inside `1.01_Fundamentals_of_Programming`.
 
 ---
 
@@ -13,26 +14,14 @@
 Learning programming for DSA is **not** about memorizing syntax first—it is about mastering how to turn a problem statement into unambiguous, bug-free logic before a single line of C++, Java, or Python is written.
 
 ### End-to-End Mental Model
-```text
-[1. Myth-Busting]     Logic is language-independent; syntax only expresses solved ideas
-        |
-        v
-[2. Computer Model]   Computers = Speed + Obedience - Common Sense (Storage -> OS -> RAM -> CPU)
-        |
-        v
-[3. Problem Contract] Requirement -> Model -> Algorithm -> Test & Edge Cases -> Code
-        |
-        v
-[4. Flow & Pseudo]    Problem -> Algorithm -> Flowchart -> Pseudocode -> Program
-        |
-        v
-[5. Core Patterns]    Validation, Current-Champion, Ordered Chains, Loops, Digit Peeling
-        |
-        v
-[6. Verification]     Dry Run (Trace Tables) -> Boundary Tests -> 8-Step Debugging Loop
-        |
-        v
-[7. Toolchain & Path] Pick 1 language (C++/Java/Python), learn the DSA subset, start solving
+```mermaid
+flowchart LR
+    T1["01. Myth-Busting: Logic is Language-Independent"] --> T2["02. Computer Model: Storage -> OS -> RAM -> CPU"]
+    T2 --> T3["03. Contract & Computational Thinking"]
+    T3 --> T4["04. Flowcharts & Pseudocode"]
+    T4 --> T5["05. Core Patterns (Validation, Champion, Loops, Slabs)"]
+    T5 --> T6["06. Dry Runs, Edge Cases & 8-Step Debugging"]
+    T6 --> T7["07. Pick 1 Language (C++ / Java / Python) -> Start DSA"]
 ```
 
 ### Topic Navigation Map
@@ -62,7 +51,7 @@ Learning programming for DSA is **not** about memorizing syntax first—it is ab
 - **System Architecture (Study-Table Analogy):**
   - **Storage (`HDD`/`SSD`):** Persistent bookshelf; slow to access directly.
   - **Operating System (`OS`):** Resource and permission manager; lazy-loads only needed app modules into RAM.
-  - **RAM:** Fast, volatile workspace ("study table") holding active code and data.
+  - **RAM:** Fast, volatile workspace ("study table") holding active code and **cached** data (avoiding repeated slow Storage reads).
   - **CPU:** Executes instructions from RAM mechanically.
 - **Abstraction & Bugs:** Languages abstract away binary (`0`/`1`) via compilers/runtimes. Compilers translate syntax accurately—even if the logic is buggy.
 - **Deep Dive ->** [02_programming_and_computers.md](./02_programming_and_computers.md)
@@ -85,7 +74,7 @@ Learning programming for DSA is **not** about memorizing syntax first—it is ab
 - **Solving Cycle:** `Understand -> Model -> Draw -> Dry-run -> Challenge -> Write pseudocode`.
 - **Core Logic Patterns:**
   - **Validation Before Meaning:** Reject invalid inputs (e.g., marks outside `0..100`) before computing averages or grades.
-  - **Current-Champion:** Track `largest` against each element instead of non-scalable compound `AND` conditions; initialize with an actual input (`a`), not `0` (which fails on all-negative inputs).
+  - **Current-Champion:** Track `largest` against each element instead of non-scalable compound `AND` conditions; initialize with the **first input** (`a`), not `0` or `-1` (which fail on all-negative inputs).
   - **First-True-Branch Wins:** Order `if / else if` thresholds strictly (e.g., `>= 90`, `>= 75`, `>= 60`, `>= 40`) so lower thresholds don't trap higher scores.
   - **Digit Peeling:** Use `N % 10` to extract the rightmost digit and `N / 10` to strip it until `N == 0` (special-case `N = 0` when counting digits).
   - **Slab Billing:** Apply tiered rates per bracket rather than multiplying total units by the highest tier.
@@ -93,7 +82,7 @@ Learning programming for DSA is **not** about memorizing syntax first—it is ab
 
 ### 2.6 Dry Runs, Edge Cases, and Debugging
 - **Trace Tables & First Divergence:** Compare **Expected State** vs **Actual State** step by step to find the exact transition where state first diverged.
-- **Three Error Families:** **Syntax** (grammar fails compilation—check lines *above* the error too), **Runtime** (mid-execution crash like `/ 0` or out-of-bounds), and **Logical** (runs cleanly with wrong output).
+- **Three Error Families:** **Syntax** (grammar fails compilation—check lines *above* the error too), **Runtime** (mid-execution crash like `/ 0` or out-of-bounds), and **Logical** (runs cleanly with wrong output, e.g. `int` overflow in `factorial` at `n >= 13` or wrong boundary `>` vs `>=`).
 - **Normal vs Edge vs Invalid vs Exceptional:** Edge cases are **valid** boundary inputs (must pass); invalid inputs violate the contract (must be rejected).
 - **Loop Invariants:** Verify every loop by finishing: *"After every iteration, this variable represents ______."*
 - **Deep Dive ->** [06_dry_runs_edge_cases_and_debugging.md](./06_dry_runs_edge_cases_and_debugging.md)
@@ -123,10 +112,11 @@ Test every algorithm against **8 cases** before trusting sample outputs:
 `Typical Case` | `Boundary Pair (39, 40, 41)` | `Equality / Duplicates` | `Zero` | `Negatives` | `Smallest Input (N = 0, 1)` | `Invalid Input` | `All Branches (Path Coverage)`
 
 When a test fails, run the **8-Step Debugging Loop**:
-```text
-1. Reproduce -> 2. Predict -> 3. Reduce (smallest failing input) -> 4. Trace
-                                                                        |
-8. Retest (check regressions) <- 7. Fix (minimal) <- 6. Explain <- 5. Locate (first divergence)
+```mermaid
+flowchart LR
+    S1["1. Reproduce"] --> S2["2. Predict"] --> S3["3. Reduce"] --> S4["4. Trace"]
+    S4 --> S5["5. Locate"] --> S6["6. Explain"] --> S7["7. Fix"] --> S8["8. Retest"]
+    S8 -- "Regression" --> S4
 ```
 
 ---
@@ -143,7 +133,8 @@ When a test fails, run the **8-Step Debugging Loop**:
 
 ## 5. Quick Revision Summary
 
-- **Order of Mastery:** `Problem -> Model -> Flowchart / Pseudocode -> Dry Run -> Code -> Debug`.
+> [!TIP]
+> **Module Takeaway:** Master the workflow `Problem -> Model -> Flowchart / Pseudocode -> Dry Run -> Code -> Debug` in **one** language before chasing syntax, frameworks, or additional languages.
 - **Logic Is Universal:** C++, Java, and Python only translate solved logic; learn the minimum DSA subset of one language and begin problem-solving.
 - **Design Defensively:** Validate inputs first, test boundaries (`threshold - 1`, `threshold`, `threshold + 1`), state efficiency assumptions (e.g., sorted input), and track loop invariants.
 - **Debug Systematically:** Use trace tables to locate the **first divergence** between expected and actual state, explain the root cause, fix minimally, and retest to prevent regressions.
