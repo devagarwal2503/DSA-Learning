@@ -59,7 +59,8 @@ To keep the focus on problem-solving rather than syntax memorization, the A2Z cu
 
 By writing or reading pseudocode first:
 - You decouple **how to think** from **how to type syntax**.
-- If you know at least one programming language, you can easily translate the pseudocode into working code on your own.
+- Operators stay conceptual (e.g., `MOD` means remainder on division).
+- If you know at least one programming language, you can translate the pseudocode into working code yourself (or compare against language-specific C++/Java/Python snippets).
 
 ---
 
@@ -73,6 +74,8 @@ By writing or reading pseudocode first:
 #### Dry Run
 - For `N = 8`: `8 MOD 2 = 0` -> Remainder is `0` -> Output: `Even`
 - For `N = 7`: `7 MOD 2 = 1` -> Remainder is not `0` -> Output: `Odd`
+- For `N = 0`: `0 MOD 2 = 0` -> Remainder is `0` -> Output: `Even`
+- For `N = -3`: `-3 % 2 = -1` (in C++) -> Remainder is not `0` -> Output: `Odd`
 
 #### Pseudocode (Language-Independent)
 ```text
@@ -96,7 +99,7 @@ int main() {
     int n;
     cin >> n; // READ N
 
-    // Check remainder when divided by 2
+    // Check == 0 (prefer over == 1, which fails for negative odd numbers like -3 in C++)
     if (n % 2 == 0) {
         cout << "Even" << endl;
     } else {
@@ -120,6 +123,9 @@ int main() {
 3. **Jumping Straight to Code Without Pseudocode:**
    - *Pitfall:* Typing code immediately without validating the step-by-step logic leads to messy debugging.
    - *Fix:* Formulate the solution in plain English / pseudocode first, dry-run it on sample inputs, and then translate it to C++.
+4. **Confusing "Language-Independent" with "Identical Implementations":**
+   - *Pitfall:* Assuming every language behaves identically once the logic is chosen.
+   - *Fix:* The *algorithmic idea* transfers universally, while syntax, standard libraries, and runtime semantics still vary (for instance, in C++ `-3 % 2` evaluates to `-1` whereas in Python `-3 % 2` evaluates to `1`, making `n % 2 == 0` safer than `n % 2 == 1`).
 
 ---
 
