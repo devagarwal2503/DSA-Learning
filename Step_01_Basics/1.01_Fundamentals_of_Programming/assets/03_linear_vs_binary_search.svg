@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" width="100%" role="img" aria-label="Comparison of Linear Search on unsorted names versus Binary Search on sorted names">
+  <defs>
+    <style>
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #e6edf3; }
+      .sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11.5px; fill: #8b949e; }
+      .badge { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.4px; }
+      .cell { fill: #161b22; stroke: #30363d; stroke-width: 1.4; }
+      .cell-txt { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; font-weight: 600; fill: #e6edf3; }
+      .idx { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10.5px; fill: #8b949e; }
+
+      /* Linear search cursor steps 0 -> 5 over 6s */
+      .lin-cursor {
+        fill: none;
+        stroke: #f78166;
+        stroke-width: 2.4;
+        animation: lin-step 6s ease-in-out infinite;
+      }
+      .lin-found { animation: lin-hit 6s ease-in-out infinite; }
+
+      /* Binary search step animations over 6s */
+      .bin-r1 { animation: dim-r1 6s ease-in-out infinite; }
+      .bin-r2 { animation: dim-r2 6s ease-in-out infinite; }
+      .bin-m1 { animation: hl-m1 6s ease-in-out infinite; }
+      .bin-m2 { animation: hl-m2 6s ease-in-out infinite; }
+      .bin-hit { animation: hl-hit 6s ease-in-out infinite; }
+
+      @keyframes lin-step {
+        0%, 12% { transform: translateX(0px); stroke: #f78166; }
+        16%, 28% { transform: translateX(108px); stroke: #f78166; }
+        32%, 44% { transform: translateX(216px); stroke: #f78166; }
+        48%, 60% { transform: translateX(324px); stroke: #f78166; }
+        64%, 76% { transform: translateX(432px); stroke: #f78166; }
+        80%, 96% { transform: translateX(540px); stroke: #3fb950; }
+        100% { transform: translateX(0px); stroke: #f78166; }
+      }
+      @keyframes lin-hit {
+        0%, 78% { stroke: #30363d; fill: #161b22; }
+        82%, 96% { stroke: #3fb950; fill: #13261b; }
+        100% { stroke: #30363d; fill: #161b22; }
+      }
+      @keyframes hl-m1 {
+        0%, 28% { stroke: #58a6ff; stroke-width: 2.2; fill: #152232; opacity: 1; }
+        34%, 95% { stroke: #30363d; fill: #161b22; opacity: 0.28; }
+        100% { stroke: #58a6ff; fill: #152232; opacity: 1; }
+      }
+      @keyframes dim-r1 {
+        0%, 28% { opacity: 1; }
+        34%, 95% { opacity: 0.28; }
+        100% { opacity: 1; }
+      }
+      @keyframes hl-m2 {
+        0%, 30% { stroke: #30363d; fill: #161b22; opacity: 1; }
+        34%, 58% { stroke: #58a6ff; stroke-width: 2.2; fill: #152232; opacity: 1; }
+        64%, 95% { stroke: #30363d; fill: #161b22; opacity: 0.28; }
+        100% { stroke: #30363d; fill: #161b22; opacity: 1; }
+      }
+      @keyframes dim-r2 {
+        0%, 58% { opacity: 1; }
+        64%, 95% { opacity: 0.28; }
+        100% { opacity: 1; }
+      }
+      @keyframes hl-hit {
+        0%, 60% { stroke: #30363d; fill: #161b22; }
+        64%, 95% { stroke: #3fb950; stroke-width: 2.4; fill: #13261b; }
+        100% { stroke: #30363d; fill: #161b22; }
+      }
+    </style>
+  </defs>
+
+  <!-- Card -->
+  <rect x="8" y="8" width="804" height="334" rx="14" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="410" y="36" text-anchor="middle" class="title">Multiple Algorithms: Linear Search vs. Binary Search</text>
+  <text x="410" y="55" text-anchor="middle" class="sub">Target: "Aman" — Efficiency gains rely on explicit input assumptions</text>
+
+  <!-- Method A: Linear Search (Unsorted) -->
+  <text x="38" y="90" class="badge" fill="#f78166">METHOD A: LINEAR SEARCH (6 CHECKS)</text>
+  <text x="782" y="90" text-anchor="end" class="sub">Works on UNSORTED data · Worst case: O(N)</text>
+
+  <rect x="38" y="102" width="96" height="44" rx="8" class="cell"/>
+  <text x="86" y="128" text-anchor="middle" class="cell-txt">Zoya</text>
+  <rect x="146" y="102" width="96" height="44" rx="8" class="cell"/>
+  <text x="194" y="128" text-anchor="middle" class="cell-txt">Karan</text>
+  <rect x="254" y="102" width="96" height="44" rx="8" class="cell"/>
+  <text x="302" y="128" text-anchor="middle" class="cell-txt">Neha</text>
+  <rect x="362" y="102" width="96" height="44" rx="8" class="cell"/>
+  <text x="410" y="128" text-anchor="middle" class="cell-txt">Riya</text>
+  <rect x="470" y="102" width="96" height="44" rx="8" class="cell"/>
+  <text x="518" y="128" text-anchor="middle" class="cell-txt">Dev</text>
+  <rect x="578" y="102" width="96" height="44" rx="8" class="cell lin-found"/>
+  <text x="626" y="128" text-anchor="middle" class="cell-txt">Aman</text>
+  <rect x="686" y="102" width="96" height="44" rx="8" class="cell"/>
+  <text x="734" y="128" text-anchor="middle" class="cell-txt">Vikram</text>
+
+  <!-- Animated Linear Scan Cursor -->
+  <rect x="38" y="102" width="96" height="44" rx="8" class="lin-cursor"/>
+
+  <text x="86" y="164" text-anchor="middle" class="idx">0</text>
+  <text x="194" y="164" text-anchor="middle" class="idx">1</text>
+  <text x="302" y="164" text-anchor="middle" class="idx">2</text>
+  <text x="410" y="164" text-anchor="middle" class="idx">3</text>
+  <text x="518" y="164" text-anchor="middle" class="idx">4</text>
+  <text x="626" y="164" text-anchor="middle" class="idx">5</text>
+  <text x="734" y="164" text-anchor="middle" class="idx">6</text>
+
+  <!-- Divider -->
+  <line x1="38" y1="184" x2="782" y2="184" stroke="#21262d" stroke-width="1.2"/>
+
+  <!-- Method B: Binary Search (Sorted) -->
+  <text x="38" y="210" class="badge" fill="#3fb950">METHOD B: BINARY SEARCH (3 CHECKS)</text>
+  <text x="782" y="210" text-anchor="end" class="sub">Strictly requires SORTED data · Halves space: O(log N)</text>
+
+  <rect x="38" y="222" width="96" height="44" rx="8" class="cell bin-hit"/>
+  <text x="86" y="248" text-anchor="middle" class="cell-txt">Aman</text>
+
+  <rect x="146" y="222" width="96" height="44" rx="8" class="cell bin-m2"/>
+  <text x="194" y="248" text-anchor="middle" class="cell-txt">Dev</text>
+
+  <g class="bin-r2">
+    <rect x="254" y="222" width="96" height="44" rx="8" class="cell"/>
+    <text x="302" y="248" text-anchor="middle" class="cell-txt">Karan</text>
+  </g>
+
+  <rect x="362" y="222" width="96" height="44" rx="8" class="cell bin-m1"/>
+  <text x="410" y="248" text-anchor="middle" class="cell-txt">Neha</text>
+  <g class="bin-r1">
+    <rect x="470" y="222" width="96" height="44" rx="8" class="cell"/>
+    <text x="518" y="248" text-anchor="middle" class="cell-txt">Riya</text>
+  </g>
+  <g class="bin-r1">
+    <rect x="578" y="222" width="96" height="44" rx="8" class="cell"/>
+    <text x="626" y="248" text-anchor="middle" class="cell-txt">Vikram</text>
+  </g>
+  <g class="bin-r1">
+    <rect x="686" y="222" width="96" height="44" rx="8" class="cell"/>
+    <text x="734" y="248" text-anchor="middle" class="cell-txt">Zoya</text>
+  </g>
+
+  <text x="86" y="284" text-anchor="middle" class="idx">0 (mid3)</text>
+  <text x="194" y="284" text-anchor="middle" class="idx">1 (mid2)</text>
+  <text x="302" y="284" text-anchor="middle" class="idx">2</text>
+  <text x="410" y="284" text-anchor="middle" class="idx">3 (mid1)</text>
+  <text x="518" y="284" text-anchor="middle" class="idx">4</text>
+  <text x="626" y="284" text-anchor="middle" class="idx">5</text>
+  <text x="734" y="284" text-anchor="middle" class="idx">6</text>
+
+  <!-- Footer -->
+  <text x="410" y="320" text-anchor="middle" class="sub">Correctness comes first: Binary Search eliminates halves only because alphabetical order guarantees where "Aman" cannot be.</text>
+</svg>

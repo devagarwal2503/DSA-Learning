@@ -17,7 +17,8 @@ DSA is fundamentally about:
 
 A programming language only enters the picture at the very end—when you need to **express** your already-solved logic to a computer.
 
-> **Key Principle:** *"If you cannot solve the problem, you cannot express it."*
+> [!IMPORTANT]
+> **"If you cannot solve the problem, you cannot express it."** A programming language only translates a logical solution you have already designed.
 
 ### Real-World Analogy
 Think of programming languages like spoken human languages (**English, Hindi, Bengali, Marathi**). Knowing the vocabulary and grammar of English does not automatically give you something meaningful to say. Similarly, memorizing C++ or Python syntax does not give you a solution to an algorithmic problem. If your underlying logic is unclear, switching from Java to Python will not fix it. Once you know *what* you want to say (the algorithm), you can express it in *any* language you know.
@@ -29,15 +30,18 @@ Think of programming languages like spoken human languages (**English, Hindi, Be
 ### 2.1 The 4-Stage Problem-Solving Pipeline
 Every DSA problem follows a universal workflow where the first three stages have **zero dependency** on any programming language:
 
-```text
-+--------------+      +--------------+      +--------------+      +--------------+
-|   Concepts   | ---> |   Patterns   | ---> |    Solve     | ---> |   Express    |
-| (Learn Idea) |      | (Spot Rules) |      | (Build Logic)|      |  (Write Code)|
-+--------------+      +--------------+      +--------------+      +--------------+
-       \_____________________  _____________________/                     |
-                             \/                                           v
-                   100% Language-Independent                     Any Language Works
-                                                                (C++ / Java / Python)
+```mermaid
+flowchart LR
+    subgraph Core["100% Language-Independent Core"]
+        direction LR
+        A["1. Concepts (Learn Idea)"] --> B["2. Patterns (Spot Rules)"]
+        B --> C["3. Solve (Logic & Pseudocode)"]
+    end
+
+    C --> D["4. Express (Write Code)"]
+    D --> E["C++"]
+    D --> F["Java"]
+    D --> G["Python"]
 ```
 
 - **Concepts & Patterns:** Whether you are traversing an array or finding a remainder, the mathematical and logical rules remain identical across all languages.
@@ -53,13 +57,12 @@ To keep the focus on problem-solving rather than syntax memorization, the A2Z cu
 ### 2.3 Pseudocode: Bridging Logic and Syntax
 **Pseudocode** is a way of describing an algorithm using plain, structured English without worrying about strict compiler or interpreter grammar.
 
-```text
-[ Take Input ] ---> [ Do This (Logic Step 1) ] ---> [ Do That (Logic Step 2) ] ---> [ Output Result ]
-```
+![Pseudocode bridging language-independent logic to C++, Java, and Python](./assets/01_pseudocode_to_languages.svg)
 
 By writing or reading pseudocode first:
 - You decouple **how to think** from **how to type syntax**.
-- If you know at least one programming language, you can easily translate the pseudocode into working code on your own.
+- Operators stay conceptual (e.g., `MOD` means remainder on division).
+- If you know at least one programming language, you can translate the pseudocode into working code yourself (or compare against language-specific C++/Java/Python snippets).
 
 ---
 
@@ -73,6 +76,8 @@ By writing or reading pseudocode first:
 #### Dry Run
 - For `N = 8`: `8 MOD 2 = 0` -> Remainder is `0` -> Output: `Even`
 - For `N = 7`: `7 MOD 2 = 1` -> Remainder is not `0` -> Output: `Odd`
+- For `N = 0`: `0 MOD 2 = 0` -> Remainder is `0` -> Output: `Even`
+- For `N = -3`: `-3 % 2 = -1` (in C++) -> Remainder is not `0` -> Output: `Odd`
 
 #### Pseudocode (Language-Independent)
 ```text
@@ -96,7 +101,7 @@ int main() {
     int n;
     cin >> n; // READ N
 
-    // Check remainder when divided by 2
+    // Check == 0 (prefer over == 1, which fails for negative odd numbers like -3 in C++)
     if (n % 2 == 0) {
         cout << "Even" << endl;
     } else {
@@ -120,6 +125,9 @@ int main() {
 3. **Jumping Straight to Code Without Pseudocode:**
    - *Pitfall:* Typing code immediately without validating the step-by-step logic leads to messy debugging.
    - *Fix:* Formulate the solution in plain English / pseudocode first, dry-run it on sample inputs, and then translate it to C++.
+4. **Confusing "Language-Independent" with "Identical Implementations":**
+   - *Pitfall:* Assuming every language behaves identically once the logic is chosen.
+   - *Fix:* The *algorithmic idea* transfers universally, while syntax, standard libraries, and runtime semantics still vary (for instance, in C++ `-3 % 2` evaluates to `-1` whereas in Python `-3 % 2` evaluates to `1`, making `n % 2 == 0` safer than `n % 2 == 1`).
 
 ---
 

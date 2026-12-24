@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 344" width="100%" role="img" aria-label="Java Stack references pointing to Heap Student objects">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#58a6ff"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#3fb950"/>
+    </marker>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#8b949e"/>
+    </marker>
+    <style>
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #e6edf3; }
+      .sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11.5px; fill: #8b949e; }
+      .badge { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.4px; }
+      .code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; font-weight: 600; fill: #e6edf3; }
+      .addr { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; fill: #8b949e; }
+      .panel { fill: #161b22; stroke: #30363d; stroke-width: 1.4; }
+      .slot { fill: #0d1117; stroke: #30363d; stroke-width: 1.3; }
+      .alias-flow { stroke: #3fb950; stroke-width: 2; fill: none; stroke-dasharray: 5 3; animation: dash 1.5s linear infinite; }
+
+      .hi-alias { animation: pulse-alias 6s ease-in-out infinite; }
+      .hi-obj1 { animation: pulse-obj1 6s ease-in-out infinite; }
+
+      @keyframes dash { to { stroke-dashoffset: -16; } }
+      @keyframes pulse-alias {
+        0%, 15% { stroke: #30363d; stroke-width: 1.3; }
+        22%, 62% { stroke: #3fb950; stroke-width: 2.2; }
+        70%, 100% { stroke: #30363d; stroke-width: 1.3; }
+      }
+      @keyframes pulse-obj1 {
+        0%, 40% { stroke: #58a6ff; stroke-width: 1.6; }
+        48%, 90% { stroke: #3fb950; stroke-width: 2.5; }
+        96%, 100% { stroke: #58a6ff; stroke-width: 1.6; }
+      }
+    </style>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect x="8" y="8" width="804" height="328" rx="14" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="410" y="34" text-anchor="middle" class="title">Java Memory Model: Stack References vs. Heap Objects</text>
+  <text x="410" y="53" text-anchor="middle" class="sub">Student alias = first; copies the reference address — both point to the same Heap object</text>
+
+  <!-- Left Panel: Stack -->
+  <rect x="34" y="72" width="272" height="222" rx="10" class="panel"/>
+  <text x="170" y="96" text-anchor="middle" class="badge" fill="#58a6ff">STACK (REFERENCES)</text>
+
+  <rect x="52" y="112" width="236" height="46" rx="8" class="slot" stroke="#58a6ff"/>
+  <text x="68" y="139" class="code">first</text>
+  <text x="272" y="139" text-anchor="end" class="addr" style="fill:#58a6ff;">ref: 0xA1</text>
+
+  <rect x="52" y="170" width="236" height="46" rx="8" class="slot hi-alias"/>
+  <text x="68" y="197" class="code">alias</text>
+  <text x="272" y="197" text-anchor="end" class="addr" style="fill:#3fb950;">ref: 0xA1</text>
+
+  <rect x="52" y="228" width="236" height="46" rx="8" class="slot"/>
+  <text x="68" y="255" class="code">second</text>
+  <text x="272" y="255" text-anchor="end" class="addr">ref: 0xB2</text>
+
+  <!-- Connecting Arrows -->
+  <line x1="288" y1="135" x2="438" y2="135" stroke="#58a6ff" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <path d="M 288 193 L 366 193 L 366 164 L 438 164" class="alias-flow" marker-end="url(#arr-green)"/>
+  <line x1="288" y1="251" x2="438" y2="251" stroke="#8b949e" stroke-width="1.6" marker-end="url(#arr-gray)"/>
+
+  <!-- Right Panel: Heap -->
+  <rect x="424" y="72" width="362" height="222" rx="10" class="panel"/>
+  <text x="605" y="96" text-anchor="middle" class="badge" fill="#3fb950">HEAP (OBJECTS)</text>
+
+  <!-- Object 1 -->
+  <rect x="444" y="112" width="322" height="84" rx="8" class="slot hi-obj1"/>
+  <text x="462" y="135" class="badge" fill="#3fb950">Student Object 1 @ 0xA1</text>
+  <text x="462" y="159" class="code">name: "Asha"</text>
+  <text x="462" y="180" class="code" style="fill:#3fb950;">marks: 85 -&gt; 90 (via alias.setMarks)</text>
+
+  <!-- Object 2 -->
+  <rect x="444" y="210" width="322" height="68" rx="8" class="slot"/>
+  <text x="462" y="233" class="badge" fill="#8b949e">Student Object 2 @ 0xB2</text>
+  <text x="462" y="258" class="code">name: "Ravi"  |  marks: 72 (isolated)</text>
+
+  <!-- Footer -->
+  <text x="410" y="318" text-anchor="middle" class="sub">Java is ALWAYS pass-by-value: methods receive a copy of the primitive or a copy of the reference.</text>
+</svg>

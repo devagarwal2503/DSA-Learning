@@ -44,29 +44,13 @@ These three concepts answer completely different questions:
 | **Semantics** | What does this statement mean? | Compares `age` strictly greater than `18` |
 | **Correctness** | Does that meaning satisfy the real requirement? | **Wrong** — excludes age `18` (should be `age >= 18`) |
 
-Valid syntax can still express the wrong condition. A language removes ambiguity from execution, but it **never repairs mistaken intent**.
+> [!WARNING]
+> **Valid Syntax != Correct Logic:** A program can compile cleanly and still express the wrong condition (`age > 18` instead of `age >= 18`). A language removes ambiguity from execution, but it **never repairs mistaken intent**.
 
 ### 2.3 The Abstraction Ladder
 Abstraction hides lower-level details behind a cleaner interface so you can focus on solving the problem:
 
-```text
-[1] Problem & Human Intent
-         |
-         v
-[2] Algorithm / Flowchart / Pseudocode   <-- Humans design & inspect logic here
-         |
-         v
-[3] High-Level Source Code (C++/Java/Py) <-- Formal, unambiguous representation
-         |
-         v
-[4] Compiler / Interpreter / Runtime     <-- Translates & manages execution
-         |
-         v
-[5] Machine Instructions (0s and 1s)
-         |
-         v
-[6] Processor, Memory & Devices          <-- Hardware execution
-```
+![2.5D layered Abstraction Ladder from human intent down to hardware execution](./assets/07_abstraction_ladder_25d.svg)
 
 - **Car Analogy:** Pressing the accelerator means "increase motion." Sensors, software, and mechanics handle the rest. Similarly, writing `total = price + tax;` hides CPU registers, memory addresses, and machine instructions.
 - **Where the Analogy Stops:** Source code remains a formal description. It does not infer a missing rule or silently guess what the programmer "probably meant." Precision must still flow through every layer.
@@ -95,6 +79,12 @@ Clicking **Run** in an editor or online judge triggers a multi-step chain:
 > **Note on Online Judges:** Platforms like takeUforward combine an editor with hidden compilation, execution, and testing infrastructure in the backend.
 
 > **Compiled vs. Interpreted:** Do not treat "compiled" and "interpreted" as fixed quality labels. Performance depends on implementation, optimization, algorithm complexity, and workload.
+
+| Language | Typical Execution Path |
+| :--- | :--- |
+| **C++** | Compiled and linked into a native machine executable |
+| **Java** | Compiled into bytecode executed on the JVM runtime |
+| **Python** | Processed by a Python implementation and executed via its runtime |
 
 ### 2.5 Why Many Languages Exist & Ecosystem Trade-offs
 Languages prioritize different combinations of:
@@ -134,7 +124,18 @@ Ask five questions before picking:
 | **Java** | College/placements use it, backend/enterprise attracts you, or you like explicit static structure. | Keep boilerplate from hiding the core algorithm. |
 | **Python** | Syntax anxiety is high, rapid feedback matters, or automation/data/AI appeals to you. | Do not let powerful built-ins replace complexity reasoning. |
 
-- **If no constraint dominates:** **C++** is practical and fast for DSA, **Java** is great for structured/backend paths, and **Python** has the gentlest syntax. Consistency in **one** language produces far more learning than restarting three.
+```mermaid
+flowchart TD
+    Q1{"Any college, platform, or prior-language constraint?"}
+    Q1 -- "Yes" --> C1["Use the supported/known language"]
+    Q1 -- "No" --> Q2{"Primary Immediate Goal?"}
+    Q2 -- "DSA / Competitive Prog / Speed" --> CPP["Start with C++ (DSA subset)"]
+    Q2 -- "Backend / Enterprise / OOP Structure" --> JAVA["Start with Java"]
+    Q2 -- "Gentle Syntax / AI / Data / Automation" --> PY["Start with Python"]
+```
+
+> [!TIP]
+> **Consistency Beats Language-Hopping:** If no constraint dominates, **C++** is fast and practical for DSA, **Java** excels for structured/backend paths, and **Python** has the gentlest syntax. Consistency in **one** language produces far more learning than restarting three.
 
 ### 2.7 The Minimum Bridge into DSA
 You do **not** need to master a language before starting DSA. Follow this dependency order:
@@ -151,7 +152,7 @@ You do **not** need to master a language before starting DSA. Follow this depend
 2. **Learn later when needed (do NOT block DSA for these):**
    - Deep recursion internals, pointers/references, advanced OOP, file handling, GUI, and frameworks.
 3. **Plan before implementing:**
-   - Understand the problem (`even/odd`, `N`, `O`, `-3`) -> Draw a flowchart -> Write pseudocode -> Dry run -> Code.
+   - Understand the problem (e.g., `even/odd` on `8, 7, 0, -3`) -> Draw a flowchart -> Write pseudocode -> Dry run -> Code.
 
 ---
 
@@ -215,7 +216,7 @@ Input/output syntax, types, braces, semicolons, and indentation vary—**the alg
 | Myth | Reality |
 | :--- | :--- |
 | `C++` guarantees DSA skill | DSA skill comes from reasoning, pattern recognition, and practice—not the language. |
-| `Python` is not a real language / short code is always fast | Python is widely used in AI, data, automation, and backend; short syntax can still hide slow `O(N^2)` work. |
+| `Python` is not a real language / short code is always fast | Python is widely used in AI, data, automation, and backend; short syntax still hides heavy runtime work (`O(N^2)` stays slow), though C/C++-backed libraries make Python ideal for AI/data productivity. |
 | `Java` is too verbose for interviews | Java is completely valid wherever accepted; familiarity matters more than character count. |
 | `Java` and `JavaScript` are related | They are completely distinct languages despite similar names. |
 | Compiled always means fast | Execution speed depends on algorithm complexity, optimization, and implementation. |

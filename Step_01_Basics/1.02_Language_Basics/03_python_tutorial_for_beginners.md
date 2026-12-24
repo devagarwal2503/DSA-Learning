@@ -100,21 +100,15 @@ Strings are **immutable** sequences of characters enclosed in single or double q
 
 ### 2.6 Conditions, Indentation Blocks & Logical Operators
 
-Comparison operators: `==`, `!=`, `<`, `>`, `<=`, `>=`. (`=` assigns; `==` compares.)
+Comparison operators: `==`, `!=`, `<`, `>`, `<=`, `>=`. (`=` assigns; `==` compares values, while `is` compares object identity such as `x is None`.)
 
-```text
-Flow of an if / elif / else block:
-
-  marks = 85
-     |
-     v
-  if marks >= 40:           <-- Header ends with ':'
-      print("Pass")         <-- Indented 4 spaces (inside 'if' block)
-  else:
-      print("Fail")         <-- Indented 4 spaces (inside 'else' block)
-     |
-     v
-  print("Done")             <-- Unindented: runs after EITHER branch
+```mermaid
+flowchart TD
+    A["marks = 85"] --> B{"if marks >= 40:"}
+    B -- "True (4-space indent)" --> C["print('Pass')"]
+    B -- "False (else, 4-space indent)" --> D["print('Fail')"]
+    C --> E["print('Done') (unindented)"]
+    D --> E
 ```
 
 - **Logical Operators:** `and`, `or`, `not`. Both `and` and `or` use **short-circuit evaluation** (e.g., `name != "" and name[0] == "A"` safely skips indexing if `name` is empty).
@@ -131,19 +125,10 @@ Flow of an if / elif / else block:
 | **Set** | `{85, 72, 91}` | No | Yes | Unique elements only; no positional indexing |
 | **Dictionary** | `{"name": "Asha", "marks": 85}` | Yes (3.7+) | Yes | Key-value pairs; keys must be unique & hashable |
 
-```text
-List Indexing & Slicing: marks = [85, 72, 91, 80]
+![Python List Indexing, Slicing & Reference Semantics](./assets/03_python_list_slicing_aliasing.svg)
 
-  Positive Index:     0      1      2      3
-                  +------+------+------+------+
-  Elements:       |  85  |  72  |  91  |  80  |
-                  +------+------+------+------+
-  Negative Index:    -4     -3     -2     -1
-
-  marks[0]   -> 85
-  marks[-1]  -> 80
-  marks[1:3] -> [72, 91]   (index 1 included, index 3 excluded)
-```
+> [!TIP]
+> Slice ranges `[start:stop]` are always half-open (`start` included, `stop` excluded), matching `range(start, stop)` and keeping slice length equal to `stop - start`.
 
 - **List Copying Pitfall:** `backup = marks` only copies the **reference** (both names point to the same list). Use `backup = marks.copy()` for a **shallow copy** (new outer list, though nested mutable objects are still shared).
 - **Dictionaries:** `student["missing"]` raises `KeyError`. Use `student.get("grade", "Not assigned")` for a safe fallback. Keys must be **hashable** (`str`, `int`, `tuple` of immutables work; `list` does not).
@@ -172,6 +157,17 @@ List Indexing & Slicing: marks = [85, 72, 91, 80]
 - **Scope & Mutability:** Names assigned inside a function are local. Mutating a passed `list` affects the caller's list, whereas reassigning the parameter only rebinds the local name.
 - **Mutable Default Argument Trap:** Default values are evaluated **once** at function definition time. Never write `def add_item(items=[]):`—the list will be shared across calls. Use `items=None` and initialize `items = []` inside the function.
 
+> [!WARNING]
+> **Mutable Default Trap Fix:**
+> ```diff
+> - def add_mark(mark, marks=[]):
+> + def add_mark(mark, marks=None):
+> +     if marks is None:
+> +         marks = []
+>       marks.append(mark)
+>       return marks
+> ```
+
 ### 2.10 Errors, Exceptions, Modules & File I/O
 
 - **Syntax Errors** violate Python grammar (e.g., missing `:`) and prevent execution. **Exceptions** occur at runtime.
@@ -179,7 +175,7 @@ List Indexing & Slicing: marks = [85, 72, 91, 80]
   - `try`: Code that might fail.
   - `except ValueError`: Handles that specific exception.
   - `else`: Runs only if `try` succeeded with no exception.
-  - `finally`: Runs on exit during normal execution (cleanup).
+  - `finally`: Runs on exit regardless of whether an exception occurred or was handled (cleanup; only skipped on abrupt process termination).
 - **Common Exceptions:** `NameError` (undefined name), `TypeError` (incompatible types), `ValueError` (right type, bad value), `IndexError` (out-of-bounds sequence index), `KeyError` (missing dict key), `ZeroDivisionError` (division by zero).
 - **Traceback:** Stack trace showing how the exception propagated; the final line names the exception and message.
 - **Modules & Standard Library:** Reuse `.py` files via `import statistics` (`statistics.mean(marks)`) or `from statistics import mean` (`mean(marks)`).
@@ -224,6 +220,14 @@ class Student:
 marks = [85, 72, 91]
 high_marks = [m for m in marks if m >= 75]  # [85, 91]
 print(f"High marks: {high_marks}, Average: {mean(marks):.2f}")
+
+for mark in marks:
+    if mark < 40:
+        print("Failing mark found")
+        break
+else:
+    # Runs only if the loop completes without hitting break
+    print("All students passed")
 
 # 2. Exception handling
 try:

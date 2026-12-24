@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 348" width="100%" role="img" aria-label="Animated trace comparing Expected vs Actual state to locate the first divergence at i = 2">
+  <defs>
+    <style>
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #e6edf3; }
+      .sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11.5px; fill: #8b949e; }
+      .lbl { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.3px; }
+      .col-bg { fill: #161b22; stroke: #30363d; stroke-width: 1.4; }
+      .val-exp { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 17px; font-weight: 700; fill: #3fb950; }
+      .val-act { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 17px; font-weight: 700; fill: #e6edf3; }
+      .val-bad { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 17px; font-weight: 700; fill: #f78166; }
+      .step-num { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13px; font-weight: 700; fill: #58a6ff; }
+      .status-ok { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 10.5px; font-weight: 700; fill: #d29922; }
+      .status-bad { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 10px; font-weight: 700; fill: #f78166; }
+      .status-dim { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 10.5px; fill: #8b949e; }
+
+      .col-1 { animation: focus-1 6s ease-in-out infinite; }
+      .col-2 { animation: focus-2 6s ease-in-out infinite; }
+      .col-drift { animation: fade-drift 6s ease-in-out infinite; }
+
+      @keyframes focus-1 {
+        0%, 28% { stroke: #d29922; stroke-width: 2.2; }
+        34%, 100% { stroke: #30363d; stroke-width: 1.4; }
+      }
+      @keyframes focus-2 {
+        0%, 30% { stroke: #30363d; stroke-width: 1.4; fill: #161b22; }
+        36%, 94% { stroke: #f78166; stroke-width: 2.5; fill: #241414; }
+        100% { stroke: #30363d; stroke-width: 1.4; fill: #161b22; }
+      }
+      @keyframes fade-drift {
+        0%, 30% { opacity: 0.95; }
+        38%, 94% { opacity: 0.52; }
+        100% { opacity: 0.95; }
+      }
+    </style>
+  </defs>
+
+  <!-- Card -->
+  <rect x="8" y="8" width="804" height="332" rx="14" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="410" y="34" text-anchor="middle" class="title">Debugging Starts at the First Divergence (Sum 1 to 5)</text>
+  <text x="410" y="53" text-anchor="middle" class="sub">Faulty instruction: sum = sum + 1 (instead of sum = sum + i)</text>
+
+  <!-- Left Labels -->
+  <text x="28" y="106" class="lbl" fill="#8b949e">STEP (i)</text>
+  <text x="28" y="152" class="lbl" fill="#3fb950">EXPECTED</text>
+  <text x="28" y="168" class="sub">sum += i</text>
+  <text x="28" y="214" class="lbl" fill="#f78166">ACTUAL</text>
+  <text x="28" y="230" class="sub">sum += 1</text>
+  <text x="28" y="274" class="lbl" fill="#8b949e">STATUS</text>
+
+  <!-- Column 1: i = 1 (x=132..250, cx=191) -->
+  <rect x="132" y="78" width="118" height="212" rx="10" class="col-bg col-1"/>
+  <text x="191" y="106" text-anchor="middle" class="step-num">i = 1</text>
+  <line x1="146" y1="120" x2="236" y2="120" stroke="#30363d" stroke-width="1"/>
+  <text x="191" y="160" text-anchor="middle" class="val-exp">1</text>
+  <text x="191" y="222" text-anchor="middle" class="val-act">1</text>
+  <line x1="146" y1="248" x2="236" y2="248" stroke="#30363d" stroke-width="1"/>
+  <text x="191" y="274" text-anchor="middle" class="status-ok">MATCH (Trap!)</text>
+
+  <!-- Column 2: i = 2 (x=264..382, cx=323) -->
+  <rect x="264" y="78" width="118" height="212" rx="10" class="col-bg col-2"/>
+  <text x="323" y="106" text-anchor="middle" class="step-num">i = 2</text>
+  <line x1="278" y1="120" x2="368" y2="120" stroke="#30363d" stroke-width="1"/>
+  <text x="323" y="160" text-anchor="middle" class="val-exp">3</text>
+  <text x="323" y="222" text-anchor="middle" class="val-bad">2</text>
+  <line x1="278" y1="248" x2="368" y2="248" stroke="#30363d" stroke-width="1"/>
+  <text x="323" y="270" text-anchor="middle" class="status-bad">FIRST</text>
+  <text x="323" y="283" text-anchor="middle" class="status-bad">DIVERGENCE</text>
+
+  <!-- Column 3: i = 3 (x=396..514, cx=455) -->
+  <g class="col-drift">
+    <rect x="396" y="78" width="118" height="212" rx="10" class="col-bg"/>
+    <text x="455" y="106" text-anchor="middle" class="step-num">i = 3</text>
+    <line x1="410" y1="120" x2="500" y2="120" stroke="#30363d" stroke-width="1"/>
+    <text x="455" y="160" text-anchor="middle" class="val-exp">6</text>
+    <text x="455" y="222" text-anchor="middle" class="val-bad">3</text>
+    <line x1="410" y1="248" x2="500" y2="248" stroke="#30363d" stroke-width="1"/>
+    <text x="455" y="274" text-anchor="middle" class="status-dim">Downstream drift</text>
+  </g>
+
+  <!-- Column 4: i = 4 (x=528..646, cx=587) -->
+  <g class="col-drift">
+    <rect x="528" y="78" width="118" height="212" rx="10" class="col-bg"/>
+    <text x="587" y="106" text-anchor="middle" class="step-num">i = 4</text>
+    <line x1="542" y1="120" x2="632" y2="120" stroke="#30363d" stroke-width="1"/>
+    <text x="587" y="160" text-anchor="middle" class="val-exp">10</text>
+    <text x="587" y="222" text-anchor="middle" class="val-bad">4</text>
+    <line x1="542" y1="248" x2="632" y2="248" stroke="#30363d" stroke-width="1"/>
+    <text x="587" y="274" text-anchor="middle" class="status-dim">Downstream drift</text>
+  </g>
+
+  <!-- Column 5: i = 5 (x=660..778, cx=719) -->
+  <g class="col-drift">
+    <rect x="660" y="78" width="118" height="212" rx="10" class="col-bg"/>
+    <text x="719" y="106" text-anchor="middle" class="step-num">i = 5</text>
+    <line x1="674" y1="120" x2="764" y2="120" stroke="#30363d" stroke-width="1"/>
+    <text x="719" y="160" text-anchor="middle" class="val-exp">15</text>
+    <text x="719" y="222" text-anchor="middle" class="val-bad">5</text>
+    <line x1="674" y1="248" x2="764" y2="248" stroke="#30363d" stroke-width="1"/>
+    <text x="719" y="274" text-anchor="middle" class="status-dim">Final wrong output</text>
+  </g>
+
+  <!-- Bottom Analogy Bar -->
+  <text x="410" y="318" text-anchor="middle" class="sub">Courier Analogy: One passing step (i = 1) proves nothing — investigate the i = 1 -&gt; i = 2 transition, not i = 5.</text>
+</svg>

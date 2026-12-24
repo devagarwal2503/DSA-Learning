@@ -26,12 +26,13 @@ Without a clear logical plan, syntax cannot produce a working solution.
 
 A disciplined programmer follows a structured thought process rather than jumping straight into writing code:
 
-```text
-+-------------+     +---------+     +-----------+     +--------------------+     +------+
-| Requirement | --> |  Model  | --> | Algorithm | --> | Test & Edge Cases  | --> | Code |
-+-------------+     +---------+     +-----------+     +--------------------+     +------+
-       ^                                                         |
-       +------------------ Refine logic if a test fails ---------+ 
+```mermaid
+flowchart LR
+    A["1. Requirement"] --> B["2. Model"]
+    B --> C["3. Algorithm"]
+    C --> D["4. Test & Edge Cases"]
+    D -- "Pass" --> E["5. Code"]
+    D -- "Fail (Refine)" --> A
 ```
 
 1. **Requirement:** Understand what is being asked.
@@ -59,6 +60,7 @@ Before designing an algorithm, extract these five parts from the problem stateme
 | **Constraints** | Which inputs are valid and practical? | Can `a == b`? Can inputs be negative? |
 | **Edge Cases** | Which valid boundaries behave differently? | Both numbers equal, e.g., `(7, 7)` |
 
+> [!WARNING]
 > **Watch the exact wording:** Small words like **every**, **at least**, **greater than**, **equal to**, **only if**, and **exactly** completely change the logic. For example, *"greater than 40"* (`> 40`) rejects `40`, whereas *"at least 40"* (`>= 40`) accepts `40`.
 
 ---
@@ -77,12 +79,12 @@ Computational thinking organizes complex problems so they become solvable:
 #### Food-Delivery App Decomposition
 A massive system like Swiggy/Zomato/Uber Eats is broken into interacting modules:
 
-```text
-[Account] -> [Restaurant Search] -> [Menu] -> [Cart] -> [Pricing] -> [Payment] -> [Confirmation] -> [Delivery] -> [Tracking]
-                                                                         |
-                                            +----------------------------+----------------------------+
-                                            v                            v                            v
-                                      [Validation]               [Authorization]        [Success/Failure & Recording]
+```mermaid
+flowchart LR
+    A["Account"] --> B["Search"] --> C["Menu"] --> D["Cart"] --> E["Pricing"] --> F["Payment"] --> G["Confirm"] --> H["Delivery"] --> I["Track"]
+    F --> P1["Validation"]
+    F --> P2["Authorization"]
+    F --> P3["Success / Failure"]
 ```
 
 - **Important Caveat:** Software parts interact. Decomposition must also identify how data flows between modules (e.g., payment status affects order confirmation; cancellation triggers refunds).
@@ -100,6 +102,8 @@ A massive system like Swiggy/Zomato/Uber Eats is broken into interacting modules
 ### 2.4 Multiple Algorithms, Assumptions & Efficiency
 
 A single problem can have **multiple correct algorithms** that do very different amounts of work.
+
+![Linear Search on unsorted names versus Binary Search on sorted names](./assets/03_linear_vs_binary_search.svg)
 
 **Task:** Find `"Aman"` among `1,000` names.
 
@@ -134,10 +138,17 @@ A single problem can have **multiple correct algorithms** that do very different
 
 ### Example 1: Larger of Two Numbers (Handling Equality)
 
-An initial attempt often misses equality:
-```text
-IF a > b -> DISPLAY a
-ELSE     -> DISPLAY b   // Bug: for (7, 7), displays 7 instead of reporting Equal
+An initial attempt often misses equality, which a boundary test like `(7, 7)` exposes immediately:
+```diff
+ READ a, b
+ IF a > b
+     DISPLAY a
+-ELSE
++ELSE IF b > a
+     DISPLAY b
++ELSE
++    DISPLAY "Equal"
+ END IF
 ```
 
 **Corrected Logic (C++):**
@@ -173,14 +184,15 @@ int main() {
 | `40, 40, 40` | `40` | `Pass` | Exactly `40` is allowed (`>= 40`) |
 | `41, 41, 41` | `41` | `Pass` | All subjects above `40` |
 
-> **Technical Habit:** Always test `threshold - 1`, `threshold`, and `threshold + 1` (e.g., `39`, `40`, `41`). Missing `=` in `>= 40` causes `(40, 40, 40)` to fail.
+> [!TIP]
+> **Boundary Testing Habit:** Always test `threshold - 1`, `threshold`, and `threshold + 1` (e.g., `39`, `40`, `41`). Missing `=` in `>= 40` causes `(40, 40, 40)` to fail.
 
 ```cpp
 #include <iostream>
 using namespace std;
 
 int main() {
-    double m1, m2, m3;
+    double m1, m2, m3; // Assumes valid non-negative marks
     cin >> m1 >> m2 >> m3;
 
     double average = (m1 + m2 + m3) / 3.0;
@@ -238,7 +250,8 @@ int main() {
 | **Assuming only one correct algorithm exists** | Compare clarity, assumptions (e.g., sorted data), and work done. |
 | **Expecting the computer to guess intention** | A computer executes only the exact logic you explicitly write. |
 
-> **Strong Interview Habit:** Before declaring your code complete, explicitly state **inputs, output, assumptions, and correctness/edge cases** to the interviewer. In real-world systems (ATMs, Checkout, Search), order and validation are mandatory: e.g., an ATM must decompose, authenticate, validate, authorize, and only then affect money.
+> [!IMPORTANT]
+> **Strong Interview Habit:** Before declaring your code complete, confirm assumptions with the interviewer (**inputs, output, validity, duplicates, sorted order**) and spend 5 extra minutes trying to **break your own logic** before presenting it. In real-world systems (ATMs, Checkout, Search), order and validation are mandatory: e.g., an ATM must decompose, authenticate, validate, authorize, and only then affect money.
 
 ---
 

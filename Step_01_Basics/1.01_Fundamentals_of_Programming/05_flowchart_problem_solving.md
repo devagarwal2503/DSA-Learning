@@ -51,40 +51,27 @@ When generalized to `N` marks using a loop:
 - Increment `i = i + 1`.
 - After the loop finishes, compute `avg = sum / N` and display `avg` and `pass`.
 
-```text
-       ( Start )
-           |
-           v
-       / Read N /
-           |
-           v
-+--------------------------+
-| i = 1, sum = 0, pass = T |
-+--------------------------+
-           |
-           v
-      < i <= N ? > ---- No ----> [ avg = sum / N ] ---> / Print avg, pass / ---> ( End )
-           |
-          Yes
-           |
-           v
-    / Read marks /
-           |
-           v
-< 0 <= marks <= 100 ? > -- No --> / Print "Invalid" / ---> ( End )
-           |
-          Yes
-           |
-           v
-[ sum = sum + marks ]
-           |
-           v
-   < marks < 40 ? > -- Yes --> [ pass = false ]
-           |                          |
-           No <-----------------------+
-           |
-           v
-     [ i = i + 1 ] ---> (Loop back to i <= N ?)
+> [!IMPORTANT]
+> **Validation Before Meaning:** Always check whether input is allowed (e.g., `0 <= marks <= 100`) before computing averages or results; reject invalid data immediately (`avg = sum / N` also requires `N >= 1`).
+
+```mermaid
+flowchart TD
+    S(["Start"]) --> RN[/"Read N"/]
+    RN --> INIT["i = 1, sum = 0, pass = true"]
+    INIT --> LOOP{"i <= N?"}
+    LOOP -- "No" --> AVG["avg = sum / N"]
+    AVG --> OUT[/"Print avg, pass"/]
+    OUT --> E(["End"])
+    LOOP -- "Yes" --> RM[/"Read marks"/]
+    RM --> VAL{"0 <= marks <= 100?"}
+    VAL -- "No" --> INV[/"Print Invalid"/]
+    INV --> E
+    VAL -- "Yes" --> SUM["sum = sum + marks"]
+    SUM --> CHK{"marks < 40?"}
+    CHK -- "Yes" --> PF["pass = false"]
+    CHK -- "No" --> INC["i = i + 1"]
+    PF --> INC
+    INC --> LOOP
 ```
 
 **Dry Run Table (for `N = 3`):**
@@ -108,35 +95,25 @@ When generalized to `N` marks using a loop:
 - **Limitation:** Handles ties when only the value is needed, but **does not scale**. For `100` or `1000` numbers, writing compound `AND` conditions becomes impossible.
 
 #### Approach B: Current-Champion Pattern
-Assume the first value (or a sentinel below the minimum constraint, such as `-1` when all inputs are `>= 0`) is `largest`. Compare each incoming number against `largest`; if the new number is greater, update `largest`.
+Assume the first value (or a sentinel below the minimum constraint, such as `-1` when all inputs are guaranteed `>= 0`) is `largest`. Compare each incoming number against `largest`; if the new number is greater, update `largest`.
 
-```text
-       ( Start )
-           |
-           v
-       / Read N /
-           |
-           v
-+-------------------------+
-| i = 1, largest = -1     |  (assuming all numbers >= 0)
-+-------------------------+
-           |
-           v
-      < i <= N ? > ---- No ----> / Print largest / ---> ( End )
-           |
-          Yes
-           |
-           v
-   / Read number /
-           |
-           v
- < number > largest ? > -- Yes --> [ largest = number ]
-           |                              |
-           No <---------------------------+
-           |
-           v
-     [ i = i + 1 ] ---> (Loop back to i <= N ?)
+```mermaid
+flowchart TD
+    S(["Start"]) --> RN[/"Read N"/]
+    RN --> INIT["i = 1, largest = -1 (if all >= 0)"]
+    INIT --> LOOP{"i <= N?"}
+    LOOP -- "No" --> OUT[/"Print largest"/]
+    OUT --> E(["End"])
+    LOOP -- "Yes" --> RNUM[/"Read number"/]
+    RNUM --> CMP{"number > largest?"}
+    CMP -- "Yes" --> UPD["largest = number"]
+    CMP -- "No" --> INC["i = i + 1"]
+    UPD --> INC
+    INC --> LOOP
 ```
+
+> [!WARNING]
+> **Sentinel Trap with Negative Inputs:** Initializing `largest = -1` (or `0`) works **only** when inputs are guaranteed `>= 0`. If negative numbers are allowed (e.g., `-8, -3, -12`), initialize `largest` to the **first input value** (or a sentinel strictly below the minimum constraint) so `-1` does not wrongly beat all inputs. Also note: Current-Champion returns the largest *value*, not its position/index.
 
 **Key Idea:** After every comparison, `largest` stores the **greatest value seen so far**. Edge cases like `7, 7, 2` (`7`), `5, 5, 5` (`5`), and `-8, -3, -12` (`-3` when initialized to the first element `a`) are all handled cleanly.
 
@@ -146,8 +123,9 @@ Assume the first value (or a sentinel below the minimum constraint, such as `-1`
 
 **Requirement:** Read a mark from `0` to `100` and assign a grade: `90-100: A`, `75-89: B`, `60-74: C`, `40-59: D`, `0-39: F`, outside `0-100: Invalid`.
 
-- **Order is part of the algorithm:** In an `if / else if / else` chain, execution stops at the **first true branch**. If you check `marks >= 40` first, a score of `95` satisfies `95 >= 40` and is wrongly classified as `D`.
-- **Why upper bounds disappear:** Once `marks < 0 OR marks > 100` and `marks >= 90` have both failed, any mark reaching the next branch is guaranteed to be `< 90`. Thus `marks >= 75` alone suffices for `75..89`.
+> [!TIP]
+> **Order Is Part of the Algorithm:** In an `if / else if / else` chain, execution stops at the **first true branch**. Checking `marks >= 40` before `>= 90` traps `95` in Grade `D`. Checking from highest to lowest (`>= 90`, `>= 75`, `>= 60`, `>= 40`) lets upper bounds disappear naturally after validating `0..100`.
+
 - **Boundary Suite:** Always test `-1` (`Invalid`), `0` (`F`), `39` (`F`), `40` (`D`), `59` (`D`), `60` (`C`), `74` (`C`), `75` (`B`), `89` (`B`), `90` (`A`), `100` (`A`), `101` (`Invalid`).
 
 ---
@@ -162,20 +140,18 @@ While the mathematical formula `N * (N + 1) / 2` works in `O(1)`, building it wi
 3. **Repeated work:** `sum = sum + i`.
 4. **Progress / Update:** `i = i + 1`.
 
-```text
-  ( Start ) -> / Read N / -> [ sum = 0, i = 1 ]
-                                    |
-                                    v
-                              < i <= N ? > -- No --> / Print sum / -> ( End )
-                                    |
-                                   Yes
-                                    |
-                                    v
-                            [ sum = sum + i ]
-                                    |
-                                    v
-                              [ i = i + 1 ] ---> (Loop back to i <= N ?)
+```mermaid
+flowchart TD
+    S(["Start"]) --> RN[/"Read N"/]
+    RN --> INIT["sum = 0, i = 1"]
+    INIT --> LOOP{"i <= N?"}
+    LOOP -- "No" --> OUT[/"Print sum"/]
+    OUT --> E(["End"])
+    LOOP -- "Yes" --> ADD["sum = sum + i"]
+    ADD --> INC["i = i + 1"]
+    INC --> LOOP
 ```
+*(If `N <= 0`, `1 <= N` is immediately false—validate `N <= 0` first if invalid input must be rejected rather than returning `0`.)*
 
 **Dry Run for `N = 5`:**
 - `i = 1`: `sum = 0 + 1 = 1`, `i` becomes `2`
@@ -200,20 +176,7 @@ Because numbers are base-10, we can peel off digits from right to left using two
 - `N MOD 10` (or `N % 10`) extracts the **last digit** (remainder when divided by 10).
 - `N DIV 10` (integer division `N / 10`) **removes the last digit**.
 
-```text
-  ( Start ) -> / Read N / -> [ sum = 0 ]
-                                  |
-                                  v
-                            < N > 0 ? > -- No --> / Print sum / -> ( End )
-                                  |
-                                 Yes
-                                  |
-                                  v
-                      [ sum = sum + (N % 10) ]
-                                  |
-                                  v
-                          [ N = N / 10 ] ---> (Loop back to N > 0 ?)
-```
+![Animated trace of Sum of Digits for N = 516 using % 10 and / 10](./assets/05_digit_peeling_sum.svg)
 
 **Dry Run for `N = 516`:**
 

@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 388" width="100%" role="img" aria-label="2.5D layered Abstraction Ladder from human intent down to hardware execution">
+  <defs>
+    <style>
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #e6edf3; }
+      .sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11.5px; fill: #8b949e; }
+      .layer-txt { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11.5px; font-weight: 700; fill: #e6edf3; }
+      .zone-hdr { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.4px; }
+      .zone-txt { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11.5px; fill: #c9d1d9; }
+      .zone-box { fill: #161b22; stroke: #30363d; stroke-width: 1.3; }
+
+      .l1 { animation: hi-1 6s ease-in-out infinite; }
+      .l2 { animation: hi-2 6s ease-in-out infinite; }
+      .l3 { animation: hi-3 6s ease-in-out infinite; }
+      .l4 { animation: hi-4 6s ease-in-out infinite; }
+      .l5 { animation: hi-5 6s ease-in-out infinite; }
+      .l6 { animation: hi-6 6s ease-in-out infinite; }
+
+      @keyframes hi-1 { 0%, 16% { opacity: 1; } 22%, 100% { opacity: 0.72; } }
+      @keyframes hi-2 { 0%, 15% { opacity: 0.72; } 18%, 33% { opacity: 1; } 39%, 100% { opacity: 0.72; } }
+      @keyframes hi-3 { 0%, 32% { opacity: 0.72; } 35%, 50% { opacity: 1; } 56%, 100% { opacity: 0.72; } }
+      @keyframes hi-4 { 0%, 49% { opacity: 0.72; } 52%, 67% { opacity: 1; } 73%, 100% { opacity: 0.72; } }
+      @keyframes hi-5 { 0%, 66% { opacity: 0.72; } 69%, 83% { opacity: 1; } 89%, 100% { opacity: 0.72; } }
+      @keyframes hi-6 { 0%, 82% { opacity: 0.72; } 85%, 98% { opacity: 1; } 100% { opacity: 0.72; } }
+    </style>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect x="8" y="8" width="804" height="372" rx="14" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="410" y="34" text-anchor="middle" class="title">The 6-Layer Abstraction Ladder (2.5D Stack)</text>
+  <text x="410" y="53" text-anchor="middle" class="sub">Each layer hides lower-level detail — yet logical precision must flow through every layer</text>
+
+  <!-- 2.5D Stacked Slabs (front: x=46..362, w=316, h=32; bevel: dx=12, dy=-8) -->
+  <!-- Layer 1 (y=84) -->
+  <g class="l1">
+    <polygon points="46,84 58,76 374,76 362,84" fill="#2b203c" stroke="#d2a8ff" stroke-width="1.1"/>
+    <polygon points="362,84 374,76 374,108 362,116" fill="#1b1426" stroke="#d2a8ff" stroke-width="1.1"/>
+    <rect x="46" y="84" width="316" height="32" fill="#211830" stroke="#d2a8ff" stroke-width="1.5"/>
+    <text x="204" y="104" text-anchor="middle" class="layer-txt">1. Problem &amp; Human Intent</text>
+  </g>
+
+  <!-- Layer 2 (y=132) -->
+  <g class="l2">
+    <polygon points="46,132 58,124 374,124 362,132" fill="#173222" stroke="#3fb950" stroke-width="1.1"/>
+    <polygon points="362,132 374,124 374,156 362,164" fill="#0f2117" stroke="#3fb950" stroke-width="1.1"/>
+    <rect x="46" y="132" width="316" height="32" fill="#13261b" stroke="#3fb950" stroke-width="1.5"/>
+    <text x="204" y="152" text-anchor="middle" class="layer-txt">2. Algorithm / Flowchart / Pseudocode</text>
+  </g>
+
+  <!-- Layer 3 (y=180) -->
+  <g class="l3">
+    <polygon points="46,180 58,172 374,172 362,180" fill="#192c42" stroke="#58a6ff" stroke-width="1.1"/>
+    <polygon points="362,180 374,172 374,204 362,212" fill="#101d2c" stroke="#58a6ff" stroke-width="1.1"/>
+    <rect x="46" y="180" width="316" height="32" fill="#152232" stroke="#58a6ff" stroke-width="1.5"/>
+    <text x="204" y="200" text-anchor="middle" class="layer-txt">3. Source Code (C++ / Java / Python)</text>
+  </g>
+
+  <!-- Layer 4 (y=228) -->
+  <g class="l4">
+    <polygon points="46,228 58,220 374,220 362,228" fill="#332b14" stroke="#f2cc60" stroke-width="1.1"/>
+    <polygon points="362,228 374,220 374,252 362,260" fill="#211c0d" stroke="#f2cc60" stroke-width="1.1"/>
+    <rect x="46" y="228" width="316" height="32" fill="#262010" stroke="#f2cc60" stroke-width="1.5"/>
+    <text x="204" y="248" text-anchor="middle" class="layer-txt">4. Compiler / Interpreter / Runtime</text>
+  </g>
+
+  <!-- Layer 5 (y=276) -->
+  <g class="l5">
+    <polygon points="46,276 58,268 374,268 362,276" fill="#361e19" stroke="#f78166" stroke-width="1.1"/>
+    <polygon points="362,276 374,268 374,300 362,308" fill="#231411" stroke="#f78166" stroke-width="1.1"/>
+    <rect x="46" y="276" width="316" height="32" fill="#291714" stroke="#f78166" stroke-width="1.5"/>
+    <text x="204" y="296" text-anchor="middle" class="layer-txt">5. Machine Instructions (0s &amp; 1s)</text>
+  </g>
+
+  <!-- Layer 6 (y=324) -->
+  <g class="l6">
+    <polygon points="46,324 58,316 374,316 362,324" fill="#21262d" stroke="#8b949e" stroke-width="1.1"/>
+    <polygon points="362,324 374,316 374,348 362,356" fill="#161b22" stroke="#8b949e" stroke-width="1.1"/>
+    <rect x="46" y="324" width="316" height="32" fill="#1b2028" stroke="#8b949e" stroke-width="1.5"/>
+    <text x="204" y="344" text-anchor="middle" class="layer-txt">6. CPU, RAM &amp; Hardware Execution</text>
+  </g>
+
+  <!-- Right-Side Zone Explanations -->
+  <!-- Zone 1: Human Logic -->
+  <rect x="404" y="76" width="380" height="88" rx="10" class="zone-box"/>
+  <text x="422" y="99" class="zone-hdr" fill="#3fb950">HUMAN LOGIC ZONE (LANGUAGE-INDEPENDENT)</text>
+  <text x="422" y="122" class="zone-txt">• Understand contract, edge cases, and flow first.</text>
+  <text x="422" y="144" class="zone-txt">• Flawed logic here breaks every layer below it.</text>
+
+  <!-- Zone 2: Translation & Abstraction -->
+  <rect x="404" y="172" width="380" height="88" rx="10" class="zone-box"/>
+  <text x="422" y="195" class="zone-hdr" fill="#58a6ff">TRANSLATION &amp; ABSTRACTION ZONE</text>
+  <text x="422" y="218" class="zone-txt">• Syntax expresses ideas without touching CPU registers.</text>
+  <text x="422" y="240" class="zone-txt">• Compilers verify grammar, NOT algorithmic correctness.</text>
+
+  <!-- Zone 3: Machine Execution -->
+  <rect x="404" y="268" width="380" height="88" rx="10" class="zone-box"/>
+  <text x="422" y="291" class="zone-hdr" fill="#f78166">MACHINE EXECUTION ZONE</text>
+  <text x="422" y="314" class="zone-txt">• OS creates a process and loads executable code into RAM.</text>
+  <text x="422" y="336" class="zone-txt">• CPU runs binary 0s &amp; 1s literally with zero common sense.</text>
+</svg>

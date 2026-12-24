@@ -29,14 +29,13 @@ A **program** is a step-by-step set of instructions telling a computer how to co
 
 C++ instructions live in a **source file** (e.g., `main.cpp`). Turning readable code into a running program is a two-phase process: **Building** and **Running**.
 
-```text
-+------------+     +---------------+     +--------------------------+     +---------+     +------------+
-|  main.cpp  | --> | Preprocessing | --> | Compilation & Assembly   | --> | Linking | --> | Executable |
-| (Source)   |     | (#include)    |     | (Object files: .o/.obj)  |     | (+Libs) |     | (main.exe) |
-+------------+     +---------------+     +--------------------------+     +---------+     +------------+
-                                                                                                 |
-                                                                                                 v
-                                                                                          [ OS Runs It ]
+```mermaid
+flowchart LR
+    A["main.cpp (Source)"] --> B["Preprocessing (#include)"]
+    B --> C["Compilation & Assembly (.o/.obj)"]
+    C --> D["Linking (+Libraries)"]
+    D --> E["Executable (main.exe)"]
+    E --> F["OS Runs Process"]
 ```
 
 | Stage | What Happens |
@@ -46,6 +45,7 @@ C++ instructions live in a **source file** (e.g., `main.cpp`). Turning readable 
 | **Linking** | Connects compiled object files with required **library** code (e.g., I/O, strings). |
 | **Running** | The operating system starts the **executable** (`.exe` on Windows) and executes instructions. |
 
+> [!IMPORTANT]
 > **Crucial Rule:** Building and running are **separate steps**. If you edit `main.cpp`, you must rebuild before running, otherwise you will execute the old binary.
 
 ---
@@ -117,8 +117,12 @@ A **variable** is a named object storing a value. Giving it an initial value at 
 An **operator** acts on values; an **expression** combines values and operators to yield a result.
 
 - **Arithmetic:** `+`, `-`, `*`, `/`, `%` (integer remainder).
-  - **Integer Division Trap:** When both operands are integers (`85 / 2`), C++ discards the fractional part and produces `42`.
-  - **Fix:** Cast one operand before dividing: `static_cast<double>(marks) / 2` yields `42.5` without mutating `marks`. Assigning an already-truncated `int` result to a `double` does *not* recover lost decimals. Always avoid division by zero.
+  - **Integer Division Trap:** When both operands are integers (`85 / 2`), C++ discards the fractional part and produces `42`. Assigning an already-truncated `int` result to a `double` does *not* recover lost decimals. Always avoid division by zero.
+
+```diff
+- double half = marks / 2;                      // BUG: 85 / 2 == 42 -> stores 42.0
++ double half = static_cast<double>(marks) / 2; // FIX: casts before dividing -> 42.5 (marks unchanged)
+```
 - **Comparison:** `==` (equal), `!=` (not equal), `>`, `<`, `>=`, `<=`. Remember: `=` **assigns**, `==` **compares**.
 - **Logical:** `&&` (AND), `||` (OR), `!` (NOT).
 - **Compound Updates:** `total += marks`, `++count`, `--count`. Use parentheses like `(72 + 85 + 91) / 3.0` to make evaluation order explicit.
@@ -156,18 +160,13 @@ if (!(cin >> marks)) {
 
 A **loop** repeats a code block; each execution is an **iteration**.
 
-```text
-for (1. init; 2. condition; 4. update)
-     |
-     v
-[ 1. Initialize ] --> [ 2. Check Condition ] --(false)--> [ Exit Loop ]
-                             |
-                          (true)
-                             v
-                      [ 3. Run Body ]
-                             |
-                             v
-                      [ 4. Update ] --> (back to step 2)
+```mermaid
+flowchart LR
+    I["1. Initialize"] --> C{"2. Condition?"}
+    C -- "true" --> B["3. Run Body"]
+    B --> U["4. Update"]
+    U --> C
+    C -- "false" --> E["Exit Loop"]
 ```
 
 | Loop Type | Condition Checked | Minimum Runs | Key Detail |
@@ -190,13 +189,15 @@ for (1. init; 2. condition; 4. update)
 - **Vectors (`#include <vector>`):**
   - Dynamic-size collection: `vector<int> marks = {72, 85};`
   - `marks.push_back(91)` appends to the end; `marks.size()` returns element count.
-  - **Range-based `for` loop:** `for (int mark : marks)` iterates over copies of each element.
+  - **Range-based `for` loop:** `for (int mark : marks)` iterates over copies of each element (use `int& mark` to modify elements in place).
   - `marks[0]` has no bounds check in C++17; `marks.at(0)` performs a bounds check and throws an **exception** if invalid.
 - **Strings (`#include <string>`):**
   - Supports concatenation (`firstName + " " + lastName`), `.size()`, and `[]` indexing.
   - **UTF-8 Caveat:** `.size()` counts bytes (`char` units), not necessarily visible characters for multi-byte UTF-8 text.
   - **Spaces in Input:** `cin >> str` stops at whitespace. Use `getline(cin, fullName)` to read a full line.
-  - **Stream Mixing Trap:** A prior `cin >>` leaves a trailing newline `'\n'` in the buffer, causing a subsequent `getline` to read an empty string. Fix with `getline(cin >> ws, fullName)` to skip leading whitespace.
+
+> [!TIP]
+> **Stream Mixing Trap (`>>` then `getline`):** A prior `cin >>` leaves a trailing newline `'\n'` in the buffer, causing a subsequent `getline` to read an empty string. Use `getline(cin >> ws, fullName)` to discard leading whitespace first.
 
 ---
 
@@ -204,15 +205,11 @@ for (1. init; 2. condition; 4. update)
 
 - **Functions:** Group a reusable task. A **parameter** is the named variable in the function definition; an **argument** is the actual value passed at the call site. Functions returning nothing use `void`.
 - **Scope:** Local variables and parameters exist only within their enclosing function/block.
-- **Pass by Value vs. Pass by Reference:**
+- **Pass by Value vs. Reference vs. Pointers:**
 
-```text
-Pass by Value:   void f(int x)   --> x is a SEPARATE COPY  --> original unchanged
-Pass by Ref:     void f(int& x)  --> x is an ALIAS         --> original modified!
-Const Ref:       void f(const string& s) --> read-only alias (no copy, no mutation)
-```
+![C++ Memory Model comparing Pass by Value, Pass by Reference, and Pointer dereferencing](./assets/01_cpp_value_ref_pointer.svg)
 
-- **Pointer Basics:** A **pointer** stores a memory address.
+- **Pointer Basics:** A **pointer** stores a memory address (watch `&` context: `int& ref` declares a reference, whereas `&marks` obtains the address of `marks`).
   - `int* ptr = &marks;` (`&` gets the address of `marks`; `int*` declares a pointer to `int`).
   - `*ptr = 90;` (**dereferencing** accesses/modifies the value at that address).
   - A pointer can hold `nullptr` (points to nothing). **Never** dereference a `nullptr` or a pointer/reference to an object whose lifetime has ended.
@@ -316,6 +313,7 @@ int main() {
 
 ### Top Beginner Traps
 - **Running stale binaries:** Running `./main` after a failed build executes the *previous* executable.
+- **Linking multiple `main()` files:** Compiling/linking two example files that each define `main()` fails at the linker stage.
 - **Forgetting loop updates:** Causes infinite `while` loops.
 - **Mixing `>>` and `getline`:** Leaves `'\n'` in the input buffer; always use `getline(cin >> ws, str)` if skipping leading whitespace.
 - **Debugging:** Use compiler warnings (`-Wall -Wextra`), small test inputs, and a **debugger** with **breakpoints** to inspect variable state step-by-step.
