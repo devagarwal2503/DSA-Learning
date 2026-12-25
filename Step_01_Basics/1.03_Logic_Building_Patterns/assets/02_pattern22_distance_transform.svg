@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" role="img" aria-label="Pattern 22 transformed min-distance grid to final concentric square for cell (2, 3)">
+  <style>
+    .bg { fill: #0d1117; stroke: #30363d; stroke-width: 2; }
+    .panel { fill: #161b22; stroke: #30363d; stroke-width: 1.5; }
+    .c0 { fill: #21262d; stroke: #30363d; stroke-width: 1; }
+    .c1 { fill: #172a45; stroke: #388bfd; stroke-opacity: 0.45; stroke-width: 1; }
+    .c2 { fill: #173429; stroke: #3fb950; stroke-opacity: 0.55; stroke-width: 1; }
+    .c3 { fill: #311d42; stroke: #d2a8ff; stroke-opacity: 0.65; stroke-width: 1; }
+    .title { font: 700 16px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e6edf3; }
+    .subtitle { font: 400 11.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #8b949e; }
+    .grid-title { font: 700 12.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e6edf3; }
+    .idx { font: 600 10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #8b949e; }
+    .val { font: 700 11.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e6edf3; }
+    .val-hi { font: 700 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #ffa198; }
+    .val-ok { font: 700 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #7ee787; }
+    .blue { font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #58a6ff; }
+    .warn { font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #ffa198; }
+    .purple { font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #d2a8ff; }
+    .ok { font: 700 12.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #3fb950; }
+    .muted { font: 400 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #8b949e; }
+
+    @keyframes pulseRing {
+      0%, 25% { stroke-opacity: 0.35; }
+      50%, 75% { stroke-opacity: 1; }
+      100% { stroke-opacity: 0.35; }
+    }
+    .hi-warn { fill: none; stroke: #f78166; stroke-width: 2.2; animation: pulseRing 5s ease-in-out infinite; }
+    .hi-ok { fill: none; stroke: #3fb950; stroke-width: 2.2; animation: pulseRing 5s ease-in-out infinite; }
+  </style>
+
+  <defs>
+    <marker id="arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#58a6ff"/>
+    </marker>
+  </defs>
+
+  <rect x="2" y="2" width="816" height="346" rx="12" class="bg"/>
+  <text x="410" y="29" text-anchor="middle" class="title">Pattern 22: Min-Distance Matrix to Target Rings (n = 4)</text>
+  <text x="410" y="48" text-anchor="middle" class="subtitle">Last valid index = 2*n - 2 = 6   |   Trace cell (i = 2, j = 3) -> Output = n - minDist</text>
+
+  <!-- Left Grid: Transformed (minDist), x = 38 + j*27 (cell 24x24), y = 104 + i*27 -->
+  <text x="131" y="82" text-anchor="middle" class="grid-title">1. minDist Grid</text>
+  <text x="50" y="98" text-anchor="middle" class="idx">0</text><text x="77" y="98" text-anchor="middle" class="idx">1</text><text x="104" y="98" text-anchor="middle" class="idx">2</text><text x="131" y="98" text-anchor="middle" class="idx">3</text><text x="158" y="98" text-anchor="middle" class="idx">4</text><text x="185" y="98" text-anchor="middle" class="idx">5</text><text x="212" y="98" text-anchor="middle" class="idx">6</text>
+  <text x="28" y="120" text-anchor="end" class="idx">0</text><text x="28" y="147" text-anchor="end" class="idx">1</text><text x="28" y="174" text-anchor="end" class="idx">2</text><text x="28" y="201" text-anchor="end" class="idx">3</text><text x="28" y="228" text-anchor="end" class="idx">4</text><text x="28" y="255" text-anchor="end" class="idx">5</text><text x="28" y="282" text-anchor="end" class="idx">6</text>
+
+  <!-- Left Row 0 -->
+  <rect x="38" y="104" width="24" height="24" rx="3" class="c0"/><text x="50" y="120" text-anchor="middle" class="val">0</text>
+  <rect x="65" y="104" width="24" height="24" rx="3" class="c0"/><text x="77" y="120" text-anchor="middle" class="val">0</text>
+  <rect x="92" y="104" width="24" height="24" rx="3" class="c0"/><text x="104" y="120" text-anchor="middle" class="val">0</text>
+  <rect x="119" y="104" width="24" height="24" rx="3" class="c0"/><text x="131" y="120" text-anchor="middle" class="val">0</text>
+  <rect x="146" y="104" width="24" height="24" rx="3" class="c0"/><text x="158" y="120" text-anchor="middle" class="val">0</text>
+  <rect x="173" y="104" width="24" height="24" rx="3" class="c0"/><text x="185" y="120" text-anchor="middle" class="val">0</text>
+  <rect x="200" y="104" width="24" height="24" rx="3" class="c0"/><text x="212" y="120" text-anchor="middle" class="val">0</text>
+  <!-- Left Row 1 -->
+  <rect x="38" y="131" width="24" height="24" rx="3" class="c0"/><text x="50" y="147" text-anchor="middle" class="val">0</text>
+  <rect x="65" y="131" width="24" height="24" rx="3" class="c1"/><text x="77" y="147" text-anchor="middle" class="val">1</text>
+  <rect x="92" y="131" width="24" height="24" rx="3" class="c1"/><text x="104" y="147" text-anchor="middle" class="val">1</text>
+  <rect x="119" y="131" width="24" height="24" rx="3" class="c1"/><text x="131" y="147" text-anchor="middle" class="val">1</text>
+  <rect x="146" y="131" width="24" height="24" rx="3" class="c1"/><text x="158" y="147" text-anchor="middle" class="val">1</text>
+  <rect x="173" y="131" width="24" height="24" rx="3" class="c1"/><text x="185" y="147" text-anchor="middle" class="val">1</text>
+  <rect x="200" y="131" width="24" height="24" rx="3" class="c0"/><text x="212" y="147" text-anchor="middle" class="val">0</text>
+  <!-- Left Row 2 (highlight j=3 at x=119, y=158) -->
+  <rect x="38" y="158" width="24" height="24" rx="3" class="c0"/><text x="50" y="174" text-anchor="middle" class="val">0</text>
+  <rect x="65" y="158" width="24" height="24" rx="3" class="c1"/><text x="77" y="174" text-anchor="middle" class="val">1</text>
+  <rect x="92" y="158" width="24" height="24" rx="3" class="c2"/><text x="104" y="174" text-anchor="middle" class="val">2</text>
+  <rect x="119" y="158" width="24" height="24" rx="3" class="c2"/><text x="131" y="174" text-anchor="middle" class="val-hi">2</text>
+  <rect x="146" y="158" width="24" height="24" rx="3" class="c2"/><text x="158" y="174" text-anchor="middle" class="val">2</text>
+  <rect x="173" y="158" width="24" height="24" rx="3" class="c1"/><text x="185" y="174" text-anchor="middle" class="val">1</text>
+  <rect x="200" y="158" width="24" height="24" rx="3" class="c0"/><text x="212" y="174" text-anchor="middle" class="val">0</text>
+  <!-- Left Row 3 -->
+  <rect x="38" y="185" width="24" height="24" rx="3" class="c0"/><text x="50" y="201" text-anchor="middle" class="val">0</text>
+  <rect x="65" y="185" width="24" height="24" rx="3" class="c1"/><text x="77" y="201" text-anchor="middle" class="val">1</text>
+  <rect x="92" y="185" width="24" height="24" rx="3" class="c2"/><text x="104" y="201" text-anchor="middle" class="val">2</text>
+  <rect x="119" y="185" width="24" height="24" rx="3" class="c3"/><text x="131" y="201" text-anchor="middle" class="val">3</text>
+  <rect x="146" y="185" width="24" height="24" rx="3" class="c2"/><text x="158" y="201" text-anchor="middle" class="val">2</text>
+  <rect x="173" y="185" width="24" height="24" rx="3" class="c1"/><text x="185" y="201" text-anchor="middle" class="val">1</text>
+  <rect x="200" y="185" width="24" height="24" rx="3" class="c0"/><text x="212" y="201" text-anchor="middle" class="val">0</text>
+  <!-- Left Row 4 -->
+  <rect x="38" y="212" width="24" height="24" rx="3" class="c0"/><text x="50" y="228" text-anchor="middle" class="val">0</text>
+  <rect x="65" y="212" width="24" height="24" rx="3" class="c1"/><text x="77" y="228" text-anchor="middle" class="val">1</text>
+  <rect x="92" y="212" width="24" height="24" rx="3" class="c2"/><text x="104" y="228" text-anchor="middle" class="val">2</text>
+  <rect x="119" y="212" width="24" height="24" rx="3" class="c2"/><text x="131" y="228" text-anchor="middle" class="val">2</text>
+  <rect x="146" y="212" width="24" height="24" rx="3" class="c2"/><text x="158" y="228" text-anchor="middle" class="val">2</text>
+  <rect x="173" y="212" width="24" height="24" rx="3" class="c1"/><text x="185" y="228" text-anchor="middle" class="val">1</text>
+  <rect x="200" y="212" width="24" height="24" rx="3" class="c0"/><text x="212" y="228" text-anchor="middle" class="val">0</text>
+  <!-- Left Row 5 -->
+  <rect x="38" y="239" width="24" height="24" rx="3" class="c0"/><text x="50" y="255" text-anchor="middle" class="val">0</text>
+  <rect x="65" y="239" width="24" height="24" rx="3" class="c1"/><text x="77" y="255" text-anchor="middle" class="val">1</text>
+  <rect x="92" y="239" width="24" height="24" rx="3" class="c1"/><text x="104" y="255" text-anchor="middle" class="val">1</text>
+  <rect x="119" y="239" width="24" height="24" rx="3" class="c1"/><text x="131" y="255" text-anchor="middle" class="val">1</text>
+  <rect x="146" y="239" width="24" height="24" rx="3" class="c1"/><text x="158" y="255" text-anchor="middle" class="val">1</text>
+  <rect x="173" y="239" width="24" height="24" rx="3" class="c1"/><text x="185" y="255" text-anchor="middle" class="val">1</text>
+  <rect x="200" y="239" width="24" height="24" rx="3" class="c0"/><text x="212" y="255" text-anchor="middle" class="val">0</text>
+  <!-- Left Row 6 -->
+  <rect x="38" y="266" width="24" height="24" rx="3" class="c0"/><text x="50" y="282" text-anchor="middle" class="val">0</text>
+  <rect x="65" y="266" width="24" height="24" rx="3" class="c0"/><text x="77" y="282" text-anchor="middle" class="val">0</text>
+  <rect x="92" y="266" width="24" height="24" rx="3" class="c0"/><text x="104" y="282" text-anchor="middle" class="val">0</text>
+  <rect x="119" y="266" width="24" height="24" rx="3" class="c0"/><text x="131" y="282" text-anchor="middle" class="val">0</text>
+  <rect x="146" y="266" width="24" height="24" rx="3" class="c0"/><text x="158" y="282" text-anchor="middle" class="val">0</text>
+  <rect x="173" y="266" width="24" height="24" rx="3" class="c0"/><text x="185" y="282" text-anchor="middle" class="val">0</text>
+  <rect x="200" y="266" width="24" height="24" rx="3" class="c0"/><text x="212" y="282" text-anchor="middle" class="val">0</text>
+
+  <rect x="117" y="156" width="28" height="28" rx="4" class="hi-warn"/>
+  <text x="131" y="315" text-anchor="middle" class="muted">border=0, center=3</text>
+
+  <!-- Center Transform Arrow -->
+  <line x1="234" y1="197" x2="296" y2="197" stroke="#58a6ff" stroke-width="2.5" marker-end="url(#arr-m)"/>
+  <text x="265" y="184" text-anchor="middle" class="blue">n - d</text>
+  <text x="265" y="216" text-anchor="middle" class="muted">4 - d</text>
+
+  <!-- Right Grid: Final Output, x = 316 + j*27, y = 104 + i*27 -->
+  <text x="409" y="82" text-anchor="middle" class="grid-title">2. Final Output</text>
+  <text x="328" y="98" text-anchor="middle" class="idx">0</text><text x="355" y="98" text-anchor="middle" class="idx">1</text><text x="382" y="98" text-anchor="middle" class="idx">2</text><text x="409" y="98" text-anchor="middle" class="idx">3</text><text x="436" y="98" text-anchor="middle" class="idx">4</text><text x="463" y="98" text-anchor="middle" class="idx">5</text><text x="490" y="98" text-anchor="middle" class="idx">6</text>
+
+  <!-- Right Row 0 -->
+  <rect x="316" y="104" width="24" height="24" rx="3" class="c0"/><text x="328" y="120" text-anchor="middle" class="val">4</text>
+  <rect x="343" y="104" width="24" height="24" rx="3" class="c0"/><text x="355" y="120" text-anchor="middle" class="val">4</text>
+  <rect x="370" y="104" width="24" height="24" rx="3" class="c0"/><text x="382" y="120" text-anchor="middle" class="val">4</text>
+  <rect x="397" y="104" width="24" height="24" rx="3" class="c0"/><text x="409" y="120" text-anchor="middle" class="val">4</text>
+  <rect x="424" y="104" width="24" height="24" rx="3" class="c0"/><text x="436" y="120" text-anchor="middle" class="val">4</text>
+  <rect x="451" y="104" width="24" height="24" rx="3" class="c0"/><text x="463" y="120" text-anchor="middle" class="val">4</text>
+  <rect x="478" y="104" width="24" height="24" rx="3" class="c0"/><text x="490" y="120" text-anchor="middle" class="val">4</text>
+  <!-- Right Row 1 -->
+  <rect x="316" y="131" width="24" height="24" rx="3" class="c0"/><text x="328" y="147" text-anchor="middle" class="val">4</text>
+  <rect x="343" y="131" width="24" height="24" rx="3" class="c1"/><text x="355" y="147" text-anchor="middle" class="val">3</text>
+  <rect x="370" y="131" width="24" height="24" rx="3" class="c1"/><text x="382" y="147" text-anchor="middle" class="val">3</text>
+  <rect x="397" y="131" width="24" height="24" rx="3" class="c1"/><text x="409" y="147" text-anchor="middle" class="val">3</text>
+  <rect x="424" y="131" width="24" height="24" rx="3" class="c1"/><text x="436" y="147" text-anchor="middle" class="val">3</text>
+  <rect x="451" y="131" width="24" height="24" rx="3" class="c1"/><text x="463" y="147" text-anchor="middle" class="val">3</text>
+  <rect x="478" y="131" width="24" height="24" rx="3" class="c0"/><text x="490" y="147" text-anchor="middle" class="val">4</text>
+  <!-- Right Row 2 (highlight j=3 at x=397, y=158) -->
+  <rect x="316" y="158" width="24" height="24" rx="3" class="c0"/><text x="328" y="174" text-anchor="middle" class="val">4</text>
+  <rect x="343" y="158" width="24" height="24" rx="3" class="c1"/><text x="355" y="174" text-anchor="middle" class="val">3</text>
+  <rect x="370" y="158" width="24" height="24" rx="3" class="c2"/><text x="382" y="174" text-anchor="middle" class="val">2</text>
+  <rect x="397" y="158" width="24" height="24" rx="3" class="c2"/><text x="409" y="174" text-anchor="middle" class="val-ok">2</text>
+  <rect x="424" y="158" width="24" height="24" rx="3" class="c2"/><text x="436" y="174" text-anchor="middle" class="val">2</text>
+  <rect x="451" y="158" width="24" height="24" rx="3" class="c1"/><text x="463" y="174" text-anchor="middle" class="val">3</text>
+  <rect x="478" y="158" width="24" height="24" rx="3" class="c0"/><text x="490" y="174" text-anchor="middle" class="val">4</text>
+  <!-- Right Row 3 -->
+  <rect x="316" y="185" width="24" height="24" rx="3" class="c0"/><text x="328" y="201" text-anchor="middle" class="val">4</text>
+  <rect x="343" y="185" width="24" height="24" rx="3" class="c1"/><text x="355" y="201" text-anchor="middle" class="val">3</text>
+  <rect x="370" y="185" width="24" height="24" rx="3" class="c2"/><text x="382" y="201" text-anchor="middle" class="val">2</text>
+  <rect x="397" y="185" width="24" height="24" rx="3" class="c3"/><text x="409" y="201" text-anchor="middle" class="val">1</text>
+  <rect x="424" y="185" width="24" height="24" rx="3" class="c2"/><text x="436" y="201" text-anchor="middle" class="val">2</text>
+  <rect x="451" y="185" width="24" height="24" rx="3" class="c1"/><text x="463" y="201" text-anchor="middle" class="val">3</text>
+  <rect x="478" y="185" width="24" height="24" rx="3" class="c0"/><text x="490" y="201" text-anchor="middle" class="val">4</text>
+  <!-- Right Row 4 -->
+  <rect x="316" y="212" width="24" height="24" rx="3" class="c0"/><text x="328" y="228" text-anchor="middle" class="val">4</text>
+  <rect x="343" y="212" width="24" height="24" rx="3" class="c1"/><text x="355" y="228" text-anchor="middle" class="val">3</text>
+  <rect x="370" y="212" width="24" height="24" rx="3" class="c2"/><text x="382" y="228" text-anchor="middle" class="val">2</text>
+  <rect x="397" y="212" width="24" height="24" rx="3" class="c2"/><text x="409" y="228" text-anchor="middle" class="val">2</text>
+  <rect x="424" y="212" width="24" height="24" rx="3" class="c2"/><text x="436" y="228" text-anchor="middle" class="val">2</text>
+  <rect x="451" y="212" width="24" height="24" rx="3" class="c1"/><text x="463" y="228" text-anchor="middle" class="val">3</text>
+  <rect x="478" y="212" width="24" height="24" rx="3" class="c0"/><text x="490" y="228" text-anchor="middle" class="val">4</text>
+  <!-- Right Row 5 -->
+  <rect x="316" y="239" width="24" height="24" rx="3" class="c0"/><text x="328" y="255" text-anchor="middle" class="val">4</text>
+  <rect x="343" y="239" width="24" height="24" rx="3" class="c1"/><text x="355" y="255" text-anchor="middle" class="val">3</text>
+  <rect x="370" y="239" width="24" height="24" rx="3" class="c1"/><text x="382" y="255" text-anchor="middle" class="val">3</text>
+  <rect x="397" y="239" width="24" height="24" rx="3" class="c1"/><text x="409" y="255" text-anchor="middle" class="val">3</text>
+  <rect x="424" y="239" width="24" height="24" rx="3" class="c1"/><text x="436" y="255" text-anchor="middle" class="val">3</text>
+  <rect x="451" y="239" width="24" height="24" rx="3" class="c1"/><text x="463" y="255" text-anchor="middle" class="val">3</text>
+  <rect x="478" y="239" width="24" height="24" rx="3" class="c0"/><text x="490" y="255" text-anchor="middle" class="val">4</text>
+  <!-- Right Row 6 -->
+  <rect x="316" y="266" width="24" height="24" rx="3" class="c0"/><text x="328" y="282" text-anchor="middle" class="val">4</text>
+  <rect x="343" y="266" width="24" height="24" rx="3" class="c0"/><text x="355" y="282" text-anchor="middle" class="val">4</text>
+  <rect x="370" y="266" width="24" height="24" rx="3" class="c0"/><text x="382" y="282" text-anchor="middle" class="val">4</text>
+  <rect x="397" y="266" width="24" height="24" rx="3" class="c0"/><text x="409" y="282" text-anchor="middle" class="val">4</text>
+  <rect x="424" y="266" width="24" height="24" rx="3" class="c0"/><text x="436" y="282" text-anchor="middle" class="val">4</text>
+  <rect x="451" y="266" width="24" height="24" rx="3" class="c0"/><text x="463" y="282" text-anchor="middle" class="val">4</text>
+  <rect x="478" y="266" width="24" height="24" rx="3" class="c0"/><text x="490" y="282" text-anchor="middle" class="val">4</text>
+
+  <rect x="395" y="156" width="28" height="28" rx="4" class="hi-ok"/>
+  <text x="409" y="315" text-anchor="middle" class="muted">border=4, center=1</text>
+
+  <!-- Rightmost Trace Panel -->
+  <rect x="524" y="72" width="272" height="248" rx="8" class="panel"/>
+  <text x="660" y="99" text-anchor="middle" class="grid-title">Cell (i = 2, j = 3) Trace</text>
+  <line x1="542" y1="112" x2="778" y2="112" stroke="#30363d" stroke-width="1"/>
+
+  <text x="544" y="138" class="warn">top   = i = 2</text>
+  <text x="544" y="162" class="blue">left  = j = 3</text>
+  <text x="544" y="186" class="blue">right = (2*n - 2) - j = 3</text>
+  <text x="544" y="210" class="blue">down  = (2*n - 2) - i = 4</text>
+
+  <line x1="542" y1="226" x2="778" y2="226" stroke="#30363d" stroke-width="1"/>
+  <text x="544" y="250" class="purple">minDist = min(min(2,4),min(3,3))</text>
+  <text x="544" y="270" class="purple">        = 2</text>
+  <text x="544" y="300" class="ok">Printed = 4 - 2 = 2</text>
+</svg>
