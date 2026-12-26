@@ -2,12 +2,12 @@
 
 > **Striver's Reference:** Step 1 → Patterns
 
-## 📊 Progress: 1 / 22
+## 📊 Progress: 2 / 22
 
 | # | Problem | Difficulty | Notes | Solution | Status |
 |:---:|---------|:----------:|----------|----------|:------:|
 | 01 | Pattern 1 — Square Star Pattern | 🟢 Basic | [Notes](./01_pattern_1_square_star.md) | [Code](./solutions/pattern_01.cpp) | ✅ |
-| 02 | Pattern 2 — Right-Angled Triangle | 🟢 Basic | — | [Code](./solutions/pattern_02.cpp) | 🔒 |
+| 02 | Pattern 2 — Right-Angled Triangle | 🟢 Basic | [Notes](./02_pattern_2_right_angled_triangle.md) | [Code](./solutions/pattern_02.cpp) | ✅ |
 | 03 | Pattern 3 — Right-Angled Number Pyramid | 🟢 Basic | — | [Code](./solutions/pattern_03.cpp) | 🔒 |
 | 04 | Pattern 4 — Right-Angled Number Pyramid II | 🟢 Basic | — | [Code](./solutions/pattern_04.cpp) | 🔒 |
 | 05 | Pattern 5 — Inverted Right Pyramid | 🟢 Basic | — | [Code](./solutions/pattern_05.cpp) | 🔒 |
