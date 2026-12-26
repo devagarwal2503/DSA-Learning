@@ -66,6 +66,18 @@ When the outer loop starts at `i = 0` and the inner loop runs `for (int j = 0; j
 - On the second row (`i = 1`), `j` takes values `0, 1` -> **2 stars**.
 - In general, `j` iterates over `[0, i]`, which has `(i - 0 + 1) = i + 1` elements.
 
+```mermaid
+flowchart TD
+    O["Outer Loop (i = 0 to n - 1): Row Index"] --> I["Inner Loop (j = 0 to i inclusive): (i + 1) Stars"]
+    I --> P["Print '*'"]
+    P --> I
+    I -- "j > i" --> NL["Print newline (endl / '\\n')"]
+    NL --> O
+```
+
+> [!IMPORTANT]
+> Pattern 1 fixed the inner loop at `j < n`; Pattern 2 couples the inner limit directly to the row index via `j <= i`, cutting the printed grid cleanly along the main diagonal.
+
 ```text
 Row Index (i) | Inner Loop Range (j) | Stars Printed | Count (i + 1)
 --------------+------------------------+---------------+--------------
@@ -133,6 +145,9 @@ We do not need to store any characters in memory. We can stream each `*` directl
 3. After the inner loop finishes, print a newline (`endl` or `'\n'`) to move the cursor to the start of the next row.
 
 #### Step-by-Step Dry Run (`n = 4`)
+
+![Pattern 2 dry run showing triangular loop condition j <= i](./assets/02_pattern_2_triangle_sweep.svg)
+
 ```text
 +-----+-----+------------+---------------------------+
 |  i  |  j  | Condition  | Action / Output           |
@@ -212,6 +227,18 @@ int main() {
 
 1. **Off-by-One Error (`j < i` vs `j <= i`):**  
    If you start at `i = 0` and `j = 0`, writing `j < i` will print **0 stars** on the first row (`i = 0`), resulting in only `n - 1` visible rows. Always use `j <= i` with 0-based indexing (or `i = 1; i <= n` and `j = 1; j <= i` with 1-based indexing).
+
+> [!WARNING]
+> **0-Based Inner Bound Fix (`<=`, not `<`):**
+> ```diff
+>   for (int i = 0; i < n; i++) {
+> -     for (int j = 0; j < i; j++) {   // BUG: i = 0 prints 0 stars!
+> +     for (int j = 0; j <= i; j++) {  // FIX: i = 0 prints 1 star
+>           cout << "*";
+>       }
+>       cout << endl;
+>   }
+> ```
 2. **Forgetting the Newline After the Inner Loop:**  
    If `cout << endl;` is omitted or accidentally placed *inside* the inner loop, all stars will either appear on a single line or one star per line.
 3. **Edge Inputs (`n <= 0` and `n = 1`):**  
