@@ -14,7 +14,7 @@
 <br/>
 
 ![Language](https://img.shields.io/badge/Language-C%2B%2B20-0EA5E9?style=for-the-badge&logo=cplusplus&logoColor=white)
-![Total Problems](https://img.shields.io/badge/Problems-7%20%2F%20495-10B981?style=for-the-badge&logo=leetcode&logoColor=white)
+![Total Problems](https://img.shields.io/badge/Problems-13%20%2F%20495-10B981?style=for-the-badge&logo=leetcode&logoColor=white)
 ![Steps](https://img.shields.io/badge/Steps-0%20%2F%2020-8B5CF6?style=for-the-badge)
 ![Started](https://img.shields.io/badge/Started-October%202026-F59E0B?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Status-🔥%20Actively%20Grinding-EF4444?style=for-the-badge)
@@ -98,7 +98,7 @@ graph LR
 
 | # | Step | Topics | Problems | Solved | Tracker | Notes | Status |
 |:---:|:---|:---|:---:|:---:|:---:|:---:|:---:|
-| 🏗️ | [**Learn the Basics**](./Step_01_Basics) | Fundamentals, C++, Patterns, Complexity, STL, Maths, Hashing, Strings, Recursion | 83 | 7 | [→](./Step_01_Basics/1.04_Patterns/problems.md) | [→](./Step_01_Basics/1.01_Fundamentals_of_Programming/notes.md) | 🔄 Active |
+| 🏗️ | [**Learn the Basics**](./Step_01_Basics) | Fundamentals, C++/Java/Python, Patterns, Complexity, STL, Maths, Hashing, Strings, Recursion | 83 | 13 | [→](./Step_01_Basics/1.04_Patterns/problems.md) | [→](./Step_01_Basics/README.md) | 🔄 Active |
 | 🔢 | [**Sorting**](./Step_02_Sorting) | Selection, Bubble, Insertion, Merge, Quick Sort | 7 | 0 | [→](./Step_02_Sorting/problems.md) | [→](./Step_02_Sorting/notes.md) | ⏳ Next Up |
 | 📦 | [**Arrays**](./Step_03_Arrays) | Easy → Medium → Hard FAQs | 32 | 0 | [→](./Step_03_Arrays/3.01_Fundamentals/problems.md) | [→](./Step_03_Arrays/notes.md) | 🔒 |
 | 🗂️ | [**Hashing**](./Step_04_Hashing) | Maps, Sets, Frequency Counting | 6 | 0 | [→](./Step_04_Hashing/problems.md) | [→](./Step_04_Hashing/notes.md) | 🔒 |
@@ -118,7 +118,7 @@ graph LR
 | 🌿 | [**Tries**](./Step_18_Tries) | Prefix Tree, Max XOR, Distinct Substrings | 7 | 0 | [→](./Step_18_Tries/18.01_Theory/problems.md) | [→](./Step_18_Tries/notes.md) | 🔒 |
 | 🔬 | [**Advanced Strings**](./Step_19_Strings_Advanced) | KMP, Rabin-Karp, Z-Algorithm | 9 | 0 | [→](./Step_19_Strings_Advanced/19.01_Medium_Problems/problems.md) | [→](./Step_19_Strings_Advanced/notes.md) | 🔒 |
 | 🧮 | [**Advanced Maths**](./Step_20_Maths_Advanced) | Sieve, Prime Factorization, Combinatorics | 3 | 0 | [→](./Step_20_Maths_Advanced/problems.md) | [→](./Step_20_Maths_Advanced/notes.md) | 🔒 |
-| | **TOTAL** | **Full Striver A2Z Curriculum** | **495** | **7** | | | **1%** |
+| | **TOTAL** | **Full Striver A2Z Curriculum** | **495** | **13** | | | **3%** |
 
 ---
 
@@ -147,15 +147,15 @@ DSA-Learning/
 ├── 📂 Step_01_Basics/                  ← Step 1 (83 problems)
 │   ├── README.md                       ← Step overview & quick links
 │   ├── 1.01_Fundamentals_of_Programming/
-│   │   ├── problems.md                ← 7 fundamentals topics tracker
-│   │   └── notes.md                   ← Theory: Big-O, flowcharts
+│   │   ├── problems.md                ← 7 / 7 topics completed (✅)
+│   │   └── notes.md                   ← Module hub + 7 deep-dive topic notes
 │   ├── 1.02_Language_Basics/
-│   │   ├── problems.md                ← C++, Java, Python basics tracker
-│   │   └── notes.md                   ← C++ syntax cheatsheet
-│   ├── 1.03_Logic_Building_Patterns/   ← Easy/Medium & Hard pattern concepts
+│   │   ├── problems.md                ← 3 / 3 language tracks completed (✅)
+│   │   └── notes.md                   ← Module hub + C++, Java & Python notes
+│   ├── 1.03_Logic_Building_Patterns/  ← 2 / 2 guides completed (✅) + module hub
 │   ├── 1.04_Patterns/
-│   │   ├── problems.md                ← 22 pattern problems tracker
-│   │   └── solutions/                 ← Your .cpp files go here
+│   │   ├── problems.md                ← 22 pattern problems tracker (1 / 22 ✅)
+│   │   └── solutions/                 ← Pattern 1 C++ solution & notes added
 │   ├── 1.05_Time_Complexity/ ... 1.12_Basic_Recursion/
 │   └── (each has problems.md + optional notes.md / solutions/)
 │
@@ -205,7 +205,7 @@ cd DSA-Learning
 
 | Milestone | Target | Status |
 |---|---|:---:|
-| 🌱 First Solve | Solve 1 problem | ⬜ |
+| 🌱 First Solve | Solve 1 problem | ✅ |
 | 🔥 Step 1 Complete | All 83 Basics problems | ⬜ |
 | ⚡ Phase 1 Clear | Steps 1–4 done (128 problems) | ⬜ |
 | 🚀 100 Problems | Hit the century mark | ⬜ |

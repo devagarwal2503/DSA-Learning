@@ -1,15 +1,17 @@
 # 📚 Step 1: Beginner Problems (Learn the Basics)
 
-> Build an unshakeable foundation in programming fundamentals, C++/STL, logic building through patterns, time complexity, basic math, arrays, hashing, strings, and recursion.
+> Build an unshakeable foundation in programming fundamentals, C++/Java/Python basics, logic building through patterns, time complexity, basic math, arrays, hashing, strings, and recursion.
+
+> **Progress:** `13 / 83` completed across Step 1
 
 ---
 
 ## Navigation & Trackers
 
-- [1.01 Fundamentals of Programming](./1.01_Fundamentals_of_Programming/problems.md) *(7 / 7)*
-- [1.02 Language Basics](./1.02_Language_Basics/problems.md) *(0 / 3)*
-- [1.03 Logic Building (Patterns)](./1.03_Logic_Building_Patterns/problems.md) *(0 / 2)*
-- [1.04 Patterns](./1.04_Patterns/problems.md) *(0 / 22)*
+- [1.01 Fundamentals of Programming](./1.01_Fundamentals_of_Programming/problems.md) *(7 / 7 ✅)* · [Notes Hub](./1.01_Fundamentals_of_Programming/notes.md)
+- [1.02 Language Basics](./1.02_Language_Basics/problems.md) *(3 / 3 ✅)* · [Notes Hub](./1.02_Language_Basics/notes.md)
+- [1.03 Logic Building (Patterns)](./1.03_Logic_Building_Patterns/problems.md) *(2 / 2 ✅)* · [Notes Hub](./1.03_Logic_Building_Patterns/notes.md)
+- [1.04 Patterns](./1.04_Patterns/problems.md) *(1 / 22)* · [Pattern 1 Notes](./1.04_Patterns/01_pattern_1_square_star.md)
 - [1.05 Time Complexity](./1.05_Time_Complexity/problems.md) *(0 / 1)*
 - [1.06 Standard Libraries & Collections](./1.06_Standard_Libraries_Collections/problems.md) *(0 / 4)*
 - [1.07 Concept Basics](./1.07_Concept_Basics/problems.md) *(0 / 4)*
