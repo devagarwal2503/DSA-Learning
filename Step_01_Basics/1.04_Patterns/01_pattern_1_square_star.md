@@ -63,19 +63,24 @@ Think of printing a single row first: printing `*` `n` times on the same line cr
 - **Inner Loop (`j`):** Controls the **column index** from `0` to `n - 1` (`n` iterations per row).
 - **Newline Placement:** A newline (`endl`) must be printed **after** the inner loop finishes and **inside** the outer loop, so all `n` stars of a row stay on the same line before moving down to the next row.
 
-```text
-Outer Loop (i = 0 to n-1)  --->  Controls ROWS (Vertical)
-   |
-   +--> Inner Loop (j = 0 to n-1)  --->  Controls COLUMNS (Horizontal): prints "*"
-   |
-   +--> Print newline (endl)       --->  Moves cursor to the next row
+```mermaid
+flowchart TD
+    O["Outer Loop (i = 0 to n - 1): Rows (Vertical)"] --> I["Inner Loop (j = 0 to n - 1): Columns (Horizontal)"]
+    I --> P["Print '*' without spaces"]
+    P --> I
+    I -- "Row complete" --> NL["Print endl (advance to next row)"]
+    NL --> O
 ```
+
+> [!IMPORTANT]
+> Always separate row control (`i`), column printing (`j`), and line breaking (`endl` **after** the inner loop completes).
 
 ---
 
 ## 3. Approaches
 
-> **Note on Optimality:** Because the problem requires outputting `n * n = n^2` characters, any valid algorithm has a theoretical lower bound of `O(N^2)` time. The approaches below differ in **space usage** and **I/O efficiency**.
+> [!NOTE]
+> **Optimality:** Because the problem requires outputting `n * n = n^2` characters, any valid algorithm has a theoretical lower bound of `O(N^2)` time. The approaches below differ in **space usage** and **I/O efficiency**.
 
 ### Approach 1: Nested Loops (Character-by-Character Printing — Optimal Space)
 
@@ -88,6 +93,8 @@ Use two standard `for` loops:
 This uses only two integer loop counters, achieving `O(1)` auxiliary space.
 
 #### Step-by-Step Dry Run (`n = 4`)
+
+![Pattern 1 4x4 dry run showing outer row loop and inner column loop](./assets/01_pattern_1_dry_run.svg)
 
 | Outer `i` | Condition `i < 4` | Inner `j` Range | Printed by Inner Loop | After Inner Loop | Cumulative Output |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -196,6 +203,18 @@ int main() {
    - In Approach 1, `i < n` is immediately `false` when `n <= 0`, so nothing is printed. In Approach 2, always guard `string(n, '*')` with `if (n <= 0) return;` because passing a negative size to `std::string` causes `length_error` / undefined conversion to `size_t`.
 3. **Misplaced `endl` inside the inner loop:**
    - Putting `cout << endl;` inside the `j` loop prints `N^2` stars vertically in a single column instead of an `N x N` square.
+
+> [!WARNING]
+> **Newline Placement Fix:**
+> ```diff
+>   for (int i = 0; i < n; i++) {
+>       for (int j = 0; j < n; j++) {
+>           cout << "*";
+> -         cout << endl; // BUG: prints a vertical column of N^2 stars
+>       }
+> +     cout << endl;     // FIX: emit newline once per row
+>   }
+> ```
 4. **Forgetting `endl` after the inner loop:**
    - Omitting the newline after the `j` loop prints all `N^2` stars on one giant horizontal line.
 5. **Accidental extra spaces:**
