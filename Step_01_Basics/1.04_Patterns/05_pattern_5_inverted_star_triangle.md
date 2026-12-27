@@ -64,6 +64,18 @@ The number of stars in any row equals `n` **minus the number of rows already com
 
 Because every row starts at the left margin, we get a **straight left edge** and a **shrinking right edge**.
 
+```mermaid
+flowchart TD
+    O["Outer Loop (i = 0 to n - 1): Completed Rows Count"] --> I["Inner Loop (j = 0 to n - i - 1): Shrinking Columns"]
+    I --> P["Print '*'"]
+    P --> I
+    I -- "j == n - i" --> NL["Print newline ('\\n' / endl)"]
+    NL --> O
+```
+
+> [!IMPORTANT]
+> **Row-Index Coupling:** Pattern 2 grows forward (`j <= i` -> `i + 1` stars); Pattern 5 shrinks backward from `n` (`j < n - i` -> `n - i` stars).
+
 ---
 
 ## 3. Approaches
@@ -76,6 +88,8 @@ Because every row starts at the left margin, we get a **straight left edge** and
 - After the inner loop completes, print a newline (`'\n'` or `endl`) to move to the next row.
 
 #### Step-by-Step Dry Run (`n = 5`)
+
+![Pattern 5 inverted triangle dry run for n = 5](./assets/05_pattern_5_inverted_sweep.svg)
 
 ```text
 Row (i) | Condition (j < 5 - i) | Stars Printed | Output Line
@@ -223,6 +237,18 @@ int main() {
    - With `i < n` (or `i >= 1` when `i = n`), the outer loop condition is immediately `false` and nothing is printed—no infinite loop or crash.
 3. **Off-by-One Errors in `1`-Based Indexing:**
    - If an interviewer or your own habit uses `1`-based indexing (`for (int i = 1; i <= n; i++)`), the formula `j < n - i` would be **wrong** because row `1` would only print `n - 1` stars and row `n` would print `0` stars! With `1`-based indexing, the inner bound must be `j <= n - i + 1` (or `j < n - i + 1` if `j` starts at `0`).
+
+> [!WARNING]
+> **1-Based Inverted Formula Fix (`+ 1` Offset):**
+> ```diff
+>   for (int i = 1; i <= n; i++) {
+> -     for (int j = 1; j <= n - i; j++) {     // BUG: row 1 prints n - 1, row n prints 0!
+> +     for (int j = 1; j <= n - i + 1; j++) { // FIX: row 1 prints n, row n prints 1
+>           cout << "*";
+>       }
+>       cout << '\n';
+>   }
+> ```
 4. **Using `endl` vs `'\n'`:**
    - `endl` flushes the output buffer on every row. For large `n` in competitive programming, prefer `'\n'` to avoid unnecessary I/O overhead.
 5. **Trailing Spaces:**
