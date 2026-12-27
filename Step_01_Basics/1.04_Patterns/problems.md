@@ -2,7 +2,7 @@
 
 > **Striver's Reference:** Step 1 → Patterns
 
-## 📊 Progress: 4 / 22
+## 📊 Progress: 7 / 22
 
 | # | Problem | Difficulty | Notes | Solution | Status |
 |:---:|---------|:----------:|----------|----------|:------:|
@@ -10,9 +10,9 @@
 | 02 | Pattern 2 — Right-Angled Triangle | 🟢 Basic | [Notes](./02_pattern_2_right_angled_triangle.md) | [Code](./solutions/pattern_02.cpp) | ✅ |
 | 03 | Pattern 3 — Right-Angled Number Triangle | 🟢 Basic | [Notes](./03_pattern_3_number_triangle.md) | [Code](./solutions/pattern_03.cpp) | ✅ |
 | 04 | Pattern 4 — Repeated Number Triangle | 🟢 Basic | [Notes](./04_pattern_4_repeated_number_triangle.md) | [Code](./solutions/pattern_04.cpp) | ✅ |
-| 05 | Pattern 5 — Inverted Right Pyramid | 🟢 Basic | — | [Code](./solutions/pattern_05.cpp) | 🔒 |
-| 06 | Pattern 6 — Inverted Numbered Right Pyramid | 🟢 Basic | — | [Code](./solutions/pattern_06.cpp) | 🔒 |
-| 07 | Pattern 7 — Star Pyramid | 🟢 Basic | — | [Code](./solutions/pattern_07.cpp) | 🔒 |
+| 05 | Pattern 5 — Inverted Right-Angled Star Triangle | 🟢 Basic | [Notes](./05_pattern_5_inverted_star_triangle.md) | [Code](./solutions/pattern_05.cpp) | ✅ |
+| 06 | Pattern 6 — Inverted Number Triangle | 🟢 Basic | [Notes](./06_pattern_6_inverted_number_triangle.md) | [Code](./solutions/pattern_06.cpp) | ✅ |
+| 07 | Pattern 7 — Centered Star Pyramid | 🟢 Basic | [Notes](./07_pattern_7_centered_star_pyramid.md) | [Code](./solutions/pattern_07.cpp) | ✅ |
 | 08 | Pattern 8 — Inverted Star Pyramid | 🟢 Basic | — | [Code](./solutions/pattern_08.cpp) | 🔒 |
 | 09 | Pattern 9 — Diamond Star Pattern | 🟢 Basic | — | [Code](./solutions/pattern_09.cpp) | 🔒 |
 | 10 | Pattern 10 — Half Diamond Pattern | 🟢 Basic | — | [Code](./solutions/pattern_10.cpp) | 🔒 |
