@@ -65,6 +65,18 @@ i = 4         | 5 - 4 = 1     | 1
 
 Notice how Pattern 6 is structurally identical to **Pattern 5 (Inverted Star Triangle)**—the only difference is replacing the constant character `*` with the column-dependent value `j + 1`.
 
+```mermaid
+flowchart TD
+    O["Outer Loop (i = 0 to n - 1): Completed Rows Count"] --> I["Inner Loop (j = 0 to n - i - 1): Resets to 0"]
+    I --> P["Print j + 1 (1 to n - i)"]
+    P --> I
+    I -- "j == n - i" --> NL["Print newline (endl / '\\n')"]
+    NL --> O
+```
+
+> [!IMPORTANT]
+> **Pattern 5 + Pattern 3 Hybrid:** Keep Pattern 5's shrinking loop bounds (`j < n - i`) so each row drops the largest number, and print `j + 1` so each row resets cleanly to `1`.
+
 ---
 
 ## 3. Approaches
@@ -119,6 +131,9 @@ public:
 Since we only need to display the pattern on the console, there is no reason to store any row in memory. We can stream each number directly to `cout` as we compute `j + 1` inside the inner loop, and emit a newline (`endl` or `'\n'`) as soon as the inner loop finishes.
 
 #### Step-by-Step Dry Run (`n = 4`)
+
+![Pattern 6 inverted number triangle dry run for n = 4](./assets/06_pattern_6_inverted_numbers.svg)
+
 ```text
 Initial: n = 4
 
@@ -205,6 +220,18 @@ int main() {
    - The condition `i < n` evaluates to `false` immediately on the first check, safely printing nothing without crashing or entering an infinite loop.
 3. **Off-by-One Errors in Inner Loop Bound:**
    - Writing `j <= n - i` with `j` starting at `0` will print `1` through `n - i + 1` (one extra number per row). Always match `0`-based `j` with strict inequality `j < n - i` and print `j + 1`.
+
+> [!WARNING]
+> **0-Based Inverted Upper Bound Fix (`<`, not `<=`):**
+> ```diff
+>   for (int i = 0; i < n; i++) {
+> -     for (int j = 0; j <= n - i; j++) { // BUG: prints 1..5 on row 0 when n = 4
+> +     for (int j = 0; j < n - i; j++) {  // FIX: prints 1..4 on row 0 when n = 4
+>           cout << j + 1;
+>       }
+>       cout << endl;
+>   }
+> ```
 4. **Accidental Spaces:**
    - The problem explicitly specifies **no spaces between numbers** (`1234`, not `1 2 3 4`). Adding `" "` in `cout` will fail strict judge output matching.
 5. **`endl` vs `'\n'` Performance:**
