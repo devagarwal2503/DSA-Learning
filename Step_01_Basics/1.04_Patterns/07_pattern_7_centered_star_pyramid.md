@@ -67,6 +67,17 @@ Let us tabulate the counts for `n = 4`:
 - **Why `2 * i + 1`?** The first row (`i = 0`) starts with `1` star, and each subsequent row adds `2` stars (one on each side), forming the odd-number sequence `1, 3, 5, 7, ...`.
 - **Symmetry Check:** In every row, `(n - i - 1) + (2 * i + 1) + (n - i - 1) = 2 * n - 1`, which equals the width of the bottom-most row.
 
+```mermaid
+flowchart TD
+    O["Outer Loop (i = 0 to n - 1): Current Row"] --> L1["Inner Loop 1 (j < n - i - 1): Print Leading ' '"]
+    L1 --> L2["Inner Loop 2 (j < 2 * i + 1): Print '*' Stars"]
+    L2 --> NL["Print Newline (endl / '\\n')"]
+    NL --> O
+```
+
+> [!IMPORTANT]
+> Run the two inner loops **sequentially** (one after the other inside row `i`), not nested inside each other—first emit leading spaces, then emit the odd-length star block.
+
 ---
 
 ## 3. Approaches
@@ -117,6 +128,9 @@ To achieve true `O(1)` auxiliary space without any heap allocations per row, we 
 3. **Newline:** Prints `'\n'` (or `endl`) after both inner loops finish so the spaces and stars stay on the same line.
 
 #### Step-by-Step Dry Run (`n = 4`)
+
+![Pattern 7 centered star pyramid dry run for n = 4](./assets/07_pattern_7_pyramid_sweep.svg)
+
 ```text
 Row i = 0:
   Spaces loop (j < 4 - 0 - 1 => j < 3): prints "   " (3 spaces)
@@ -202,6 +216,21 @@ int main() {
    - The outer loop `i < n` does not execute, printing nothing cleanly without crashing.
 3. **Off-by-One in Spaces (`n - i` vs `n - i - 1`):**
    - Using `n - i` shifts the entire pyramid one column to the right, leaving an unnecessary leading space on the final row (`i = n - 1`). Always verify that the bottom row has `0` leading spaces.
+
+> [!WARNING]
+> **Leading-Space Offset Fix (`- 1` Required):**
+> ```diff
+>   for (int i = 0; i < n; i++) {
+> -     for (int j = 0; j < n - i; j++) {     // BUG: bottom row keeps 1 extra space
+> +     for (int j = 0; j < n - i - 1; j++) { // FIX: bottom row has 0 leading spaces
+>           cout << " ";
+>       }
+>       for (int j = 0; j < 2 * i + 1; j++) {
+>           cout << "*";
+>       }
+>       cout << endl;
+>   }
+> ```
 4. **Adding Spaces Between Stars (`"* "` instead of `"*"`):**
    - Pattern 7 explicitly requires **no spaces between stars**. Printing `"* "` doubles the width of the star block and breaks alignment unless the leading-space formula is also adjusted.
 5. **Printing Trailing Spaces:**
