@@ -55,6 +55,18 @@ When solving any 2D pattern problem, break it down into **rows (outer loop)** an
 **Key Insight:**
 Unlike Pattern 2 (where every column printed the same `*` character), Pattern 3 prints the **column index `j`** itself. Starting both the outer loop (`i`) and inner loop (`j`) at `1` aligns the loop variables directly with the row number and the printed digits, eliminating any `+ 1` offset arithmetic.
 
+```mermaid
+flowchart TD
+    O["Outer Loop (i = 1 to n): Row Number & Row Limit"] --> I["Inner Loop (j = 1 to i): Resets to 1 Each Row"]
+    I --> P["Print j (no spaces)"]
+    P --> I
+    I -- "j > i" --> NL["Print newline (endl / '\\n')"]
+    NL --> O
+```
+
+> [!IMPORTANT]
+> Starting both loops at `1` makes `i` play two roles at once: it counts rows (`1..n`) and sets the exact ending value for `j` (`1..i`).
+
 ---
 
 ## 3. Approaches
@@ -114,6 +126,8 @@ We do not need to store any previous row in memory. Instead, we stream each char
 3. **Newline:** After the inner loop finishes, print a newline (`endl` or `'\n'`) so the next row begins on a fresh line.
 
 #### Step-by-Step Dry Run (`n = 4`)
+
+![Pattern 3 dry run showing 1-based row and column values](./assets/03_pattern_3_number_grid.svg)
 
 ```text
 i = 1:  j = 1                  -> prints "1"    + newline
@@ -187,6 +201,19 @@ int main() {
    - Starting `i = 0` and `j = 0` would require printing `j + 1` and checking `j <= i` (or `j < i + 1`). Starting both loops at `1` directly matches "row 1 starts at 1", making the code less error-prone.
 2. **Off-by-one loop condition (`<` vs `<=`):**
    - Using `i < n` instead of `i <= n` prints only `n - 1` rows. Similarly, `j < i` omits the row number `i` at the end of every row.
+
+> [!WARNING]
+> **1-Based Upper Bound Fix (`<=`, not `<`):**
+> ```diff
+> - for (int i = 1; i < n; i++) {     // BUG: stops at row n - 1
+> -     for (int j = 1; j < i; j++) { // BUG: drops the final digit i
+> + for (int i = 1; i <= n; i++) {    // FIX: includes row n
+> +     for (int j = 1; j <= i; j++) {// FIX: includes digit i
+>           cout << j;
+>       }
+>       cout << endl;
+>   }
+> ```
 3. **`n = 0` or negative `n`:**
    - With `for (int i = 1; i <= n; i++)`, if `n <= 0`, the outer loop condition fails immediately and nothing is printed safely.
 4. **Accidental spaces between numbers:**
