@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" role="img" aria-label="Pattern 10 half-diamond star pattern dry run with 2n minus 1 rows for n = 4">
+  <style>
+    .bg { fill: #0d1117; stroke: #30363d; stroke-width: 2; }
+    .panel { fill: #161b22; stroke: #30363d; stroke-width: 1.5; }
+    .up { fill: #173429; stroke: #3fb950; stroke-opacity: 0.85; stroke-width: 1.2; }
+    .pk { fill: #172a45; stroke: #58a6ff; stroke-width: 1.4; }
+    .dn { fill: #271a38; stroke: #d2a8ff; stroke-opacity: 0.85; stroke-width: 1.2; }
+    .bugbox { fill: #2b1d1d; stroke: #f78166; stroke-opacity: 0.65; stroke-width: 1.2; }
+    .title { font: 700 14.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e6edf3; }
+    .subtitle { font: 400 10.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #8b949e; }
+    .ptitle { font: 700 12.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e6edf3; }
+    .idx { font: 600 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #8b949e; }
+    .st-up { font: 700 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #7ee787; }
+    .st-pk { font: 700 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #58a6ff; }
+    .st-dn { font: 700 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #d2a8ff; }
+    .blue { font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #58a6ff; }
+    .green { font: 600 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #7ee787; }
+    .purple { font: 600 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #d2a8ff; }
+    .warn { font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #ffa198; }
+    .muted { font: 400 10.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #8b949e; }
+
+    @keyframes halfSweep {
+      0%, 10% { transform: translateY(0px); }
+      14%, 24% { transform: translateY(26px); }
+      28%, 38% { transform: translateY(52px); }
+      42%, 56% { transform: translateY(78px); }
+      60%, 70% { transform: translateY(104px); }
+      74%, 84% { transform: translateY(130px); }
+      88%, 96% { transform: translateY(156px); }
+      100% { transform: translateY(0px); }
+    }
+    .cursor {
+      fill: none;
+      stroke: #f78166;
+      stroke-width: 1.8;
+      stroke-dasharray: 5 3;
+      animation: halfSweep 7s ease-in-out infinite;
+    }
+  </style>
+
+  <rect x="2" y="2" width="796" height="316" rx="12" class="bg"/>
+  <text x="400" y="28" text-anchor="middle" class="title">Pattern 10 Dry Run: Single-Peak Half-Diamond (n = 4, 2*n - 1 = 7 rows)</text>
+  <text x="400" y="46" text-anchor="middle" class="subtitle">No leading spaces  |  Row i &lt;= n: stars = i  |  Row i &gt; n: stars = n - (i - n) = 2*n - i</text>
+
+  <!-- Left Panel -->
+  <rect x="24" y="64" width="430" height="234" rx="8" class="panel"/>
+  <text x="239" y="84" text-anchor="middle" class="ptitle">Unified Loop Trace (i = 1..7)</text>
+
+  <!-- 7 rows: y = 96 + (i-1)*26, cell 28x20, x = 104 + col*32 -->
+  <!-- i=1 -->
+  <text x="88" y="110" text-anchor="end" class="green">i=1</text>
+  <rect x="104" y="96" width="28" height="20" rx="3" class="up"/><text x="118" y="111" text-anchor="middle" class="st-up">*</text>
+  <text x="252" y="110" class="green">stars = 1</text>
+
+  <!-- i=2 -->
+  <text x="88" y="136" text-anchor="end" class="green">i=2</text>
+  <rect x="104" y="122" width="28" height="20" rx="3" class="up"/><text x="118" y="137" text-anchor="middle" class="st-up">*</text>
+  <rect x="136" y="122" width="28" height="20" rx="3" class="up"/><text x="150" y="137" text-anchor="middle" class="st-up">*</text>
+  <text x="252" y="136" class="green">stars = 2</text>
+
+  <!-- i=3 -->
+  <text x="88" y="162" text-anchor="end" class="green">i=3</text>
+  <rect x="104" y="148" width="28" height="20" rx="3" class="up"/><text x="118" y="163" text-anchor="middle" class="st-up">*</text>
+  <rect x="136" y="148" width="28" height="20" rx="3" class="up"/><text x="150" y="163" text-anchor="middle" class="st-up">*</text>
+  <rect x="168" y="148" width="28" height="20" rx="3" class="up"/><text x="182" y="163" text-anchor="middle" class="st-up">*</text>
+  <text x="252" y="162" class="green">stars = 3</text>
+
+  <!-- i=4 (PEAK) -->
+  <text x="88" y="188" text-anchor="end" class="blue">i=4</text>
+  <rect x="104" y="174" width="28" height="20" rx="3" class="pk"/><text x="118" y="189" text-anchor="middle" class="st-pk">*</text>
+  <rect x="136" y="174" width="28" height="20" rx="3" class="pk"/><text x="150" y="189" text-anchor="middle" class="st-pk">*</text>
+  <rect x="168" y="174" width="28" height="20" rx="3" class="pk"/><text x="182" y="189" text-anchor="middle" class="st-pk">*</text>
+  <rect x="200" y="174" width="28" height="20" rx="3" class="pk"/><text x="214" y="189" text-anchor="middle" class="st-pk">*</text>
+  <text x="252" y="188" class="blue">PEAK (stars = n = 4)</text>
+
+  <!-- i=5 -->
+  <text x="88" y="214" text-anchor="end" class="purple">i=5</text>
+  <rect x="104" y="200" width="28" height="20" rx="3" class="dn"/><text x="118" y="215" text-anchor="middle" class="st-dn">*</text>
+  <rect x="136" y="200" width="28" height="20" rx="3" class="dn"/><text x="150" y="215" text-anchor="middle" class="st-dn">*</text>
+  <rect x="168" y="200" width="28" height="20" rx="3" class="dn"/><text x="182" y="215" text-anchor="middle" class="st-dn">*</text>
+  <text x="252" y="214" class="purple">2*4 - 5 = 3</text>
+
+  <!-- i=6 -->
+  <text x="88" y="240" text-anchor="end" class="purple">i=6</text>
+  <rect x="104" y="226" width="28" height="20" rx="3" class="dn"/><text x="118" y="241" text-anchor="middle" class="st-dn">*</text>
+  <rect x="136" y="226" width="28" height="20" rx="3" class="dn"/><text x="150" y="241" text-anchor="middle" class="st-dn">*</text>
+  <text x="252" y="240" class="purple">2*4 - 6 = 2</text>
+
+  <!-- i=7 -->
+  <text x="88" y="266" text-anchor="end" class="purple">i=7</text>
+  <rect x="104" y="252" width="28" height="20" rx="3" class="dn"/><text x="118" y="267" text-anchor="middle" class="st-dn">*</text>
+  <text x="252" y="266" class="purple">2*4 - 7 = 1</text>
+
+  <!-- Animated Row Sweep -->
+  <rect x="100" y="93" width="132" height="26" rx="4" class="cursor"/>
+  <text x="239" y="289" text-anchor="middle" class="muted">1 + 2 + 3 + 4 + 3 + 2 + 1 = N^2 = 16 stars</text>
+
+  <!-- Right Panel -->
+  <rect x="470" y="64" width="306" height="234" rx="8" class="panel"/>
+  <text x="623" y="86" text-anchor="middle" class="ptitle">Why 2*n - i Works</text>
+
+  <text x="488" y="114" class="green">Rows 1..n (growing): stars = i</text>
+  <text x="488" y="138" class="blue">Row n (peak): printed ONCE</text>
+  <text x="488" y="166" class="purple">Rows n+1 .. 2*n - 1 (shrinking):</text>
+  <text x="502" y="186" class="muted">offset below peak = (i - n)</text>
+  <text x="502" y="206" class="purple">stars = n - (i - n) = 2*n - i</text>
+  <text x="488" y="229" class="muted">Time: O(N^2) | Aux Space: O(1)</text>
+
+  <rect x="486" y="242" width="274" height="44" rx="6" class="bugbox"/>
+  <text x="623" y="260" text-anchor="middle" class="warn">Trap: using n - i when i &gt; n</text>
+  <text x="623" y="278" text-anchor="middle" class="muted">-&gt; gives negative stars (-1, -2)!</text>
+</svg>
