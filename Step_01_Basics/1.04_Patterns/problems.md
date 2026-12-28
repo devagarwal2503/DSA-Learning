@@ -2,7 +2,7 @@
 
 > **Striver's Reference:** Step 1 → Patterns
 
-## 📊 Progress: 7 / 22
+## 📊 Progress: 11 / 22
 
 | # | Problem | Difficulty | Notes | Solution | Status |
 |:---:|---------|:----------:|----------|----------|:------:|
@@ -13,10 +13,10 @@
 | 05 | Pattern 5 — Inverted Right-Angled Star Triangle | 🟢 Basic | [Notes](./05_pattern_5_inverted_star_triangle.md) | [Code](./solutions/pattern_05.cpp) | ✅ |
 | 06 | Pattern 6 — Inverted Number Triangle | 🟢 Basic | [Notes](./06_pattern_6_inverted_number_triangle.md) | [Code](./solutions/pattern_06.cpp) | ✅ |
 | 07 | Pattern 7 — Centered Star Pyramid | 🟢 Basic | [Notes](./07_pattern_7_centered_star_pyramid.md) | [Code](./solutions/pattern_07.cpp) | ✅ |
-| 08 | Pattern 8 — Inverted Star Pyramid | 🟢 Basic | — | [Code](./solutions/pattern_08.cpp) | 🔒 |
-| 09 | Pattern 9 — Diamond Star Pattern | 🟢 Basic | — | [Code](./solutions/pattern_09.cpp) | 🔒 |
-| 10 | Pattern 10 — Half Diamond Pattern | 🟢 Basic | — | [Code](./solutions/pattern_10.cpp) | 🔒 |
-| 11 | Pattern 11 — Binary Triangle | 🟢 Basic | — | [Code](./solutions/pattern_11.cpp) | 🔒 |
+| 08 | Pattern 8 — Centered Inverted Star Pyramid | 🟢 Basic | [Notes](./08_pattern_8_inverted_star_pyramid.md) | [Code](./solutions/pattern_08.cpp) | ✅ |
+| 09 | Pattern 9 — Diamond Star Pattern | 🟢 Basic | [Notes](./09_pattern_9_diamond_star_pattern.md) | [Code](./solutions/pattern_09.cpp) | ✅ |
+| 10 | Pattern 10 — Half-Diamond Star Pattern | 🟢 Basic | [Notes](./10_pattern_10_half_diamond_star_pattern.md) | [Code](./solutions/pattern_10.cpp) | ✅ |
+| 11 | Pattern 11 — Binary Number Triangle | 🟢 Basic | [Notes](./11_pattern_11_binary_number_triangle.md) | [Code](./solutions/pattern_11.cpp) | ✅ |
 | 12 | Pattern 12 — Number Crown Pattern | 🟢 Basic | — | [Code](./solutions/pattern_12.cpp) | 🔒 |
 | 13 | Pattern 13 — Increasing Number Triangle | 🟢 Basic | — | [Code](./solutions/pattern_13.cpp) | 🔒 |
 | 14 | Pattern 14 — Increasing Letter Triangle | 🟢 Basic | — | [Code](./solutions/pattern_14.cpp) | 🔒 |
