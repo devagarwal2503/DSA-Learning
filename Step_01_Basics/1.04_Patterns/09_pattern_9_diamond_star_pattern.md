@@ -61,6 +61,18 @@ Pattern 9 is literally two previously solved patterns stacked together:
 - The first row (`i = 0`) of the inverted pyramid also prints `0` spaces and `2 * n - 1` stars.
 - Together, they naturally form the `2 * n` rows required by the problem.
 
+```mermaid
+flowchart TD
+    D["pattern9(n): Print 2*n Rows"] --> U["Upper Half: erect_pyramid(n) [Pattern 7, 1..2n-1 stars]"]
+    U --> S["Seam: Identical (2*n - 1)-Star Center Row Repeats Twice"]
+    S --> L["Lower Half: inverted_pyramid(n) [Pattern 8, 2n-1..1 stars]"]
+```
+
+![Pattern 9 diamond composition combining Pattern 7 erect and Pattern 8 inverted pyramids](./assets/09_pattern_9_diamond_composition.svg)
+
+> [!IMPORTANT]
+> **Vertical Composition:** Because the bottom row of Pattern 7 and top row of Pattern 8 are identical (`0` leading spaces, `2 * n - 1` stars), stacking both helper functions creates the exact `2 * n`-row diamond with zero middle-row index adjustments.
+
 ```text
 Row Index | Visual (n = 4)  | Leading Spaces | Stars
 ----------+-----------------+----------------+------
@@ -254,6 +266,15 @@ int main() {
    - Online judges often do strict string comparison per line. Only print **leading** spaces (`n - i - 1` or `i`), never trailing spaces after the stars.
 4. **Off-by-One in Inverted Star Count:**
    - A common mistake is writing `2 * n - 2 * i + 1` instead of `2 * n - (2 * i + 1)` (missing parentheses). Without parentheses, `i = 0` prints `2 * n + 1` stars instead of `2 * n - 1`, misaligning the entire lower half.
+
+> [!WARNING]
+> **Parentheses Fix in Lower Half:**
+> ```diff
+> - for (int j = 0; j < 2 * n - 2 * i + 1; j++) {   // BUG: prints 2*n + 1 stars at i = 0!
+> + for (int j = 0; j < 2 * n - (2 * i + 1); j++) { // FIX: prints 2*n - 1 stars at i = 0
+>       cout << "*";
+>   }
+> ```
 5. **Merging the Middle Row Mistake:**
    - Some variants ask for `2 * n - 1` total rows (single middle peak). Always verify whether the prompt asks for **`2 * n` rows** (duplicate middle row, as in Pattern 9) or **`2 * n - 1` rows** (where `inverted_pyramid` starts at `i = 1`).
 

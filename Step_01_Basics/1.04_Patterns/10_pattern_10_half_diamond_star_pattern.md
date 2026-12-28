@@ -65,6 +65,19 @@ This pattern is a vertical composition of two familiar shapes:
 - **No Leading Spaces:** Every row starts at column 1 on the left, so we never need an inner loop for spaces.
 - **Mirror Symmetry Around Row `n`:** Once `i` crosses `n`, the current row is `i - n` rows below the widest row. Since each step down reduces the star count by 1 from `n`, the star count becomes `n - (i - n) = 2 * n - i`.
 
+```mermaid
+flowchart TD
+    O["Outer Loop (i = 1 to 2*n - 1)"] --> C{"i > n ?"}
+    C -- "No (Growing + Peak)" --> UP["stars = i"]
+    C -- "Yes (Shrinking)" --> DN["stars = n - (i - n) = 2*n - i"]
+    UP --> IN["Inner Loop (j = 1 to stars): Print '*' + Newline"]
+    DN --> IN
+    IN --> O
+```
+
+> [!IMPORTANT]
+> **Pattern 9 vs. Pattern 10:** Pattern 9 repeats its widest middle row twice (`2 * n` rows total), whereas Pattern 10 prints its widest peak row `n` **once** (`2 * n - 1` rows total) and flips via `if (i > n) stars = 2 * n - i;`.
+
 ---
 
 ## 3. Approaches
@@ -149,6 +162,8 @@ We can merge both phases into a **single outer loop** running from `i = 1` to `2
 This eliminates duplicate inner-loop code and cleanly models the symmetry of the half-diamond.
 
 #### Step-by-Step Dry Run (`n = 4`)
+
+![Pattern 10 half-diamond dry run for n = 4](./assets/10_pattern_10_half_diamond.svg)
 
 | Row (`i`) | Condition (`i > 4`) | Distance Below Middle (`i - 4`) | `stars` | Output Row |
 | :--- | :--- | :--- | :--- | :--- |
@@ -236,6 +251,18 @@ int main() {
    - A common mistake is looping `2 * n` times or starting Phase 2 at `i = n` instead of `i = n - 1`. That prints the widest row of `n` stars twice. Always verify total rows = `2 * n - 1`.
 3. **Wrong Mirror Formula (`n - i` instead of `2 * n - i`):**
    - When `i > n`, using `n - i` gives negative numbers. Remember you are subtracting the *offset* `(i - n)` from `n`, which simplifies to `n - (i - n) = 2 * n - i`.
+
+> [!WARNING]
+> **Symmetric Reflection Fix:**
+> ```diff
+>   for (int i = 1; i <= 2 * n - 1; i++) {
+>       int stars = i;
+> -     if (i > n) stars = n - i;     // BUG: negative star counts when i > n
+> +     if (i > n) stars = 2 * n - i; // FIX: n - (i - n) = 2 * n - i
+>       for (int j = 1; j <= stars; j++) cout << "*";
+>       cout << endl;
+>   }
+> ```
 4. **Accidental Spaces:**
    - Unlike Pattern 7, 8, and 9, Pattern 10 is **left-aligned**. Do not print leading spaces or spaces between stars.
 

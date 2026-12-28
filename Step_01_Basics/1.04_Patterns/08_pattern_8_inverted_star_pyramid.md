@@ -68,6 +68,17 @@ Observe how each row splits into two sequential parts: **leading spaces** follow
   - `stars(i) = (2 * n - 1) - 2 * i = 2 * n - (2 * i + 1)` (equivalently `2 * (n - i) - 1`).
 - **Symmetry:** Notice that Pattern 8 is the exact vertical mirror of **Pattern 7 (Centered Star Pyramid)**—instead of `i` going `0 -> n - 1` with stars increasing, the star count decreases from `2 * n - 1` down to `1`.
 
+```mermaid
+flowchart TD
+    O["Outer Loop (i = 0 to n - 1): Row Index"] --> L1["Inner Loop 1 (j < i): Print Leading ' '"]
+    L1 --> L2["Inner Loop 2 (j < 2*n - (2*i + 1)): Print '*' Stars"]
+    L2 --> NL["Print Newline ('\\n' / endl)"]
+    NL --> O
+```
+
+> [!IMPORTANT]
+> **Vertical Mirror of Pattern 7:** Pattern 7 shrinks spaces (`n - i - 1`) and grows odd stars (`2 * i + 1`); Pattern 8 grows spaces (`i`) and shrinks odd stars (`2 * n - (2 * i + 1)`).
+
 ---
 
 ## 3. Approaches
@@ -97,6 +108,8 @@ using namespace std;
 class Solution {
 public:
     static void pattern8Brute(int n) {
+        if (n <= 0) return;
+
         int cols = 2 * n - 1;
         // Allocate an n x (2*n - 1) grid filled with spaces
         vector<string> grid(n, string(cols, ' '));
@@ -138,6 +151,9 @@ We do not need to store the pattern in memory or print trailing spaces. For each
 3. Print a newline `'\n'` to finish row `i`.
 
 #### Step-by-Step Dry Run (`n = 4`)
+
+![Pattern 8 centered inverted star pyramid dry run for n = 4](./assets/08_pattern_8_inverted_pyramid.svg)
+
 ```text
 Outer loop i = 0 -> n - 1 (0, 1, 2, 3)
 
@@ -224,6 +240,19 @@ int main() {
    - Online judges (LeetCode/GFG/TakeUForward) compare output line-by-line. Adding a third inner loop to print trailing spaces after the stars will cause a **Wrong Answer (Presentation Error)** on strict judges. Only print leading spaces.
 4. **Off-by-One Errors in Star Count:**
    - Using `2 * n - 2 * i` instead of `2 * n - (2 * i + 1)` prints an even number of stars (`8, 6, 4, 2`), breaking center alignment. Remember: centered pyramids always have an **odd** number of stars per row.
+
+> [!WARNING]
+> **Odd Star-Count Fix (`(2 * i + 1)`, not `2 * i`):**
+> ```diff
+>   for (int i = 0; i < n; i++) {
+>       for (int j = 0; j < i; j++) cout << " ";
+> -     for (int j = 0; j < 2 * n - 2 * i; j++) {       // BUG: prints 8, 6, 4, 2 stars (even width)
+> +     for (int j = 0; j < 2 * n - (2 * i + 1); j++) { // FIX: prints 7, 5, 3, 1 stars (odd width)
+>           cout << "*";
+>       }
+>       cout << '\n';
+>   }
+> ```
 5. **Nested vs. Sequential Inner Loops:**
    - Make sure the star loop is **after** the space loop inside the row loop, NOT nested inside the space loop.
 
