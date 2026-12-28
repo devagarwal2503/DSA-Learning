@@ -52,9 +52,17 @@ n = 2
 
 This pattern is a classic **3-phase horizontal composition** inside a single row loop:
 
-```text
-[ Left Increasing Numbers ] + [ Middle Spaces ] + [ Right Decreasing Numbers ]
+```mermaid
+flowchart TD
+    O["Outer Loop (i = 1 to n, spaces = 2*(n - 1))"] --> L1["Loop 1 (j = 1..i): Print Left Numbers"]
+    L1 --> L2["Loop 2 (j = 1..spaces): Print Middle Spaces"]
+    L2 --> L3["Loop 3 (j = i..1): Print Right Numbers"]
+    L3 --> UP["Print '\\n' + Shrink Gap (spaces -= 2)"]
+    UP --> O
 ```
+
+> [!IMPORTANT]
+> **Total Width Invariance:** Every row spans `2 * n` positions (`i` left digits + `spaces` blanks + `i` right digits). Because each new row adds `1` digit to *both* sides (`+2` digits total), the middle gap shrinks by `2` (`spaces -= 2`), starting at `2 * (n - 1)`.
 
 ### Key Observations
 1. **Total Width Invariance:**
@@ -95,6 +103,8 @@ using namespace std;
 class Solution {
 public:
     void pattern12Brute(int n) {
+        if (n <= 0) return;
+
         // Allocate an n x (2*n) grid filled with spaces
         vector<string> grid(n, string(2 * n, ' '));
 
@@ -141,14 +151,8 @@ Initial state: `spaces = 2 * (4 - 1) = 6`.
 | `4` | `1234` | `0` spaces (`""`) | `4321` | `12344321` | `0 - 2 = -2` (loop ends) |
 
 Visualizing the exact character alignment for `n = 4`:
-```text
-Col:  1 2 3 4 5 6 7 8
-i=1:  1 _ _ _ _ _ _ 1   (spaces = 6)
-i=2:  1 2 _ _ _ _ 2 1   (spaces = 4)
-i=3:  1 2 3 _ _ 3 2 1   (spaces = 2)
-i=4:  1 2 3 4 4 3 2 1   (spaces = 0)
-```
-*(Here `_` represents a space `' '`.)*
+
+![Pattern 12 number crown dry run for n = 4 showing 3-segment rows](./assets/12_pattern_12_number_crown.svg)
 
 #### Clean Commented C++ Code
 ```cpp
@@ -221,6 +225,18 @@ int main() {
    Ensure the third inner loop runs `j >= 1` (and decrements `j--`), not `j > 1` (which would omit the trailing `1`) and not `j <= 1` (infinite/incorrect loop).
 5. **Forgetting `spaces -= 2`:**
    Each row adds one digit to the left AND one digit to the right. Decreasing `spaces` by `1` instead of `2` will break the right-side alignment.
+
+> [!WARNING]
+> **Initial Gap & Shrink-Rate Fix:**
+> ```diff
+> - int spaces = 2 * n;       // BUG: leaves 2 extra spaces on row 1
+> + int spaces = 2 * (n - 1); // FIX: row 1 already occupies 2 digit slots
+>   for (int i = 1; i <= n; i++) {
+>       ...
+> -     spaces -= 1;          // BUG: only accounts for one side growing
+> +     spaces -= 2;          // FIX: both left and right sides gain +1 digit
+>   }
+> ```
 
 ---
 

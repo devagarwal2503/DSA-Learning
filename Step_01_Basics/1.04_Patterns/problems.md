@@ -2,7 +2,7 @@
 
 > **Striver's Reference:** Step 1 → Patterns
 
-## 📊 Progress: 11 / 22
+## 📊 Progress: 12 / 22
 
 | # | Problem | Difficulty | Notes | Solution | Status |
 |:---:|---------|:----------:|----------|----------|:------:|
@@ -17,7 +17,7 @@
 | 09 | Pattern 9 — Diamond Star Pattern | 🟢 Basic | [Notes](./09_pattern_9_diamond_star_pattern.md) | [Code](./solutions/pattern_09.cpp) | ✅ |
 | 10 | Pattern 10 — Half-Diamond Star Pattern | 🟢 Basic | [Notes](./10_pattern_10_half_diamond_star_pattern.md) | [Code](./solutions/pattern_10.cpp) | ✅ |
 | 11 | Pattern 11 — Binary Number Triangle | 🟢 Basic | [Notes](./11_pattern_11_binary_number_triangle.md) | [Code](./solutions/pattern_11.cpp) | ✅ |
-| 12 | Pattern 12 — Number Crown Pattern | 🟢 Basic | — | [Code](./solutions/pattern_12.cpp) | 🔒 |
+| 12 | Pattern 12 — Number Crown Pattern | 🟢 Basic | [Notes](./12_pattern_12_number_crown.md) | [Code](./solutions/pattern_12.cpp) | ✅ |
 | 13 | Pattern 13 — Increasing Number Triangle | 🟢 Basic | — | [Code](./solutions/pattern_13.cpp) | 🔒 |
 | 14 | Pattern 14 — Increasing Letter Triangle | 🟢 Basic | — | [Code](./solutions/pattern_14.cpp) | 🔒 |
 | 15 | Pattern 15 — Decreasing Letter Triangle | 🟢 Basic | — | [Code](./solutions/pattern_15.cpp) | 🔒 |
