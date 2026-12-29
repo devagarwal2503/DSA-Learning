@@ -2,7 +2,7 @@
 
 > **Striver's Reference:** Step 1 → Patterns
 
-## 📊 Progress: 12 / 22
+## 📊 Progress: 19 / 22
 
 | # | Problem | Difficulty | Notes | Solution | Status |
 |:---:|---------|:----------:|----------|----------|:------:|
@@ -18,13 +18,13 @@
 | 10 | Pattern 10 — Half-Diamond Star Pattern | 🟢 Basic | [Notes](./10_pattern_10_half_diamond_star_pattern.md) | [Code](./solutions/pattern_10.cpp) | ✅ |
 | 11 | Pattern 11 — Binary Number Triangle | 🟢 Basic | [Notes](./11_pattern_11_binary_number_triangle.md) | [Code](./solutions/pattern_11.cpp) | ✅ |
 | 12 | Pattern 12 — Number Crown Pattern | 🟢 Basic | [Notes](./12_pattern_12_number_crown.md) | [Code](./solutions/pattern_12.cpp) | ✅ |
-| 13 | Pattern 13 — Increasing Number Triangle | 🟢 Basic | — | [Code](./solutions/pattern_13.cpp) | 🔒 |
-| 14 | Pattern 14 — Increasing Letter Triangle | 🟢 Basic | — | [Code](./solutions/pattern_14.cpp) | 🔒 |
-| 15 | Pattern 15 — Decreasing Letter Triangle | 🟢 Basic | — | [Code](./solutions/pattern_15.cpp) | 🔒 |
-| 16 | Pattern 16 — Alphabet Hill Pattern | 🟢 Basic | — | [Code](./solutions/pattern_16.cpp) | 🔒 |
-| 17 | Pattern 17 — Alphabet Inverted Triangle | 🟢 Basic | — | [Code](./solutions/pattern_17.cpp) | 🔒 |
-| 18 | Pattern 18 — Alpha-Ramp Pattern | 🟢 Basic | — | [Code](./solutions/pattern_18.cpp) | 🔒 |
-| 19 | Pattern 19 — Alpha-Hill Pattern | 🟢 Basic | — | [Code](./solutions/pattern_19.cpp) | 🔒 |
+| 13 | Pattern 13 — Increasing Number Triangle | 🟢 Basic | [Notes](./13_pattern_13_increasing_number_triangle.md) | [Code](./solutions/pattern_13.cpp) | ✅ |
+| 14 | Pattern 14 — Increasing Letter Triangle | 🟢 Basic | [Notes](./14_pattern_14_increasing_letter_triangle.md) | [Code](./solutions/pattern_14.cpp) | ✅ |
+| 15 | Pattern 15 — Reverse Letter Triangle | 🟢 Basic | [Notes](./15_pattern_15_reverse_letter_triangle.md) | [Code](./solutions/pattern_15.cpp) | ✅ |
+| 16 | Pattern 16 — Repeated Letter Triangle | 🟢 Basic | [Notes](./16_pattern_16_repeated_letter_triangle.md) | [Code](./solutions/pattern_16.cpp) | ✅ |
+| 17 | Pattern 17 — Centered Alphabet Pyramid | 🟢 Basic | [Notes](./17_pattern_17_centered_alphabet_pyramid.md) | [Code](./solutions/pattern_17.cpp) | ✅ |
+| 18 | Pattern 18 — Reverse Alphabet Triangle | 🟢 Basic | [Notes](./18_pattern_18_reverse_alphabet_triangle.md) | [Code](./solutions/pattern_18.cpp) | ✅ |
+| 19 | Pattern 19 — Symmetric Star Pattern | 🟢 Basic | [Notes](./19_pattern_19_symmetric_star_pattern.md) | [Code](./solutions/pattern_19.cpp) | ✅ |
 | 20 | Pattern 20 — Alpha-Triangle | 🔵 Core | — | [Code](./solutions/pattern_20.cpp) | 🔒 |
 | 21 | Pattern 21 — Symmetric-Void Pattern | 🔵 Core | — | [Code](./solutions/pattern_21.cpp) | 🔒 |
 | 22 | Pattern 22 — Number Pattern | 🔵 Core | — | [Code](./solutions/pattern_22.cpp) | 🔒 |
