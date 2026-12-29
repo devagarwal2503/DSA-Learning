@@ -87,14 +87,20 @@ Because uppercase English letters occupy contiguous ASCII values (`65` to `90`):
 - The loop condition `ch <= 'A' + i` is inclusive so that the ending letter of the row is printed.
 
 ### Visual Grid Decomposition (`n = 4`)
-```text
-Row i | End ('A' + i) | Col 0 | Col 1 | Col 2 | Col 3 | Printed
-------+---------------+-------+-------+-------+-------+--------
-  0   |      'A'      |   A   |   -   |   -   |   -   | A
-  1   |      'B'      |   A   |   B   |   -   |   -   | AB
-  2   |      'C'      |   A   |   B   |   C   |   -   | ABC
-  3   |      'D'      |   A   |   B   |   C   |   D   | ABCD
+
+```mermaid
+flowchart TD
+    O["Outer Loop (i = 0 to n - 1): Row Offset"] --> I["Inner Loop (char ch = 'A'; ch <= 'A' + i; ch++)"]
+    I --> P["Print ch (no spaces)"]
+    P --> I
+    I -- "ch > 'A' + i" --> NL["Print '\\n' (next row resets ch = 'A')"]
+    NL --> O
 ```
+
+![Pattern 14 increasing letter triangle dry run for n = 4 showing ASCII offsets](./assets/14_pattern_14_ascii_triangle.svg)
+
+> [!IMPORTANT]
+> **Pattern 3 with ASCII Offsets:** Because `'A'` is already at offset `0`, row `i` (0-indexed) ends inclusively at `'A' + i`. Initializing `char ch = 'A'` inside the inner loop resets every row cleanly to `'A'`.
 
 ---
 
@@ -224,6 +230,7 @@ int main() {
 - **Time Complexity:** `O(N^2)`. The inner loop executes `1 + 2 + 3 + ... + N = N * (N + 1) / 2` times, which grows quadratically with `N`.
 - **Space Complexity:** `O(1)`. Only constant auxiliary variables (`i` and `ch`) are used; characters are printed directly without buffering the entire grid.
 
+> [!TIP]
 > **Why `cout << '\n'` instead of `cout << endl`?** Both produce a newline, but `endl` additionally flushes the output buffer on every row. Using `'\n'` avoids unnecessary I/O flushes and is preferred in competitive programming.
 
 ---
@@ -247,6 +254,8 @@ class Solution {
 public:
     // Print the increasing alphabet triangle by extending the previous row.
     void pattern14(int n) {
+        if (n <= 0) return;
+
         string row;
         row.reserve(n);
 
@@ -303,6 +312,13 @@ int main() {
 
 6. **Printing ASCII integers instead of characters:**
    - In C++, `'A' + j` evaluates to type `int` (due to integer promotion). Writing `cout << 'A' + j;` prints `65`, `66`, `67` instead of `A`, `B`, `C`. Always store in a `char` or use `static_cast<char>('A' + j)`.
+
+> [!WARNING]
+> **C++ Integer Promotion Fix:**
+> ```diff
+> - cout << ('A' + j);                    // BUG: prints ASCII ints (65, 66, 67)
+> + cout << static_cast<char>('A' + j);   // FIX: casts back to char (A, B, C)
+> ```
 
 ---
 
