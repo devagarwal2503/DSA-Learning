@@ -74,17 +74,20 @@ For 0-based row index `i` (where `0 <= i < n`), the single variable `i` controls
 2. **How many times to print it:** `i + 1` copies
    - The inner loop runs for `j` in the inclusive range `[0, i]`, which executes exactly `i + 1` times.
 
-```text
-Row Mapping (n = 4)
-+---------+-----------------+----------------+--------+
-| Row (i) | Character ('A'+i)| Count (j <= i) | Output |
-+---------+-----------------+----------------+--------+
-|    0    | 'A' (65 + 0)    | 1  (j: 0)      | A      |
-|    1    | 'B' (65 + 1)    | 2  (j: 0,1)    | BB     |
-|    2    | 'C' (65 + 2)    | 3  (j: 0,1,2)  | CCC    |
-|    3    | 'D' (65 + 3)    | 4  (j: 0..3)   | DDDD   |
-+---------+-----------------+----------------+--------+
+```mermaid
+flowchart TD
+    A["Start: Read n (1 to 26)"] --> B["Outer loop: row i = 0 .. n - 1"]
+    B --> C["Compute once per row: char ch = 'A' + i"]
+    C --> D["Inner loop: col j = 0 .. i"]
+    D --> E["Print ch (same letter for entire row)"]
+    E --> F["Print newline '\\n'"]
+    F --> G{"i + 1 < n?"}
+    G -- Yes --> B
+    G -- No --> H["Done: n * (n + 1) / 2 chars printed"]
 ```
+
+> [!IMPORTANT]
+> **Pattern 16 is Pattern 4 with letters:** compute `ch = 'A' + i` **once in the outer loop** before entering the inner loop. Using `j` instead of `i` changes the letter inside each row and turns it into Pattern 14.
 
 ### Key Insight: Outer vs. Inner Loop Invariant
 Notice **when** the character changes:
@@ -97,7 +100,8 @@ Because `ch` depends only on the outer loop index `i`, compute it **once before 
 
 ## 3. Approaches
 
-> Note: Since the output itself contains `1 + 2 + 3 + ... + N = N * (N + 1) / 2` characters, **every** correct solution must take at least `O(N^2)` time to emit the characters. Below we compare three clean ways to structure the solution and their exact trade-offs.
+> [!NOTE]
+> Since the output itself contains `1 + 2 + 3 + ... + N = N * (N + 1) / 2` characters, **every** correct solution must take at least `O(N^2)` time to emit the characters. Below we compare three clean ways to structure the solution and their exact trade-offs.
 
 ### Approach 1: Incremental Character State (Nested Loops)
 
@@ -165,15 +169,7 @@ Why is this cleaner and preferred (and Striver's canonical solution)?
 
 #### Step-by-Step Dry Run (`n = 5`)
 
-```text
-Visual Grid (col j, row i)
-     j=0  j=1  j=2  j=3  j=4
-i=0 | A |    |    |    |    |   ch = 'A' + 0 = 'A', count = 1
-i=1 | B | B  |    |    |    |   ch = 'A' + 1 = 'B', count = 2
-i=2 | C | C  | C  |    |    |   ch = 'A' + 2 = 'C', count = 3
-i=3 | D | D  | D  | D  |    |   ch = 'A' + 3 = 'D', count = 4
-i=4 | E | E  | E  | E  | E  |   ch = 'A' + 4 = 'E', count = 5
-```
+![Pattern 16 repeated letter triangle dry run for n = 5](./assets/16_pattern_16_repeated_letters.svg)
 
 | Outer `i` | `ch = 'A' + i` | ASCII Code | Inner `j` loop (`j <= i`) | Output Row |
 | :---: | :---: | :---: | :---: | :---: |
@@ -293,6 +289,15 @@ int main() {
    - Using `j` makes the letter change *within* each row, producing **Pattern 14** (`A`, `AB`, `ABC`, `ABCD`) instead of **Pattern 16** (`A`, `BB`, `CCC`, `DDDD`).
 2. **Forgetting to store the sum in a `char`:**
    - Writing `cout << 'A' + i;` directly in C++ prints **integers** (`65`, `6666`, `676767`) because `'A' + i` undergoes integer promotion (`char + int -> int`). Always assign `char ch = 'A' + i;` or cast `static_cast<char>('A' + i)`.
+
+> [!WARNING]
+> **Two classic C++ bugs on this exact line:**
+> ```diff
+> - cout << char('A' + j);        // Wrong index -> Pattern 14 (A, AB, ABC)
+> - cout << 'A' + i;              // Integer promotion -> prints 65, 6666, 676767
+> + char ch = 'A' + i;            // Correct row-constant char (A, BB, CCC)
+> + cout << ch;
+> ```
 3. **Off-by-one loop bound (`j < i` vs. `j <= i`):**
    - With 0-based `i`, writing `j < i` prints `0` characters on row `i = 0` (a blank first line) and stops at `n - 1` characters on the last row. Use `j <= i` so row `i` prints `i + 1` letters.
 4. **Adding unintended spaces between letters:**
