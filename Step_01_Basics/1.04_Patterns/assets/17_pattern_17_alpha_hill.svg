@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" role="img" aria-label="Pattern 17 centered alphabet pyramid for N equals 4 showing leading spaces, ascending letters, peak alignment, and descending letters around the breakpoint">
+  <defs>
+    <style>
+      .card { fill: #0d1117; stroke: #30363d; stroke-width: 1.5; }
+      .panel { fill: #161b22; stroke: #30363d; stroke-width: 1; }
+      .title { fill: #e6edf3; font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 16px; font-weight: 700; }
+      .subtitle { fill: #8b949e; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }
+      .axis { fill: #8b949e; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; font-weight: 600; }
+      .peak-hdr { fill: #d2a8ff; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 700; }
+      .panel-title { fill: #e6edf3; font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; }
+      .mono { fill: #c9d1d9; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }
+      .muted { fill: #8b949e; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; }
+      .divider { stroke: #30363d; stroke-width: 1; }
+      .peak-guide { stroke: #d2a8ff; stroke-width: 1.2; stroke-dasharray: 4 4; opacity: 0.4; }
+
+      .c-space { fill: #11161d; stroke: #2b323b; stroke-width: 1; stroke-dasharray: 3 3; }
+      .c-asc { fill: #132a46; stroke: #58a6ff; stroke-width: 1.4; }
+      .c-peak { fill: #2d1f47; stroke: #d2a8ff; stroke-width: 1.7; }
+      .c-desc { fill: #3d1e1c; stroke: #f78166; stroke-width: 1.4; }
+
+      .t-space { fill: #484f58; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; font-weight: 700; text-anchor: middle; }
+      .t-asc { fill: #79c0ff; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; font-weight: 700; text-anchor: middle; }
+      .t-peak { fill: #e2c5ff; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; font-weight: 700; text-anchor: middle; }
+      .t-desc { fill: #ffa198; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; font-weight: 700; text-anchor: middle; }
+
+      .lbl-asc { fill: #79c0ff; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 600; }
+      .lbl-peak { fill: #d2a8ff; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 600; }
+      .lbl-desc { fill: #ffa198; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 600; }
+      .row-meta { fill: #8b949e; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; }
+
+      @keyframes r0Anim {
+        0%, 16%   { opacity: 1; }
+        18%, 90%  { opacity: 1; }
+        96%, 100% { opacity: 0.25; }
+      }
+      @keyframes r1Anim {
+        0%, 16%   { opacity: 0.22; }
+        20%, 90%  { opacity: 1; }
+        96%, 100% { opacity: 0.22; }
+      }
+      @keyframes r2Anim {
+        0%, 36%   { opacity: 0.22; }
+        40%, 90%  { opacity: 1; }
+        96%, 100% { opacity: 0.22; }
+      }
+      @keyframes r3Anim {
+        0%, 56%   { opacity: 0.22; }
+        60%, 90%  { opacity: 1; }
+        96%, 100% { opacity: 0.22; }
+      }
+      @keyframes meta0 { 0%, 16% { fill: #e6edf3; } 20%, 90% { fill: #8b949e; } 96%, 100% { fill: #484f58; } }
+      @keyframes meta1 { 0%, 16% { fill: #484f58; } 20%, 36% { fill: #e6edf3; } 40%, 90% { fill: #8b949e; } 96%, 100% { fill: #484f58; } }
+      @keyframes meta2 { 0%, 36% { fill: #484f58; } 40%, 56% { fill: #e6edf3; } 60%, 90% { fill: #8b949e; } 96%, 100% { fill: #484f58; } }
+      @keyframes meta3 { 0%, 56% { fill: #484f58; } 60%, 76% { fill: #e6edf3; } 80%, 90% { fill: #8b949e; } 96%, 100% { fill: #484f58; } }
+
+      .r0 { animation: r0Anim 7s infinite ease-in-out; }
+      .r1 { animation: r1Anim 7s infinite ease-in-out; }
+      .r2 { animation: r2Anim 7s infinite ease-in-out; }
+      .r3 { animation: r3Anim 7s infinite ease-in-out; }
+
+      .m0 { animation: meta0 7s infinite ease-in-out; }
+      .m1 { animation: meta1 7s infinite ease-in-out; }
+      .m2 { animation: meta2 7s infinite ease-in-out; }
+      .m3 { animation: meta3 7s infinite ease-in-out; }
+
+      @media (prefers-reduced-motion: reduce) {
+        .r0, .r1, .r2, .r3, .m0, .m1, .m2, .m3 { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect class="card" x="1" y="1" width="798" height="318" rx="12" />
+
+  <!-- Header -->
+  <text class="title" x="26" y="30">Pattern 17 — Centered Alphabet Pyramid (N = 4)</text>
+  <text class="subtitle" x="26" y="49">spaces = N - i - 1   |   len = 2 * i + 1   |   breakpoint = (2 * i + 1) / 2 = i</text>
+  <line class="divider" x1="24" y1="61" x2="776" y2="61" />
+
+  <!-- Column Headers & Peak Guide -->
+  <text class="peak-hdr" x="249" y="75" text-anchor="middle">PEAK</text>
+  <text class="axis" x="52" y="88" text-anchor="middle">row</text>
+  <text class="axis" x="105" y="88" text-anchor="middle">c0</text>
+  <text class="axis" x="153" y="88" text-anchor="middle">c1</text>
+  <text class="axis" x="201" y="88" text-anchor="middle">c2</text>
+  <text class="peak-hdr" x="249" y="88" text-anchor="middle">c3</text>
+  <text class="axis" x="297" y="88" text-anchor="middle">c4</text>
+  <text class="axis" x="345" y="88" text-anchor="middle">c5</text>
+  <text class="axis" x="393" y="88" text-anchor="middle">c6</text>
+  <text class="axis" x="428" y="88">sp / bp</text>
+
+  <line class="peak-guide" x1="249" y1="92" x2="249" y2="274" />
+
+  <!-- Row 0: . . . A -->
+  <text class="axis" x="52" y="118" text-anchor="middle">i=0</text>
+  <g class="r0">
+    <rect class="c-space" x="84" y="96" width="42" height="34" rx="6" />
+    <text class="t-space" x="105" y="118">·</text>
+    <rect class="c-space" x="132" y="96" width="42" height="34" rx="6" />
+    <text class="t-space" x="153" y="118">·</text>
+    <rect class="c-space" x="180" y="96" width="42" height="34" rx="6" />
+    <text class="t-space" x="201" y="118">·</text>
+    <rect class="c-peak" x="228" y="96" width="42" height="34" rx="6" />
+    <text class="t-peak" x="249" y="118">A</text>
+    <text class="row-meta m0" x="428" y="117">sp=3 bp=0</text>
+  </g>
+
+  <!-- Row 1: . . A B A -->
+  <text class="axis" x="52" y="164" text-anchor="middle">i=1</text>
+  <g class="r1">
+    <rect class="c-space" x="84" y="142" width="42" height="34" rx="6" />
+    <text class="t-space" x="105" y="164">·</text>
+    <rect class="c-space" x="132" y="142" width="42" height="34" rx="6" />
+    <text class="t-space" x="153" y="164">·</text>
+    <rect class="c-asc" x="180" y="142" width="42" height="34" rx="6" />
+    <text class="t-asc" x="201" y="164">A</text>
+    <rect class="c-peak" x="228" y="142" width="42" height="34" rx="6" />
+    <text class="t-peak" x="249" y="164">B</text>
+    <rect class="c-desc" x="276" y="142" width="42" height="34" rx="6" />
+    <text class="t-desc" x="297" y="164">A</text>
+    <text class="row-meta m1" x="428" y="163">sp=2 bp=1</text>
+  </g>
+
+  <!-- Row 2: . A B C B A -->
+  <text class="axis" x="52" y="210" text-anchor="middle">i=2</text>
+  <g class="r2">
+    <rect class="c-space" x="84" y="188" width="42" height="34" rx="6" />
+    <text class="t-space" x="105" y="210">·</text>
+    <rect class="c-asc" x="132" y="188" width="42" height="34" rx="6" />
+    <text class="t-asc" x="153" y="210">A</text>
+    <rect class="c-asc" x="180" y="188" width="42" height="34" rx="6" />
+    <text class="t-asc" x="201" y="210">B</text>
+    <rect class="c-peak" x="228" y="188" width="42" height="34" rx="6" />
+    <text class="t-peak" x="249" y="210">C</text>
+    <rect class="c-desc" x="276" y="188" width="42" height="34" rx="6" />
+    <text class="t-desc" x="297" y="210">B</text>
+    <rect class="c-desc" x="324" y="188" width="42" height="34" rx="6" />
+    <text class="t-desc" x="345" y="210">A</text>
+    <text class="row-meta m2" x="428" y="209">sp=1 bp=2</text>
+  </g>
+
+  <!-- Row 3: A B C D C B A -->
+  <text class="axis" x="52" y="256" text-anchor="middle">i=3</text>
+  <g class="r3">
+    <rect class="c-asc" x="84" y="234" width="42" height="34" rx="6" />
+    <text class="t-asc" x="105" y="256">A</text>
+    <rect class="c-asc" x="132" y="234" width="42" height="34" rx="6" />
+    <text class="t-asc" x="153" y="256">B</text>
+    <rect class="c-asc" x="180" y="234" width="42" height="34" rx="6" />
+    <text class="t-asc" x="201" y="256">C</text>
+    <rect class="c-peak" x="228" y="234" width="42" height="34" rx="6" />
+    <text class="t-peak" x="249" y="256">D</text>
+    <rect class="c-desc" x="276" y="234" width="42" height="34" rx="6" />
+    <text class="t-desc" x="297" y="256">C</text>
+    <rect class="c-desc" x="324" y="234" width="42" height="34" rx="6" />
+    <text class="t-desc" x="345" y="256">B</text>
+    <rect class="c-desc" x="372" y="234" width="42" height="34" rx="6" />
+    <text class="t-desc" x="393" y="256">A</text>
+    <text class="row-meta m3" x="428" y="255">sp=0 bp=3</text>
+  </g>
+
+  <!-- Legend -->
+  <rect class="c-space" x="30" y="287" width="11" height="11" rx="2" />
+  <text class="muted" x="46" y="296">space</text>
+  <rect class="c-asc" x="98" y="287" width="11" height="11" rx="2" />
+  <text class="muted" x="114" y="296">asc (ch++)</text>
+  <rect class="c-peak" x="198" y="287" width="11" height="11" rx="2" />
+  <text class="muted" x="214" y="296">peak ('A'+i)</text>
+  <rect class="c-desc" x="312" y="287" width="11" height="11" rx="2" />
+  <text class="muted" x="328" y="296">desc (ch--)</text>
+
+  <!-- Vertical Divider -->
+  <line class="divider" x1="506" y1="74" x2="506" y2="300" />
+
+  <!-- Right Panel Top: Breakpoint Rule -->
+  <rect class="panel" x="522" y="76" width="254" height="104" rx="8" />
+  <text class="panel-title" x="536" y="96">Breakpoint Rule (1-indexed j)</text>
+  <text class="mono" x="536" y="116">bp = (2 * i + 1) / 2  =  i</text>
+  <text class="lbl-asc" x="536" y="137">j &lt;= bp      : print ch, ch++</text>
+  <text class="lbl-peak" x="536" y="153">j == bp + 1  : print peak, ch--</text>
+  <text class="lbl-desc" x="536" y="169">j &gt;  bp + 1  : print ch, ch--</text>
+
+  <!-- Right Panel Bottom: Row 3 Trace -->
+  <rect class="panel" x="522" y="192" width="254" height="104" rx="8" />
+  <text class="panel-title" x="536" y="212">Row 3 Trace (i = 3, bp = 3)</text>
+  <text class="muted" x="536" y="232">j  :</text>
+  <text class="mono" x="576" y="232" xml:space="preserve">1  2  3  4  5  6  7</text>
+  <text class="muted" x="536" y="249">ch :</text>
+  <text class="mono" x="576" y="249" xml:space="preserve"><tspan class="lbl-asc">A  B  C</tspan>  <tspan class="lbl-peak">D</tspan>  <tspan class="lbl-desc">C  B  A</tspan></text>
+  <text class="muted" x="536" y="266">op :</text>
+  <text class="mono" x="576" y="266" xml:space="preserve"><tspan class="lbl-asc">+  +  +</tspan>  <tspan class="lbl-peak">-</tspan>  <tspan class="lbl-desc">-  -  -</tspan></text>
+  <text class="muted" x="536" y="285">final ch-- yields '@' (unused)</text>
+</svg>
