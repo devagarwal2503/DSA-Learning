@@ -64,24 +64,10 @@ Think of this pattern as printing **expanding suffixes** of the first `n` upperc
 - Direction inside each row: always **left-to-right in alphabetical order** (`startChar -> endChar`).
 - Row lengths: `1, 2, 3, ..., n` (a total of `n * (n + 1) / 2` characters printed).
 
-```text
-Alphabet Slice (n = 4):   [ A , B , C , D ]
-                            ^   ^   ^   ^
-Index from 'A':             0   1   2   3
+![Pattern 18 reverse alphabet triangle expanding suffixes mapped to left-aligned output for n = 4](./assets/18_pattern_18_reverse_alphabet.svg)
 
-Row 1 (start at 3):                     D
-Row 2 (start at 2):                 C   D
-Row 3 (start at 1):             B   C   D
-Row 4 (start at 0):         A   B   C   D
-                            \___________/
-                          Left-aligned output:
-                          D
-                          C D
-                          B C D
-                          A B C D
-```
-
-**Key Insight:** Unlike Pattern 14 (where every row starts at `'A'` and the *ending* letter grows), Pattern 18 flips that anchor—the **ending letter is fixed** at `'A' + n - 1` and the **starting letter moves backward** toward `'A'`.
+> [!IMPORTANT]
+> **Key Insight:** Unlike Pattern 14 (where every row starts at `'A'` and the *ending* letter grows), Pattern 18 flips that anchor—the **ending letter is fixed** at `'A' + n - 1` and the **starting letter moves backward** toward `'A'`. All printed rows remain **left-aligned at column 0** (zero leading spaces).
 
 ---
 
@@ -203,6 +189,20 @@ This is the cleanest formulation and matches Striver's reference solution:
 3. Continue while `ch < 'A' + n`. The strict `<` stops right after printing `'A' + n - 1`.
 4. Print `ch` followed by a single space `" "`, and print a newline after each row.
 
+```mermaid
+flowchart TD
+    A["Start: Read n (1 to 26)"] --> B["Outer loop: i = n - 1 down to 0"]
+    B --> C["Inner loop: ch = 'A' + i"]
+    C --> D{"ch < 'A' + n?"}
+    D -- Yes --> E["Print ch + ' ' (incl. trailing space)"]
+    E --> F["ch++"]
+    F --> D
+    D -- No --> G["Print newline '\\n'"]
+    G --> H{"i - 1 >= 0?"}
+    H -- Yes --> B
+    H -- No --> I["Done: n * (n + 1) / 2 letters"]
+```
+
 #### Step-by-Step Dry Run (`n = 3`)
 
 ```text
@@ -259,7 +259,7 @@ public:
 
 // Driver code
 int main() {
-    int N = 5;
+    int N = 5; // Prints: E / D E / C D E / B C D E / A B C D E
 
     // Create an instance of the Solution class.
     Solution sol;
@@ -294,6 +294,17 @@ int main() {
    - Output row 26 contains all 26 letters: `A B C ... Z `.
 3. **Strict `<` vs `<=` Boundary Bug:**
    - Writing `ch <= 'A' + n` prints one extra letter per row (e.g., for `n = 4`, every row ends with `E`, and for `n = 26`, every row ends with `[`). Either use `ch < 'A' + n` or `ch <= 'A' + n - 1`.
+
+> [!WARNING]
+> **Two common line-level bugs in the inner loop:**
+> ```diff
+> - for (char ch = 'A' + i; ch <= 'A' + n; ch++) {  // Off-by-one: prints extra 'E' (or '[' for n=26)
+> + for (char ch = 'A' + i; ch < 'A' + n; ch++) {   // Strict '<' stops cleanly at 'A' + n - 1
+> -     cout << 'A' + i << " ";                     // Bug: promotes char + int -> prints 65, 66...
+> -     cout << ch;                                 // Bug: omits required space after each letter
+> +     cout << ch << " ";                          // Prints letter + trailing space
+>   }
+> ```
 4. **Trailing Space Requirement:**
    - Automated judges for this problem explicitly expect **one space after every letter, including the last letter of each row**. Removing the trailing space can cause a Presentation Error or Wrong Answer.
 5. **Printing Numbers Instead of Letters:**
