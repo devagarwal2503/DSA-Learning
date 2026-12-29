@@ -51,13 +51,25 @@ This pattern combines two classic building blocks:
 1. **Centered Pyramid Alignment (from Pattern 7):** Row `i` (0-indexed) has `N - i - 1` leading spaces and `2 * i + 1` total printed characters.
 2. **Palindromic Character Sequence:** Instead of printing identical stars, each row climbs alphabetically from `'A'` up to the peak letter `'A' + i`, and then mirrors back down to `'A'`.
 
-```text
-Visualizing Symmetry for N = 4 (`.` represents a leading space):
+![Pattern 17 centered alphabet pyramid symmetry and breakpoint for N = 4](./assets/17_pattern_17_alpha_hill.svg)
 
-Row i=0:  . . . [ A ]               -> 3 spaces | 0 asc | peak 'A' | 0 desc  (len = 1)
-Row i=1:  . . [ A  B  A ]           -> 2 spaces | 1 asc | peak 'B' | 1 desc  (len = 3)
-Row i=2:  . [ A  B  C  B  A ]       -> 1 space  | 2 asc | peak 'C' | 2 desc  (len = 5)
-Row i=3:  [ A  B  C  D  C  B  A ]   -> 0 spaces | 3 asc | peak 'D' | 3 desc  (len = 7)
+```mermaid
+flowchart TD
+    A["Start: Read N (1 to 26)"] --> B["Outer loop: row i = 0 .. N - 1"]
+    B --> C["Print N - i - 1 leading spaces"]
+    C --> D["Reset ch = 'A', breakpoint = (2 * i + 1) / 2"]
+    D --> E["Inner loop: j = 1 .. 2 * i + 1"]
+    E --> F["Print ch"]
+    F --> G{"j <= breakpoint?"}
+    G -- Yes --> H["ch++ (climb to peak)"]
+    G -- No --> I["ch-- (mirror down)"]
+    H --> J{"More chars in row?"}
+    I --> J
+    J -- Yes --> E
+    J -- No --> K["Print newline '\\n'"]
+    K --> L{"i + 1 < N?"}
+    L -- Yes --> B
+    L -- No --> M["Done: N^2 letters + N*(N-1)/2 spaces"]
 ```
 
 ### Key Insight: The Breakpoint
@@ -70,6 +82,7 @@ For any 0-indexed row `i`:
   - If `j <= breakpoint`, we are before (or just leaving) the peak: increment `ch++`.
   - Otherwise (`j > breakpoint`), we have printed the peak and are descending: decrement `ch--`.
 
+> [!IMPORTANT]
 > **Why print `ch` before modifying it?**  
 > On step `j = breakpoint + 1` (the exact peak position), we print the peak letter `'A' + i` and then hit the `else` branch to step `ch` down to `'A' + i - 1` for the next position.
 
@@ -165,7 +178,8 @@ This matches the classic pyramid template (`leading spaces` loop + `2 * i + 1` c
 | | | | `6` | `B` | `6 <= 3` (F) | `A` | |
 | | | | `7` | `A` | `7 <= 3` (F) | `@` (loop ends) | `"ABCDCBA"` |
 
-> Note: The trailing `ch--` on the final iteration (`j = 2 * i + 1`) turns `'A'` into `'@'` (ASCII 64), which is harmless because it is never printed and `ch` is reset to `'A'` at the start of the next row.
+> [!NOTE]
+> The trailing `ch--` on the final iteration (`j = 2 * i + 1`) turns `'A'` into `'@'` (ASCII 64), which is harmless because it is never printed and `ch` is reset to `'A'` at the start of the next row.
 
 #### Clean Commented C++ Code
 ```cpp
@@ -206,7 +220,7 @@ public:
 };
 
 int main() {
-    int n = 5;
+    int n = 5; // Output adds 5th row: ABCDEDCBA
     Solution sol;
     sol.pattern17(n);
     return 0;
@@ -237,6 +251,22 @@ int main() {
 1. **Off-by-one on `breakpoint` with 0-based vs 1-based `j`:**
    - If `j` starts at `1` (`1 <= j <= 2 * i + 1`), the condition must be `j <= breakpoint`.
    - If you instead write `j` starting at `0` (`0 <= j < 2 * i + 1`), the condition **must** change to `j < breakpoint`. Mixing them up duplicates the peak or shifts the palindrome!
+
+> [!WARNING]
+> **Two classic bugs in the inner loop:**
+> ```diff
+> - char ch = 'A';                     // Bug: outside outer loop -> row 1 starts at '@'
+>   for (int i = 0; i < n; i++) {
+> +     char ch = 'A';                 // Reset every row
+>       int breakpoint = (2 * i + 1) / 2;
+>       for (int j = 0; j < 2 * i + 1; j++) {
+>           cout << ch;
+> -         if (j <= breakpoint) ch++; // Bug: 0-indexed j needs `<`, not `<=`
+> +         if (j < breakpoint) ch++;  // Fixed for 0-indexed j (or keep `<=` with j = 1)
+>           else ch--;
+>       }
+>   }
+> ```
 2. **Minimum input `N = 1`:**
    - Row `0`: `0` spaces, `breakpoint = 0`, `2 * 0 + 1 = 1` letter -> prints `"A"`. Both approaches handle this cleanly.
 3. **Maximum input `N = 26`:**

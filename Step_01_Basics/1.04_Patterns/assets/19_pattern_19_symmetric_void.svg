@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" role="img" aria-label="Pattern 19 symmetric void star pattern for n equals 4 showing 8 by 8 matrix, mirror line duplicating middle rows, conservation invariant, and iniS reset">
+  <defs>
+    <style>
+      .card { fill: #0d1117; stroke: #30363d; stroke-width: 1.5; }
+      .panel { fill: #161b22; stroke: #30363d; stroke-width: 1; }
+      .title { fill: #e6edf3; font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 16px; font-weight: 700; }
+      .subtitle { fill: #8b949e; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }
+      .axis { fill: #8b949e; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 600; }
+      .panel-title { fill: #e6edf3; font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; }
+      .mono-sm { fill: #c9d1d9; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; }
+      .muted { fill: #8b949e; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; }
+      .meta-u { fill: #79c0ff; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 600; }
+      .meta-l { fill: #7ee787; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 600; }
+      .purple { fill: #d2a8ff; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 700; }
+      .warn { fill: #ffa198; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 600; }
+      .divider { stroke: #30363d; stroke-width: 1; }
+      .mirror-line { stroke: #d2a8ff; stroke-width: 1.4; stroke-dasharray: 5 3; opacity: 0.85; }
+      .mirror-bg { fill: #2d1f47; stroke: #d2a8ff; stroke-width: 1; }
+
+      .c-u { fill: #132a46; stroke: #58a6ff; stroke-width: 1.2; }
+      .c-l { fill: #132f20; stroke: #3fb950; stroke-width: 1.2; }
+      .c-sp { fill: #11161d; stroke: #21262d; stroke-width: 1; stroke-dasharray: 2 2; }
+      .t-u { fill: #79c0ff; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; font-weight: 700; text-anchor: middle; }
+      .t-l { fill: #7ee787; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; font-weight: 700; text-anchor: middle; }
+
+      @keyframes r0A { 0%, 8% { opacity: 1; } 10%, 92% { opacity: 1; } 97%, 100% { opacity: 0.25; } }
+      @keyframes r1A { 0%, 8% { opacity: 0.22; } 12%, 92% { opacity: 1; } 97%, 100% { opacity: 0.22; } }
+      @keyframes r2A { 0%, 18% { opacity: 0.22; } 22%, 92% { opacity: 1; } 97%, 100% { opacity: 0.22; } }
+      @keyframes r3A { 0%, 28% { opacity: 0.22; } 32%, 92% { opacity: 1; } 97%, 100% { opacity: 0.22; } }
+      @keyframes r4A { 0%, 40% { opacity: 0.22; } 44%, 92% { opacity: 1; } 97%, 100% { opacity: 0.22; } }
+      @keyframes r5A { 0%, 50% { opacity: 0.22; } 54%, 92% { opacity: 1; } 97%, 100% { opacity: 0.22; } }
+      @keyframes r6A { 0%, 60% { opacity: 0.22; } 64%, 92% { opacity: 1; } 97%, 100% { opacity: 0.22; } }
+      @keyframes r7A { 0%, 70% { opacity: 0.22; } 74%, 92% { opacity: 1; } 97%, 100% { opacity: 0.22; } }
+
+      .r0 { animation: r0A 7s infinite ease-in-out; }
+      .r1 { animation: r1A 7s infinite ease-in-out; }
+      .r2 { animation: r2A 7s infinite ease-in-out; }
+      .r3 { animation: r3A 7s infinite ease-in-out; }
+      .r4 { animation: r4A 7s infinite ease-in-out; }
+      .r5 { animation: r5A 7s infinite ease-in-out; }
+      .r6 { animation: r6A 7s infinite ease-in-out; }
+      .r7 { animation: r7A 7s infinite ease-in-out; }
+
+      @media (prefers-reduced-motion: reduce) {
+        .r0, .r1, .r2, .r3, .r4, .r5, .r6, .r7 { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect class="card" x="1" y="1" width="798" height="318" rx="12" />
+
+  <!-- Header -->
+  <text class="title" x="26" y="30">Pattern 19 — Symmetric Star Void (n = 4, 8 × 8)</text>
+  <text class="subtitle" x="26" y="49">2 * S + G = 2 * n   |   Upper: S shrinks (4..1), G grows (0..6)   |   Lower: mirror printed twice</text>
+  <line class="divider" x1="24" y1="61" x2="776" y2="61" />
+
+  <!-- Column Headers -->
+  <text class="axis" x="50" y="78" text-anchor="middle">row</text>
+  <text class="axis" x="96" y="78" text-anchor="middle">0</text>
+  <text class="axis" x="132" y="78" text-anchor="middle">1</text>
+  <text class="axis" x="168" y="78" text-anchor="middle">2</text>
+  <text class="axis" x="204" y="78" text-anchor="middle">3</text>
+  <text class="axis" x="240" y="78" text-anchor="middle">4</text>
+  <text class="axis" x="276" y="78" text-anchor="middle">5</text>
+  <text class="axis" x="312" y="78" text-anchor="middle">6</text>
+  <text class="axis" x="348" y="78" text-anchor="middle">7</text>
+  <text class="axis" x="378" y="78">S / G</text>
+
+  <!-- UPPER HALF (blue) -->
+  <!-- r0: ******** -->
+  <text class="axis" x="50" y="99" text-anchor="middle">r0</text>
+  <g class="r0">
+    <rect class="c-u" x="80" y="84" width="32" height="22" rx="4" /><text class="t-u" x="96" y="101">*</text>
+    <rect class="c-u" x="116" y="84" width="32" height="22" rx="4" /><text class="t-u" x="132" y="101">*</text>
+    <rect class="c-u" x="152" y="84" width="32" height="22" rx="4" /><text class="t-u" x="168" y="101">*</text>
+    <rect class="c-u" x="188" y="84" width="32" height="22" rx="4" /><text class="t-u" x="204" y="101">*</text>
+    <rect class="c-u" x="224" y="84" width="32" height="22" rx="4" /><text class="t-u" x="240" y="101">*</text>
+    <rect class="c-u" x="260" y="84" width="32" height="22" rx="4" /><text class="t-u" x="276" y="101">*</text>
+    <rect class="c-u" x="296" y="84" width="32" height="22" rx="4" /><text class="t-u" x="312" y="101">*</text>
+    <rect class="c-u" x="332" y="84" width="32" height="22" rx="4" /><text class="t-u" x="348" y="101">*</text>
+    <text class="meta-u" x="378" y="99">S=4 G=0</text>
+  </g>
+
+  <!-- r1: ***  *** -->
+  <text class="axis" x="50" y="125" text-anchor="middle">r1</text>
+  <g class="r1">
+    <rect class="c-u" x="80" y="110" width="32" height="22" rx="4" /><text class="t-u" x="96" y="127">*</text>
+    <rect class="c-u" x="116" y="110" width="32" height="22" rx="4" /><text class="t-u" x="132" y="127">*</text>
+    <rect class="c-u" x="152" y="110" width="32" height="22" rx="4" /><text class="t-u" x="168" y="127">*</text>
+    <rect class="c-sp" x="188" y="110" width="32" height="22" rx="4" />
+    <rect class="c-sp" x="224" y="110" width="32" height="22" rx="4" />
+    <rect class="c-u" x="260" y="110" width="32" height="22" rx="4" /><text class="t-u" x="276" y="127">*</text>
+    <rect class="c-u" x="296" y="110" width="32" height="22" rx="4" /><text class="t-u" x="312" y="127">*</text>
+    <rect class="c-u" x="332" y="110" width="32" height="22" rx="4" /><text class="t-u" x="348" y="127">*</text>
+    <text class="meta-u" x="378" y="125">S=3 G=2</text>
+  </g>
+
+  <!-- r2: **    ** -->
+  <text class="axis" x="50" y="151" text-anchor="middle">r2</text>
+  <g class="r2">
+    <rect class="c-u" x="80" y="136" width="32" height="22" rx="4" /><text class="t-u" x="96" y="153">*</text>
+    <rect class="c-u" x="116" y="136" width="32" height="22" rx="4" /><text class="t-u" x="132" y="153">*</text>
+    <rect class="c-sp" x="152" y="136" width="32" height="22" rx="4" />
+    <rect class="c-sp" x="188" y="136" width="32" height="22" rx="4" />
+    <rect class="c-sp" x="224" y="136" width="32" height="22" rx="4" />
+    <rect class="c-sp" x="260" y="136" width="32" height="22" rx="4" />
+    <rect class="c-u" x="296" y="136" width="32" height="22" rx="4" /><text class="t-u" x="312" y="153">*</text>
+    <rect class="c-u" x="332" y="136" width="32" height="22" rx="4" /><text class="t-u" x="348" y="153">*</text>
+    <text class="meta-u" x="378" y="151">S=2 G=4</text>
+  </g>
+
+  <!-- r3: *      * -->
+  <text class="axis" x="50" y="177" text-anchor="middle">r3</text>
+  <g class="r3">
+    <rect class="c-u" x="80" y="162" width="32" height="22" rx="4" /><text class="t-u" x="96" y="179">*</text>
+    <rect class="c-sp" x="116" y="162" width="32" height="22" rx="4" />
+    <rect class="c-sp" x="152" y="162" width="32" height="22" rx="4" />
+    <rect class="c-sp" x="188" y="162" width="32" height="22" rx="4" />
+    <rect class="c-sp" x="224" y="162" width="32" height="22" rx="4" />
+    <rect class="c-sp" x="260" y="162" width="32" height="22" rx="4" />
+    <rect class="c-sp" x="296" y="162" width="32" height="22" rx="4" />
+    <rect class="c-u" x="332" y="162" width="32" height="22" rx="4" /><text class="t-u" x="348" y="179">*</text>
+    <text class="meta-u" x="378" y="177">S=1 G=6</text>
+  </g>
+
+  <!-- Mirror Line -->
+  <line class="mirror-line" x1="26" y1="191" x2="432" y2="191" />
+  <rect class="mirror-bg" x="192" y="184" width="60" height="14" rx="4" />
+  <text class="purple" x="222" y="194" text-anchor="middle">MIRROR</text>
+
+  <!-- LOWER HALF (green) -->
+  <!-- r4: *      * -->
+  <text class="axis" x="50" y="213" text-anchor="middle">r4</text>
+  <g class="r4">
+    <rect class="c-l" x="80" y="198" width="32" height="22" rx="4" /><text class="t-l" x="96" y="215">*</text>
+    <rect class="c-sp" x="116" y="198" width="32" height="22" rx="4" />
+    <rect class="c-sp" x="152" y="198" width="32" height="22" rx="4" />
+    <rect class="c-sp" x="188" y="198" width="32" height="22" rx="4" />
+    <rect class="c-sp" x="224" y="198" width="32" height="22" rx="4" />
+    <rect class="c-sp" x="260" y="198" width="32" height="22" rx="4" />
+    <rect class="c-sp" x="296" y="198" width="32" height="22" rx="4" />
+    <rect class="c-l" x="332" y="198" width="32" height="22" rx="4" /><text class="t-l" x="348" y="215">*</text>
+    <text class="meta-l" x="378" y="213">S=1 G=6</text>
+  </g>
+
+  <!-- r5: **    ** -->
+  <text class="axis" x="50" y="239" text-anchor="middle">r5</text>
+  <g class="r5">
+    <rect class="c-l" x="80" y="224" width="32" height="22" rx="4" /><text class="t-l" x="96" y="241">*</text>
+    <rect class="c-l" x="116" y="224" width="32" height="22" rx="4" /><text class="t-l" x="132" y="241">*</text>
+    <rect class="c-sp" x="152" y="224" width="32" height="22" rx="4" />
+    <rect class="c-sp" x="188" y="224" width="32" height="22" rx="4" />
+    <rect class="c-sp" x="224" y="224" width="32" height="22" rx="4" />
+    <rect class="c-sp" x="260" y="224" width="32" height="22" rx="4" />
+    <rect class="c-l" x="296" y="224" width="32" height="22" rx="4" /><text class="t-l" x="312" y="241">*</text>
+    <rect class="c-l" x="332" y="224" width="32" height="22" rx="4" /><text class="t-l" x="348" y="241">*</text>
+    <text class="meta-l" x="378" y="239">S=2 G=4</text>
+  </g>
+
+  <!-- r6: ***  *** -->
+  <text class="axis" x="50" y="265" text-anchor="middle">r6</text>
+  <g class="r6">
+    <rect class="c-l" x="80" y="250" width="32" height="22" rx="4" /><text class="t-l" x="96" y="267">*</text>
+    <rect class="c-l" x="116" y="250" width="32" height="22" rx="4" /><text class="t-l" x="132" y="267">*</text>
+    <rect class="c-l" x="152" y="250" width="32" height="22" rx="4" /><text class="t-l" x="168" y="267">*</text>
+    <rect class="c-sp" x="188" y="250" width="32" height="22" rx="4" />
+    <rect class="c-sp" x="224" y="250" width="32" height="22" rx="4" />
+    <rect class="c-l" x="260" y="250" width="32" height="22" rx="4" /><text class="t-l" x="276" y="267">*</text>
+    <rect class="c-l" x="296" y="250" width="32" height="22" rx="4" /><text class="t-l" x="312" y="267">*</text>
+    <rect class="c-l" x="332" y="250" width="32" height="22" rx="4" /><text class="t-l" x="348" y="267">*</text>
+    <text class="meta-l" x="378" y="265">S=3 G=2</text>
+  </g>
+
+  <!-- r7: ******** -->
+  <text class="axis" x="50" y="291" text-anchor="middle">r7</text>
+  <g class="r7">
+    <rect class="c-l" x="80" y="276" width="32" height="22" rx="4" /><text class="t-l" x="96" y="293">*</text>
+    <rect class="c-l" x="116" y="276" width="32" height="22" rx="4" /><text class="t-l" x="132" y="293">*</text>
+    <rect class="c-l" x="152" y="276" width="32" height="22" rx="4" /><text class="t-l" x="168" y="293">*</text>
+    <rect class="c-l" x="188" y="276" width="32" height="22" rx="4" /><text class="t-l" x="204" y="293">*</text>
+    <rect class="c-l" x="224" y="276" width="32" height="22" rx="4" /><text class="t-l" x="240" y="293">*</text>
+    <rect class="c-l" x="260" y="276" width="32" height="22" rx="4" /><text class="t-l" x="276" y="293">*</text>
+    <rect class="c-l" x="296" y="276" width="32" height="22" rx="4" /><text class="t-l" x="312" y="293">*</text>
+    <rect class="c-l" x="332" y="276" width="32" height="22" rx="4" /><text class="t-l" x="348" y="293">*</text>
+    <text class="meta-l" x="378" y="291">S=4 G=0</text>
+  </g>
+
+  <!-- Vertical Divider -->
+  <line class="divider" x1="448" y1="74" x2="448" y2="300" />
+
+  <!-- Right Panel Top: Conservation Invariant & iniS Reset -->
+  <rect class="panel" x="466" y="76" width="310" height="108" rx="8" />
+  <text class="panel-title" x="482" y="96">Invariant &amp; iniS State (n = 4)</text>
+  <text class="mono-sm" x="482" y="116">2 * S + G = 2 * n = 8  (constant width)</text>
+  <text class="meta-u" x="482" y="135">Upper iniS : 0 → 2 → 4 → 6  (exit = 8)</text>
+  <text class="warn" x="482" y="152">Reset iniS : 2 * 4 - 2 = 6  (repeats r3)</text>
+  <text class="meta-l" x="482" y="169">Lower iniS : 6 → 4 → 2 → 0  (exit = -2)</text>
+
+  <!-- Right Panel Bottom: Unified Formula Shortcut -->
+  <rect class="panel" x="466" y="196" width="310" height="102" rx="8" />
+  <text class="panel-title" x="482" y="216">Unified Formula (Single Loop)</text>
+  <text class="mono-sm" x="482" y="236">row = 0 .. 2 * n - 1</text>
+  <text class="mono-sm" x="482" y="253">stars = (row &lt; n) ? (n-row) : (row-n+1)</text>
+  <text class="mono-sm" x="482" y="270">spaces = 2 * (n - stars)</text>
+  <text class="muted" x="482" y="288">n = 1: "**" &amp; "**" (2 rows) | O(N^2) / O(1)</text>
+</svg>

@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" role="img" aria-label="Pattern 18 reverse alphabet triangle for n equals 4 showing suffixes anchored at D mapping to left-aligned output with trailing spaces">
+  <defs>
+    <style>
+      .card { fill: #0d1117; stroke: #30363d; stroke-width: 1.5; }
+      .panel { fill: #161b22; stroke: #30363d; stroke-width: 1; }
+      .title { fill: #e6edf3; font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 16px; font-weight: 700; }
+      .subtitle { fill: #8b949e; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }
+      .axis { fill: #8b949e; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; font-weight: 600; }
+      .pin-hdr { fill: #d2a8ff; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 700; }
+      .col0-hdr { fill: #3fb950; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 700; }
+      .panel-title { fill: #e6edf3; font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; }
+      .mono-sm { fill: #c9d1d9; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; }
+      .muted { fill: #8b949e; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; }
+      .ok { fill: #3fb950; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; font-weight: 700; }
+      .accent { fill: #79c0ff; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; font-weight: 700; }
+      .divider { stroke: #30363d; stroke-width: 1; }
+      .pin-line { stroke: #d2a8ff; stroke-width: 1.5; stroke-dasharray: 4 3; opacity: 0.65; }
+      .col0-line { stroke: #3fb950; stroke-width: 1.3; stroke-dasharray: 3 3; opacity: 0.7; }
+
+      .c-dim { fill: #11161d; stroke: #2b323b; stroke-width: 1; stroke-dasharray: 3 3; }
+      .c-start { fill: #132a46; stroke: #58a6ff; stroke-width: 1.5; }
+      .c-mid { fill: #132f20; stroke: #3fb950; stroke-width: 1.4; }
+      .c-end { fill: #2d1f47; stroke: #d2a8ff; stroke-width: 1.6; }
+      .c-sp { fill: #3d1e1c; stroke: #f78166; stroke-width: 0.9; opacity: 0.9; }
+
+      .t-dim { fill: #484f58; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; text-anchor: middle; }
+      .t-start { fill: #79c0ff; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 700; text-anchor: middle; }
+      .t-mid { fill: #7ee787; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 700; text-anchor: middle; }
+      .t-end { fill: #e2c5ff; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 700; text-anchor: middle; }
+      .t-out { fill: #e6edf3; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 700; text-anchor: middle; }
+      .t-sp { fill: #ffa198; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 700; text-anchor: middle; }
+
+      @keyframes r0Anim { 0%, 16% { opacity: 1; } 18%, 90% { opacity: 1; } 96%, 100% { opacity: 0.25; } }
+      @keyframes r1Anim { 0%, 16% { opacity: 0.22; } 20%, 90% { opacity: 1; } 96%, 100% { opacity: 0.22; } }
+      @keyframes r2Anim { 0%, 36% { opacity: 0.22; } 40%, 90% { opacity: 1; } 96%, 100% { opacity: 0.22; } }
+      @keyframes r3Anim { 0%, 56% { opacity: 0.22; } 60%, 90% { opacity: 1; } 96%, 100% { opacity: 0.22; } }
+
+      .r0 { animation: r0Anim 7s infinite ease-in-out; }
+      .r1 { animation: r1Anim 7s infinite ease-in-out; }
+      .r2 { animation: r2Anim 7s infinite ease-in-out; }
+      .r3 { animation: r3Anim 7s infinite ease-in-out; }
+
+      @media (prefers-reduced-motion: reduce) {
+        .r0, .r1, .r2, .r3 { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect class="card" x="1" y="1" width="798" height="318" rx="12" />
+
+  <!-- Header -->
+  <text class="title" x="26" y="30">Pattern 18 — Reverse Alphabet Triangle (n = 4)</text>
+  <text class="subtitle" x="26" y="49">i = n - 1 .. 0  |  start = 'A' + i (moves left)  |  end = 'A' + n - 1 (pinned at 'D')</text>
+  <line class="divider" x1="24" y1="61" x2="776" y2="61" />
+
+  <!-- Left Panel: Expanding Suffix Window -->
+  <text class="panel-title" x="26" y="82">Conceptual Suffix Slice</text>
+  <text class="pin-hdr" x="326" y="75" text-anchor="middle">FIXED END</text>
+  <text class="axis" x="64" y="92" text-anchor="middle">row (i)</text>
+  <text class="axis" x="140" y="92" text-anchor="middle">idx 0</text>
+  <text class="axis" x="202" y="92" text-anchor="middle">idx 1</text>
+  <text class="axis" x="264" y="92" text-anchor="middle">idx 2</text>
+  <text class="pin-hdr" x="326" y="92" text-anchor="middle">idx 3</text>
+
+  <!-- Fixed end guide -->
+  <line class="pin-line" x1="360" y1="96" x2="360" y2="278" />
+  <text class="pin-hdr" x="368" y="191">D</text>
+
+  <!-- Row 0 (i=3): . . . D -->
+  <text class="axis" x="64" y="122" text-anchor="middle">r0 (i=3)</text>
+  <g class="r0">
+    <rect class="c-dim" x="114" y="100" width="52" height="34" rx="6" />
+    <text class="t-dim" x="140" y="121">A</text>
+    <rect class="c-dim" x="176" y="100" width="52" height="34" rx="6" />
+    <text class="t-dim" x="202" y="121">B</text>
+    <rect class="c-dim" x="238" y="100" width="52" height="34" rx="6" />
+    <text class="t-dim" x="264" y="121">C</text>
+    <rect class="c-end" x="300" y="100" width="52" height="34" rx="6" />
+    <text class="t-end" x="326" y="122">D</text>
+  </g>
+
+  <!-- Row 1 (i=2): . . C D -->
+  <text class="axis" x="64" y="168" text-anchor="middle">r1 (i=2)</text>
+  <g class="r1">
+    <rect class="c-dim" x="114" y="146" width="52" height="34" rx="6" />
+    <text class="t-dim" x="140" y="167">A</text>
+    <rect class="c-dim" x="176" y="146" width="52" height="34" rx="6" />
+    <text class="t-dim" x="202" y="167">B</text>
+    <rect class="c-start" x="238" y="146" width="52" height="34" rx="6" />
+    <text class="t-start" x="264" y="168">C</text>
+    <rect class="c-end" x="300" y="146" width="52" height="34" rx="6" />
+    <text class="t-end" x="326" y="168">D</text>
+  </g>
+
+  <!-- Row 2 (i=1): . B C D -->
+  <text class="axis" x="64" y="214" text-anchor="middle">r2 (i=1)</text>
+  <g class="r2">
+    <rect class="c-dim" x="114" y="192" width="52" height="34" rx="6" />
+    <text class="t-dim" x="140" y="213">A</text>
+    <rect class="c-start" x="176" y="192" width="52" height="34" rx="6" />
+    <text class="t-start" x="202" y="214">B</text>
+    <rect class="c-mid" x="238" y="192" width="52" height="34" rx="6" />
+    <text class="t-mid" x="264" y="214">C</text>
+    <rect class="c-end" x="300" y="192" width="52" height="34" rx="6" />
+    <text class="t-end" x="326" y="214">D</text>
+  </g>
+
+  <!-- Row 3 (i=0): A B C D -->
+  <text class="axis" x="64" y="260" text-anchor="middle">r3 (i=0)</text>
+  <g class="r3">
+    <rect class="c-start" x="114" y="238" width="52" height="34" rx="6" />
+    <text class="t-start" x="140" y="260">A</text>
+    <rect class="c-mid" x="176" y="238" width="52" height="34" rx="6" />
+    <text class="t-mid" x="202" y="260">B</text>
+    <rect class="c-mid" x="238" y="238" width="52" height="34" rx="6" />
+    <text class="t-mid" x="264" y="260">C</text>
+    <rect class="c-end" x="300" y="238" width="52" height="34" rx="6" />
+    <text class="t-end" x="326" y="260">D</text>
+  </g>
+
+  <!-- Legend -->
+  <rect class="c-start" x="30" y="287" width="11" height="11" rx="2" />
+  <text class="muted" x="46" y="296">start ('A'+i)</text>
+  <rect class="c-mid" x="138" y="287" width="11" height="11" rx="2" />
+  <text class="muted" x="154" y="296">walk ++</text>
+  <rect class="c-end" x="216" y="287" width="11" height="11" rx="2" />
+  <text class="muted" x="232" y="296">fixed end ('A'+n-1)</text>
+
+  <!-- Vertical Divider -->
+  <line class="divider" x1="414" y1="74" x2="414" y2="300" />
+
+  <!-- Right Panel Top: Actual Left-Aligned Output -->
+  <rect class="panel" x="430" y="76" width="346" height="128" rx="8" />
+  <text class="panel-title" x="446" y="96">Actual Output (Left-Aligned, NO Leading Spaces)</text>
+  <text class="col0-hdr" x="454" y="110">col 0</text>
+  <line class="col0-line" x1="454" y1="114" x2="454" y2="196" />
+
+  <!-- Output Row 0: D · -->
+  <g class="r0">
+    <rect class="c-end" x="460" y="116" width="26" height="18" rx="4" />
+    <text class="t-out" x="473" y="129">D</text>
+    <rect class="c-sp" x="489" y="116" width="12" height="18" rx="3" />
+    <text class="t-sp" x="495" y="129">·</text>
+    <text class="muted" x="668" y="129">i=3 (1 letter)</text>
+  </g>
+
+  <!-- Output Row 1: C · D · -->
+  <g class="r1">
+    <rect class="c-start" x="460" y="137" width="26" height="18" rx="4" />
+    <text class="t-out" x="473" y="150">C</text>
+    <rect class="c-sp" x="489" y="137" width="12" height="18" rx="3" />
+    <text class="t-sp" x="495" y="150">·</text>
+    <rect class="c-end" x="505" y="137" width="26" height="18" rx="4" />
+    <text class="t-out" x="518" y="150">D</text>
+    <rect class="c-sp" x="534" y="137" width="12" height="18" rx="3" />
+    <text class="t-sp" x="540" y="150">·</text>
+    <text class="muted" x="668" y="150">i=2 (2 letters)</text>
+  </g>
+
+  <!-- Output Row 2: B · C · D · -->
+  <g class="r2">
+    <rect class="c-start" x="460" y="158" width="26" height="18" rx="4" />
+    <text class="t-out" x="473" y="171">B</text>
+    <rect class="c-sp" x="489" y="158" width="12" height="18" rx="3" />
+    <text class="t-sp" x="495" y="171">·</text>
+    <rect class="c-mid" x="505" y="158" width="26" height="18" rx="4" />
+    <text class="t-out" x="518" y="171">C</text>
+    <rect class="c-sp" x="534" y="158" width="12" height="18" rx="3" />
+    <text class="t-sp" x="540" y="171">·</text>
+    <rect class="c-end" x="550" y="158" width="26" height="18" rx="4" />
+    <text class="t-out" x="563" y="171">D</text>
+    <rect class="c-sp" x="579" y="158" width="12" height="18" rx="3" />
+    <text class="t-sp" x="585" y="171">·</text>
+    <text class="muted" x="668" y="171">i=1 (3 letters)</text>
+  </g>
+
+  <!-- Output Row 3: A · B · C · D · -->
+  <g class="r3">
+    <rect class="c-start" x="460" y="179" width="26" height="18" rx="4" />
+    <text class="t-out" x="473" y="192">A</text>
+    <rect class="c-sp" x="489" y="179" width="12" height="18" rx="3" />
+    <text class="t-sp" x="495" y="192">·</text>
+    <rect class="c-mid" x="505" y="179" width="26" height="18" rx="4" />
+    <text class="t-out" x="518" y="192">B</text>
+    <rect class="c-sp" x="534" y="179" width="12" height="18" rx="3" />
+    <text class="t-sp" x="540" y="192">·</text>
+    <rect class="c-mid" x="550" y="179" width="26" height="18" rx="4" />
+    <text class="t-out" x="563" y="192">C</text>
+    <rect class="c-sp" x="579" y="179" width="12" height="18" rx="3" />
+    <text class="t-sp" x="585" y="192">·</text>
+    <rect class="c-end" x="595" y="179" width="26" height="18" rx="4" />
+    <text class="t-out" x="608" y="192">D</text>
+    <rect class="c-sp" x="624" y="179" width="12" height="18" rx="3" />
+    <text class="t-sp" x="630" y="192">·</text>
+    <text class="muted" x="668" y="192">i=0 (4 letters)</text>
+  </g>
+
+  <!-- Right Panel Bottom: Anchor Comparison + Space Rule -->
+  <rect class="panel" x="430" y="216" width="346" height="80" rx="8" />
+  <text class="panel-title" x="446" y="236">Pattern 14 vs Pattern 18 &amp; Space Rule</text>
+  <text class="mono-sm" x="446" y="255"><tspan class="accent">P14:</tspan> start='A' (fixed), end grows  → A / AB / ABC</text>
+  <text class="mono-sm" x="446" y="271"><tspan class="ok">P18:</tspan> end='A'+n-1 (fixed), start--  → D / CD / BCD</text>
+  <text class="muted" x="446" y="287"><tspan class="t-sp" text-anchor="start">·</tspan> = required space after every letter (incl. last)</text>
+</svg>

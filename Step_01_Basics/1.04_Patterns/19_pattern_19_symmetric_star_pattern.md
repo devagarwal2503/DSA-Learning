@@ -76,21 +76,12 @@ Whenever **1 star is removed** from the left group and **1 star is removed** fro
 ### Vertical Symmetry (Two Identical-Size Halves)
 Split the `2 * n` rows right down the horizontal center into two halves of `n` rows each:
 
-```text
-n = 3 (6 rows x 6 cols)
+![Pattern 19 symmetric void star pattern matrix for n = 4 showing mirror line and iniS state](./assets/19_pattern_19_symmetric_void.svg)
 
-Row 0: ***|***   (S=3, G=0)  \
-Row 1: ** | **   (S=2, G=2)   > Upper Half: S shrinks (n -> 1), G grows (0 -> 2n-2)
-Row 2: *  |  *   (S=1, G=4)  /
--------+-------  <-- Mirror line (both narrowest rows are printed!)
-Row 3: *  |  *   (S=1, G=4)  \
-Row 4: ** | **   (S=2, G=2)   > Lower Half: S grows (1 -> n), G shrinks (2n-2 -> 0)
-Row 5: ***|***   (S=3, G=0)  /
-```
-
-Notice the crucial detail at the mirror line:
-- The **last row of the upper half** and the **first row of the lower half** are **identical** (`*` + `2 * (n - 1)` spaces + `*`).
-- **Both rows are printed**, which is why the total row count is `2 * n` instead of `2 * n - 1`.
+> [!IMPORTANT]
+> **Two rules lock this pattern together:**
+> - **Conservation invariant:** `2 * S + G = 2 * n` on every row — losing `1` star from each wing adds `2` spaces in the middle.
+> - **Duplicate mirror row:** The last upper row and first lower row are identical (`*` + `2 * (n - 1)` spaces + `*`), and **both are printed**, giving `2 * n` rows instead of `2 * n - 1`.
 
 ---
 
@@ -185,6 +176,22 @@ Build the pattern in **two halves of `n` rows each**, using a running variable `
    - Reset `iniS = 2 * n - 2` (widest gap: full width `2 * n` minus the `2` end stars).
    - Print `i` stars (left), `iniS` spaces (middle), and `i` stars (right).
    - Decrement `iniS -= 2` after each row.
+
+```mermaid
+flowchart TD
+    A["Start: Read n, set iniS = 0"] --> B["Upper Half: i = 0 .. n - 1"]
+    B --> C["Print (n - i) '*' + iniS ' ' + (n - i) '*'"]
+    C --> D["iniS += 2, print '\\n'"]
+    D --> E{"i + 1 < n?"}
+    E -- Yes --> B
+    E -- No --> F["Reset iniS = 2 * n - 2 (exited at 2 * n!)"]
+    F --> G["Lower Half: i = 1 .. n"]
+    G --> H["Print i '*' + iniS ' ' + i '*'"]
+    H --> I["iniS -= 2, print '\\n'"]
+    I --> J{"i + 1 <= n?"}
+    J -- Yes --> G
+    J -- No --> K["Done: 2 * n rows x 2 * n cols"]
+```
 
 #### Step-by-Step Dry Run (`n = 3`)
 
@@ -365,6 +372,17 @@ int main() {
    - A very common mistake is starting the lower half at `i = 2` or stopping the upper half at `i < n - 1`, which outputs `2 * n - 1` rows instead of `2 * n`. This pattern explicitly requires **both** narrowest middle rows.
 3. **Wrong `iniS` reset value:**
    - After the upper half finishes, `iniS` has been incremented to `2 * n` (one step past the widest gap). You **must** reset it to `2 * n - 2` before starting the lower half. Forgetting the reset — or resetting to `2 * n` — shifts the entire lower half out of alignment by `2` spaces.
+
+> [!WARNING]
+> **Three classic bugs in the two-half `iniS` implementation:**
+> ```diff
+> - iniS += 1;            // Bug: removing 1 star from EACH wing frees 2 spaces
+> + iniS += 2;
+> - // (forgot reset)     // Bug: iniS exited upper half at 2 * n, shifting lower half
+> + iniS = 2 * n - 2;     // Reset to widest valid gap (matches last upper row)
+> - for (int i = 2; i <= n; i++) {  // Bug: drops mirrored row -> 2*n - 1 rows
+> + for (int i = 1; i <= n; i++) {  // Prints both middle rows -> 2*n rows
+> ```
 4. **Updating `iniS` by `1` instead of `2`:**
    - Losing `1` star on the **left** AND `1` star on the **right** removes `2` stars per row. Updating `iniS` by `1` breaks the right edge of the rectangle.
 5. **Mixing up 0-based and 1-based bounds:**
