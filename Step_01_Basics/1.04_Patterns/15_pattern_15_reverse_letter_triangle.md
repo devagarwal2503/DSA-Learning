@@ -75,6 +75,18 @@ Row i = 1 (n = 4) needs k = 4 - 1 = 3 letters:
 
 If you mistakenly wrote `ch <= 'A' + (n - i)`, row `1` would run through offset `3` (`'D'`) and print `4` letters (`ABCD`) instead of `3` (`ABC`).
 
+```mermaid
+flowchart TD
+    O["Outer Loop (i = 0 to n - 1): Completed Rows"] --> I["Inner Loop (ch = 'A'; ch <= 'A' + (n - i - 1); ch++)"]
+    I --> P["Print ch (no spaces)"]
+    P --> I
+    I -- "ch > end" --> NL["Print '\\n' (next row drops 1 letter)"]
+    NL --> O
+```
+
+> [!IMPORTANT]
+> **Pattern 5 + Pattern 14 Hybrid:** Every row resets to `'A'` (offset `0`), while the ending character shrinks by `1` per row via `'A' + (n - i - 1)` (equivalently strict `ch < 'A' + (n - i)`).
+
 ---
 
 ## 3. Approaches
@@ -107,6 +119,8 @@ using namespace std;
 class Solution {
 public:
     void pattern15(int n) {
+        if (n <= 0) return;
+
         // Step 1: Build the longest row ('A' .. 'A' + n - 1).
         string row;
         row.reserve(n);
@@ -156,13 +170,8 @@ i | n - i | End char: 'A' + (n - i - 1) | Inner loop values of ch | Output line
 ```
 
 Visual sweep across the 2D character grid (`n = 4`):
-```text
-col ->   0   1   2   3
-row 0 : [A] [B] [C] [D]   (ch <= 'D')
-row 1 : [A] [B] [C]       (ch <= 'C')
-row 2 : [A] [B]           (ch <= 'B')
-row 3 : [A]               (ch <= 'A')
-```
+
+![Pattern 15 reverse letter triangle dry run for n = 4](./assets/15_pattern_15_reverse_alpha.svg)
 
 #### Clean Commented C++ Code
 ```cpp
@@ -198,6 +207,7 @@ int main() {
 - **Time Complexity:** `O(N^2)` — Total characters printed equals `N + (N - 1) + ... + 1 = N * (N + 1) / 2`. Dropping constants and lower-order terms gives `O(N^2)`.
 - **Space Complexity:** `O(1)` — Only two loop variables (`i` and `ch`) are used. Output goes straight to `stdout` without intermediate buffers.
 
+> [!TIP]
 > **Variant Note (Countdown Outer Loop):** You can avoid writing `n - i - 1` altogether by letting the outer loop count down the remaining row length directly:
 > ```cpp
 > for (int len = n; len >= 1; len--) {
@@ -226,6 +236,15 @@ int main() {
 1. **Off-by-one in upper bound (`n - i` vs `n - i - 1`):**
    - Using `ch <= 'A' + (n - i)` prints one extra letter per row (`n + 1` letters on row 0, ending at `'B'` on the last row instead of `'A'`).
    - Either use `ch <= 'A' + (n - i - 1)` **or** strict inequality `ch < 'A' + (n - i)`. Both produce exactly `n - i` characters.
+
+> [!WARNING]
+> **Upper-Bound Offset Fix (`- 1` or strict `<`):**
+> ```diff
+> - for (char ch = 'A'; ch <= 'A' + (n - i); ch++) {     // BUG: prints n - i + 1 letters
+> + for (char ch = 'A'; ch <= 'A' + (n - i - 1); ch++) { // FIX: prints n - i letters
+>       cout << ch;
+>   }
+> ```
 2. **Minimum input (`n = 1`):**
    - Outer loop executes once (`i = 0`). Inner loop bound is `'A' + (1 - 0 - 1) = 'A'`. Prints a single `'A'` followed by a newline.
 3. **Maximum input (`n = 26`):**
