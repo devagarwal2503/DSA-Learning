@@ -65,16 +65,20 @@ Every pattern problem becomes effortless when you decouple **shape (loop bounds)
    - The printed values do **not** reset when `i` increments.
    - Because the state (`num`) must survive across iterations of the outer loop, **`num` must be declared and initialized outside the outer loop**.
 
-```text
-Visualizing State Persistence (n = 4):
-
-Row i=1 (1 item)  : [1]                      -> num becomes 2
-Row i=2 (2 items) : [2] [3]                  -> num becomes 4
-Row i=3 (3 items) : [4] [5] [6]              -> num becomes 7
-Row i=4 (4 items) : [7] [8] [9] [10]         -> num becomes 11
-                     ^   ^   ^    ^
-                     Same variable `num` carried across line breaks
+```mermaid
+flowchart TD
+    INIT["int num = 1 (Initialized OUTSIDE Outer Loop)"] --> O["Outer Loop (i = 1 to n): Row Count"]
+    O --> IN["Inner Loop (j = 1 to i): Items in Row i"]
+    IN --> PR["Print num + ' ', then num = num + 1"]
+    PR --> IN
+    IN -- "j > i" --> NL["Print Newline (num preserves its value!)"]
+    NL --> O
 ```
+
+![Pattern 13 Floyd triangle dry run showing persistent counter num across rows](./assets/13_pattern_13_floyds_triangle.svg)
+
+> [!IMPORTANT]
+> **Geometry vs. State:** Loops (`i = 1..n`, `j = 1..i`) match Pattern 3 identically; moving `int num = 1;` *outside* the outer loop and printing `num++` is the only change that creates Floyd's Triangle.
 
 ---
 
@@ -241,6 +245,20 @@ int main() {
 1. **Declaring `num = 1` inside the outer loop (Most Common Mistake):**
    - If you put `int num = 1;` inside `for (int i = 1; i <= n; i++)`, the counter resets on every row and prints Pattern 3 (`1`, `1 2`, `1 2 3`) instead of Pattern 13 (`1`, `2 3`, `4 5 6`).
    - **Rule of thumb:** Anything that must carry across rows belongs *before* the outer loop.
+
+> [!WARNING]
+> **Variable Scope Placement Fix:**
+> ```diff
+> + int num = 1; // FIX: persists across every row break
+>   for (int i = 1; i <= n; i++) {
+> -     int num = 1; // BUG: resets every row (outputs Pattern 3 instead!)
+>       for (int j = 1; j <= i; j++) {
+>           cout << num << " ";
+>           num++;
+>       }
+>       cout << endl;
+>   }
+> ```
 
 2. **Trailing Space Requirement:**
    - The problem explicitly specifies: *print a single space after every number, including a trailing space after the last number in each row*.
