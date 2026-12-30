@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" role="img" aria-label="Pattern 21 hollow square star pattern for n equals 5 showing corner, edge, and interior cells governed by the 4-edge OR predicate">
+  <defs>
+    <style>
+      .card { fill: #0d1117; stroke: #30363d; stroke-width: 1.5; }
+      .panel { fill: #161b22; stroke: #30363d; stroke-width: 1; }
+      .title { fill: #e6edf3; font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 16px; font-weight: 700; }
+      .subtitle { fill: #8b949e; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }
+      .axis { fill: #8b949e; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; font-weight: 600; }
+      .panel-title { fill: #e6edf3; font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; }
+      .mono-sm { fill: #c9d1d9; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; }
+      .muted { fill: #8b949e; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.8px; }
+      .ok { fill: #7ee787; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; font-weight: 700; }
+      .accent { fill: #79c0ff; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; font-weight: 600; }
+      .purple { fill: #d2a8ff; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; font-weight: 600; }
+      .warn { fill: #ffa198; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.8px; font-weight: 600; }
+      .divider { stroke: #30363d; stroke-width: 1; }
+
+      .c-corner { fill: #2d1f47; stroke: #d2a8ff; stroke-width: 1.5; }
+      .c-edge { fill: #132a46; stroke: #58a6ff; stroke-width: 1.3; }
+      .c-in { fill: #11161d; stroke: #2b323b; stroke-width: 1; stroke-dasharray: 3 3; }
+
+      .t-corner { fill: #e2c5ff; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 16px; font-weight: 700; text-anchor: middle; }
+      .t-edge { fill: #79c0ff; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 16px; font-weight: 700; text-anchor: middle; }
+      .t-in { fill: #484f58; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; font-weight: 700; text-anchor: middle; }
+
+      @keyframes r0A { 0%, 14% { opacity: 1; } 16%, 90% { opacity: 1; } 96%, 100% { opacity: 0.28; } }
+      @keyframes r1A { 0%, 14% { opacity: 0.25; } 18%, 90% { opacity: 1; } 96%, 100% { opacity: 0.25; } }
+      @keyframes r2A { 0%, 30% { opacity: 0.25; } 34%, 90% { opacity: 1; } 96%, 100% { opacity: 0.25; } }
+      @keyframes r3A { 0%, 46% { opacity: 0.25; } 50%, 90% { opacity: 1; } 96%, 100% { opacity: 0.25; } }
+      @keyframes r4A { 0%, 62% { opacity: 0.25; } 66%, 90% { opacity: 1; } 96%, 100% { opacity: 0.25; } }
+
+      .r0 { animation: r0A 6.5s infinite ease-in-out; }
+      .r1 { animation: r1A 6.5s infinite ease-in-out; }
+      .r2 { animation: r2A 6.5s infinite ease-in-out; }
+      .r3 { animation: r3A 6.5s infinite ease-in-out; }
+      .r4 { animation: r4A 6.5s infinite ease-in-out; }
+
+      @media (prefers-reduced-motion: reduce) {
+        .r0, .r1, .r2, .r3, .r4 { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect class="card" x="1" y="1" width="798" height="318" rx="12" />
+
+  <!-- Header -->
+  <text class="title" x="26" y="30">Pattern 21 — Hollow Square Star Pattern (n = 5)</text>
+  <text class="subtitle" x="26" y="49">if (i == 0 || j == 0 || i == n - 1 || j == n - 1) print '*'  else  print ' '</text>
+  <line class="divider" x1="24" y1="61" x2="776" y2="61" />
+
+  <!-- Column Headers -->
+  <text class="axis" x="56" y="80" text-anchor="middle">i \ j</text>
+  <text class="axis" x="108" y="80" text-anchor="middle">0</text>
+  <text class="axis" x="154" y="80" text-anchor="middle">1</text>
+  <text class="axis" x="200" y="80" text-anchor="middle">2</text>
+  <text class="axis" x="246" y="80" text-anchor="middle">3</text>
+  <text class="axis" x="292" y="80" text-anchor="middle">4</text>
+  <text class="axis" x="326" y="80">condition</text>
+
+  <!-- Row 0: ***** -->
+  <text class="axis" x="56" y="109" text-anchor="middle">i = 0</text>
+  <g class="r0">
+    <rect class="c-corner" x="88" y="88" width="40" height="32" rx="6" /><text class="t-corner" x="108" y="110">*</text>
+    <rect class="c-edge" x="134" y="88" width="40" height="32" rx="6" /><text class="t-edge" x="154" y="110">*</text>
+    <rect class="c-edge" x="180" y="88" width="40" height="32" rx="6" /><text class="t-edge" x="200" y="110">*</text>
+    <rect class="c-edge" x="226" y="88" width="40" height="32" rx="6" /><text class="t-edge" x="246" y="110">*</text>
+    <rect class="c-corner" x="272" y="88" width="40" height="32" rx="6" /><text class="t-corner" x="292" y="110">*</text>
+    <text class="accent" x="326" y="108">i == 0 (top)</text>
+  </g>
+
+  <!-- Row 1: *   * -->
+  <text class="axis" x="56" y="147" text-anchor="middle">i = 1</text>
+  <g class="r1">
+    <rect class="c-edge" x="88" y="126" width="40" height="32" rx="6" /><text class="t-edge" x="108" y="148">*</text>
+    <rect class="c-in" x="134" y="126" width="40" height="32" rx="6" /><text class="t-in" x="154" y="147">·</text>
+    <rect class="c-in" x="180" y="126" width="40" height="32" rx="6" /><text class="t-in" x="200" y="147">·</text>
+    <rect class="c-in" x="226" y="126" width="40" height="32" rx="6" /><text class="t-in" x="246" y="147">·</text>
+    <rect class="c-edge" x="272" y="126" width="40" height="32" rx="6" /><text class="t-edge" x="292" y="148">*</text>
+    <text class="muted" x="326" y="146">j==0 || j==4</text>
+  </g>
+
+  <!-- Row 2: *   * -->
+  <text class="axis" x="56" y="185" text-anchor="middle">i = 2</text>
+  <g class="r2">
+    <rect class="c-edge" x="88" y="164" width="40" height="32" rx="6" /><text class="t-edge" x="108" y="186">*</text>
+    <rect class="c-in" x="134" y="164" width="40" height="32" rx="6" /><text class="t-in" x="154" y="185">·</text>
+    <rect class="c-in" x="180" y="164" width="40" height="32" rx="6" /><text class="t-in" x="200" y="185">·</text>
+    <rect class="c-in" x="226" y="164" width="40" height="32" rx="6" /><text class="t-in" x="246" y="185">·</text>
+    <rect class="c-edge" x="272" y="164" width="40" height="32" rx="6" /><text class="t-edge" x="292" y="186">*</text>
+    <text class="muted" x="326" y="184">n - 2 = 3 sp</text>
+  </g>
+
+  <!-- Row 3: *   * -->
+  <text class="axis" x="56" y="223" text-anchor="middle">i = 3</text>
+  <g class="r3">
+    <rect class="c-edge" x="88" y="202" width="40" height="32" rx="6" /><text class="t-edge" x="108" y="224">*</text>
+    <rect class="c-in" x="134" y="202" width="40" height="32" rx="6" /><text class="t-in" x="154" y="223">·</text>
+    <rect class="c-in" x="180" y="202" width="40" height="32" rx="6" /><text class="t-in" x="200" y="223">·</text>
+    <rect class="c-in" x="226" y="202" width="40" height="32" rx="6" /><text class="t-in" x="246" y="223">·</text>
+    <rect class="c-edge" x="272" y="202" width="40" height="32" rx="6" /><text class="t-edge" x="292" y="224">*</text>
+    <text class="muted" x="326" y="222">j==0 || j==4</text>
+  </g>
+
+  <!-- Row 4: ***** -->
+  <text class="axis" x="56" y="261" text-anchor="middle">i = 4</text>
+  <g class="r4">
+    <rect class="c-corner" x="88" y="240" width="40" height="32" rx="6" /><text class="t-corner" x="108" y="262">*</text>
+    <rect class="c-edge" x="134" y="240" width="40" height="32" rx="6" /><text class="t-edge" x="154" y="262">*</text>
+    <rect class="c-edge" x="180" y="240" width="40" height="32" rx="6" /><text class="t-edge" x="200" y="262">*</text>
+    <rect class="c-edge" x="226" y="240" width="40" height="32" rx="6" /><text class="t-edge" x="246" y="262">*</text>
+    <rect class="c-corner" x="272" y="240" width="40" height="32" rx="6" /><text class="t-corner" x="292" y="262">*</text>
+    <text class="accent" x="326" y="260">i == 4 (bot)</text>
+  </g>
+
+  <!-- Legend -->
+  <rect class="c-corner" x="34" y="287" width="11" height="11" rx="2" />
+  <text class="muted" x="50" y="296">corner (2 edges true)</text>
+  <rect class="c-edge" x="190" y="287" width="11" height="11" rx="2" />
+  <text class="muted" x="206" y="296">border (1 edge)</text>
+  <rect class="c-in" x="314" y="287" width="11" height="11" rx="2" />
+  <text class="muted" x="330" y="296">interior (' ')</text>
+
+  <!-- Vertical Divider -->
+  <line class="divider" x1="430" y1="74" x2="430" y2="300" />
+
+  <!-- Right Panel Top: 4-Edge Predicate -->
+  <rect class="panel" x="448" y="76" width="328" height="112" rx="8" />
+  <text class="panel-title" x="464" y="96">4-Edge OR Predicate (0-indexed)</text>
+  <text class="mono-sm" x="464" y="116"><tspan class="accent">i == 0</tspan>      → Top row    (all n stars)</text>
+  <text class="mono-sm" x="464" y="133"><tspan class="accent">i == n - 1</tspan>  → Bottom row (all n stars)</text>
+  <text class="mono-sm" x="464" y="150"><tspan class="purple">j == 0</tspan>      → Left edge  | <tspan class="purple">j == n - 1</tspan> → Right</text>
+  <text class="warn" x="464" y="172">✗ (i==0||i==n-1) &amp;&amp; (j==0||j==n-1) → corners!</text>
+
+  <!-- Right Panel Bottom: Edge Cases -->
+  <rect class="panel" x="448" y="200" width="328" height="98" rx="8" />
+  <text class="panel-title" x="464" y="220">Key Edge Cases</text>
+
+  <text class="ok" x="464" y="239">n = 1</text>
+  <text class="mono-sm" x="464" y="255">*</text>
+  <text class="muted" x="464" y="270">(all 4 true)</text>
+
+  <line class="divider" x1="552" y1="228" x2="552" y2="274" />
+
+  <text class="ok" x="568" y="239">n = 2</text>
+  <text class="mono-sm" x="568" y="255">**</text>
+  <text class="mono-sm" x="568" y="269">**</text>
+
+  <line class="divider" x1="650" y1="228" x2="650" y2="274" />
+
+  <text class="ok" x="666" y="239">n = 4 (mid)</text>
+  <text class="mono-sm" x="666" y="255">*  *  (2 sp)</text>
+  <text class="muted" x="666" y="270">n - 2 interior</text>
+
+  <text class="muted" x="464" y="288">O(N^2) time | O(1) aux space | (N-2)^2 interior</text>
+</svg>

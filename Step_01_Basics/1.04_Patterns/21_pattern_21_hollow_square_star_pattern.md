@@ -60,20 +60,10 @@ Viewing the output as a **0-indexed `n x n` coordinate grid** where:
 
 every cell `(i, j)` falls into one of two categories:
 
-```text
-Columns (j):   0   1   2   3   4
-             +---+---+---+---+---+
-Row i = 0    | * | * | * | * | * |  <-- Top border    (i == 0)
-             +---+---+---+---+---+
-Row i = 1    | * |   |   |   | * |  <-- Left (j == 0) & Right (j == n-1)
-             +---+---+---+---+---+
-Row i = 2    | * |   |   |   | * |      Interior: n - 2 spaces
-             +---+---+---+---+---+
-Row i = 3    | * |   |   |   | * |      (none of the 4 border checks hold)
-             +---+---+---+---+---+
-Row i = 4    | * | * | * | * | * |  <-- Bottom border (i == n-1)
-             +---+---+---+---+---+
-```
+![Pattern 21 hollow square star pattern for n = 5 showing border OR predicate and edge cases](./assets/21_pattern_21_hollow_square.svg)
+
+> [!IMPORTANT]
+> **Core Pattern Rule:** A cell `(i, j)` gets `*` if and only if it touches **at least one** of the four edges (`||`), never `&&`. Using `||` ensures touching any single edge prints `*`; all four failing means the cell is strictly inside (`" "`).
 
 ### Core Pattern Rule
 A position `(i, j)` gets a `*` if and only if it lies on **at least one** of the four borders:
@@ -163,6 +153,22 @@ Treat the entire pattern uniformly as an `n x n` grid visited row by row (`i` fr
 - After the inner loop finishes all `n` columns, print a newline to start the next row.
 
 This is the cleanest and most generalizable approach—the same coordinate-predicate mindset directly powers matrix border traversal, flood fill, and other 2D grid problems.
+
+```mermaid
+flowchart TD
+    A["Start: Read n"] --> B["Outer loop: i = 0 .. n - 1"]
+    B --> C["Inner loop: j = 0 .. n - 1"]
+    C --> D{"i==0 || j==0 || i==n-1 || j==n-1?"}
+    D -- Yes --> E["Print '*' (border cell)"]
+    D -- No --> F["Print ' ' (interior cell)"]
+    E --> G{"j + 1 < n?"}
+    F --> G
+    G -- Yes --> C
+    G -- No --> H["Print newline '\\n'"]
+    H --> I{"i + 1 < n?"}
+    I -- Yes --> B
+    I -- No --> J["Done: n * n cells printed"]
+```
 
 #### Step-by-Step Dry Run (`n = 3`)
 
@@ -254,6 +260,8 @@ class Solution {
 public:
     // I/O-optimized variant using reusable row strings
     void pattern21(int n) {
+        if (n <= 0) return;
+
         string borderRow(n, '*');
         cout << borderRow << "\n";
 
@@ -306,6 +314,14 @@ int main() {
 
 3. **Using `&&` instead of `||`:**
    - Writing `if (i == 0 && j == 0 && ...)` is always false for `n >= 2` and prints only spaces. Even pairing them incorrectly (`(i == 0 || i == n - 1) && (j == 0 || j == n - 1)`) prints **only the 4 corners**, not the full border.
+
+> [!WARNING]
+> **Common predicate bugs on the border check:**
+> ```diff
+> - if ((i == 0 || i == n - 1) && (j == 0 || j == n - 1)) // Bug: prints 4 corners only
+> - if (i == 0 || j == 0 || i == n || j == n)             // Bug: off-by-one (0-indexed!)
+> + if (i == 0 || j == 0 || i == n - 1 || j == n - 1)     // Fix: full n x n frame
+> ```
 
 4. **Off-by-One Border Index:**
    - Using 0-based indexing (`0` to `n - 1`), the last row and column are `n - 1`, **not** `n`. Checking `i == n` or `j == n` leaves the bottom and right edges completely blank.
