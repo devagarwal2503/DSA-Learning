@@ -92,6 +92,24 @@ So the entire pattern collapses into a single closed-form formula:
 value(i, j) = n - min(i, j, size - 1 - i, size - 1 - j)
 ```
 
+```mermaid
+flowchart TD
+    A["Start: Read n, set size = 2 * n - 1"] --> B["Outer loop: i = 0 .. size - 1"]
+    B --> C["Inner loop: j = 0 .. size - 1"]
+    C --> D["top=i, bot=size-1-i, left=j, right=size-1-j"]
+    D --> E["nearest = min(top, bot, left, right)"]
+    E --> F["Print (n - nearest) + ' '"]
+    F --> G{"j + 1 < size?"}
+    G -- Yes --> C
+    G -- No --> H["Print newline '\\n'"]
+    H --> I{"i + 1 < size?"}
+    I -- Yes --> B
+    I -- No --> J["Done: (2n - 1)^2 cells printed"]
+```
+
+> [!IMPORTANT]
+> **Why `min` for borders vs `max` for center?** Touching *any* single outer border puts `(i, j)` in ring `n` (`min = 0`). Equivalently, being far from the center along *either* axis puts it in an outer ring (`max(|i - c|, |j - c|)`).
+
 ---
 
 ## 3. Approaches
@@ -121,6 +139,8 @@ using namespace std;
 class Solution {
 public:
     void pattern22(int n) {
+        if (n <= 0) return;
+
         int size = 2 * n - 1;
         vector<vector<int>> grid(size, vector<int>(size, 0));
 
@@ -183,16 +203,7 @@ Because output is printed sequentially from top-to-bottom and left-to-right, we 
 | `(3, 3)` | `3` | `3` | `3` | `3` | `3` | `1` |
 | `(6, 6)` | `6` | `0` | `6` | `0` | `0` | `4` |
 
-**Complete `nearest` distance matrix (`n = 4`):**
-```text
-0 0 0 0 0 0 0       4 - nearest       4 4 4 4 4 4 4 
-0 1 1 1 1 1 0                         4 3 3 3 3 3 4 
-0 1 2 2 2 1 0    ----------------->   4 3 2 2 2 3 4 
-0 1 2 3 2 1 0                         4 3 2 1 2 3 4 
-0 1 2 2 2 1 0                         4 3 2 2 2 3 4 
-0 1 1 1 1 1 0                         4 3 3 3 3 3 4 
-0 0 0 0 0 0 0                         4 4 4 4 4 4 4 
-```
+![Pattern 22 concentric number square heatmap for n = 4 showing border distance and Chebyshev formulas](./assets/22_pattern_22_concentric_rings.svg)
 
 #### Clean Commented C++ Code
 ```cpp
@@ -317,6 +328,17 @@ public:
    - Output is `1 ` (with a single trailing space) followed by a newline.
 2. **Off-by-one error on `bottom` and `right`:**
    - Using `size - i` instead of `size - 1 - i` is a classic bug. In 0-based indexing, the last valid index is `size - 1`.
+
+> [!WARNING]
+> **Three classic bugs in the distance formula:**
+> ```diff
+> - int bottom = size - i, right = size - j;           // Off-by-one: last index is size - 1
+> + int bottom = size - 1 - i, right = size - 1 - j;   // Correct 0-indexed border distance
+> - int nearest = max(max(top, bottom), max(left, right)); // Bug: max inverts ring depth
+> + int nearest = min(min(top, bottom), min(left, right)); // Fix: min finds closest border
+> - cout << value;                                     // Bug: missing required trailing space
+> + cout << value << " ";                              // Fix: space after every number
+> ```
 3. **Confusing `min` with `max`:**
    - Border distance uses `min(top, bottom, left, right)` because touching *any* edge puts you in the outer ring.
    - Center distance (Chebyshev) uses `max(|i - c|, |j - c|)` because being far from the center along *either* axis puts you in an outer ring.

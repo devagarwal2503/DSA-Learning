@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" role="img" aria-label="Pattern 22 nested number square for n equals 4 showing four concentric rings pulsing from outer ring 4 to center 1 with border distance and Chebyshev formulas">
+  <defs>
+    <style>
+      .card { fill: #0d1117; stroke: #30363d; stroke-width: 1.5; }
+      .panel { fill: #161b22; stroke: #30363d; stroke-width: 1; }
+      .title { fill: #e6edf3; font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 16px; font-weight: 700; }
+      .subtitle { fill: #8b949e; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }
+      .axis { fill: #8b949e; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 600; }
+      .panel-title { fill: #e6edf3; font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; }
+      .mono-sm { fill: #c9d1d9; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; }
+      .muted { fill: #8b949e; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; }
+      .warn { fill: #ffa198; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 600; }
+      .divider { stroke: #30363d; stroke-width: 1; }
+
+      .c4 { fill: #132a46; stroke: #58a6ff; stroke-width: 1.2; }
+      .c3 { fill: #132f20; stroke: #3fb950; stroke-width: 1.2; }
+      .c2 { fill: #33270d; stroke: #e3b341; stroke-width: 1.3; }
+      .c1 { fill: #2d1f47; stroke: #d2a8ff; stroke-width: 1.6; }
+
+      .t4 { fill: #79c0ff; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 700; text-anchor: middle; }
+      .t3 { fill: #7ee787; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 700; text-anchor: middle; }
+      .t2 { fill: #f2cc60; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 700; text-anchor: middle; }
+      .t1 { fill: #e2c5ff; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 700; text-anchor: middle; }
+      .pill-txt { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; font-weight: 700; text-anchor: middle; }
+
+      @keyframes ring0A { 0%, 14% { opacity: 1; } 16%, 90% { opacity: 1; } 96%, 100% { opacity: 0.3; } }
+      @keyframes ring1A { 0%, 14% { opacity: 0.25; } 18%, 90% { opacity: 1; } 96%, 100% { opacity: 0.25; } }
+      @keyframes ring2A { 0%, 32% { opacity: 0.25; } 36%, 90% { opacity: 1; } 96%, 100% { opacity: 0.25; } }
+      @keyframes ring3A { 0%, 50% { opacity: 0.25; } 54%, 90% { opacity: 1; } 96%, 100% { opacity: 0.25; } }
+
+      .l0 { animation: ring0A 6.5s infinite ease-in-out; }
+      .l1 { animation: ring1A 6.5s infinite ease-in-out; }
+      .l2 { animation: ring2A 6.5s infinite ease-in-out; }
+      .l3 { animation: ring3A 6.5s infinite ease-in-out; }
+
+      @media (prefers-reduced-motion: reduce) {
+        .l0, .l1, .l2, .l3 { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect class="card" x="1" y="1" width="798" height="318" rx="12" />
+
+  <!-- Header -->
+  <text class="title" x="26" y="30">Pattern 22 — Concentric Number Square (n = 4, 7 × 7)</text>
+  <text class="subtitle" x="26" y="49">size = 2 * n - 1   |   value(i, j) = n - min(i, j, size - 1 - i, size - 1 - j)</text>
+  <line class="divider" x1="24" y1="61" x2="776" y2="61" />
+
+  <!-- Column Headers -->
+  <text class="axis" x="54" y="78" text-anchor="middle">i \ j</text>
+  <text class="axis" x="97" y="78" text-anchor="middle">0</text>
+  <text class="axis" x="135" y="78" text-anchor="middle">1</text>
+  <text class="axis" x="173" y="78" text-anchor="middle">2</text>
+  <text class="axis" x="211" y="78" text-anchor="middle">3</text>
+  <text class="axis" x="249" y="78" text-anchor="middle">4</text>
+  <text class="axis" x="287" y="78" text-anchor="middle">5</text>
+  <text class="axis" x="325" y="78" text-anchor="middle">6</text>
+
+  <!-- Row Labels -->
+  <text class="axis" x="54" y="102" text-anchor="middle">r0</text>
+  <text class="axis" x="54" y="132" text-anchor="middle">r1</text>
+  <text class="axis" x="54" y="162" text-anchor="middle">r2</text>
+  <text class="axis" x="54" y="192" text-anchor="middle">r3</text>
+  <text class="axis" x="54" y="222" text-anchor="middle">r4</text>
+  <text class="axis" x="54" y="252" text-anchor="middle">r5</text>
+  <text class="axis" x="54" y="282" text-anchor="middle">r6</text>
+
+  <!-- Layer 0 (outermost ring: 4, nearest = 0) -->
+  <g class="l0">
+    <!-- Top row r0 -->
+    <rect class="c4" x="80" y="84" width="34" height="26" rx="5" /><text class="t4" x="97" y="102">4</text>
+    <rect class="c4" x="118" y="84" width="34" height="26" rx="5" /><text class="t4" x="135" y="102">4</text>
+    <rect class="c4" x="156" y="84" width="34" height="26" rx="5" /><text class="t4" x="173" y="102">4</text>
+    <rect class="c4" x="194" y="84" width="34" height="26" rx="5" /><text class="t4" x="211" y="102">4</text>
+    <rect class="c4" x="232" y="84" width="34" height="26" rx="5" /><text class="t4" x="249" y="102">4</text>
+    <rect class="c4" x="270" y="84" width="34" height="26" rx="5" /><text class="t4" x="287" y="102">4</text>
+    <rect class="c4" x="308" y="84" width="34" height="26" rx="5" /><text class="t4" x="325" y="102">4</text>
+    <!-- Bottom row r6 -->
+    <rect class="c4" x="80" y="264" width="34" height="26" rx="5" /><text class="t4" x="97" y="282">4</text>
+    <rect class="c4" x="118" y="264" width="34" height="26" rx="5" /><text class="t4" x="135" y="282">4</text>
+    <rect class="c4" x="156" y="264" width="34" height="26" rx="5" /><text class="t4" x="173" y="282">4</text>
+    <rect class="c4" x="194" y="264" width="34" height="26" rx="5" /><text class="t4" x="211" y="282">4</text>
+    <rect class="c4" x="232" y="264" width="34" height="26" rx="5" /><text class="t4" x="249" y="282">4</text>
+    <rect class="c4" x="270" y="264" width="34" height="26" rx="5" /><text class="t4" x="287" y="282">4</text>
+    <rect class="c4" x="308" y="264" width="34" height="26" rx="5" /><text class="t4" x="325" y="282">4</text>
+    <!-- Left & Right edges r1..r5 -->
+    <rect class="c4" x="80" y="114" width="34" height="26" rx="5" /><text class="t4" x="97" y="132">4</text>
+    <rect class="c4" x="308" y="114" width="34" height="26" rx="5" /><text class="t4" x="325" y="132">4</text>
+    <rect class="c4" x="80" y="144" width="34" height="26" rx="5" /><text class="t4" x="97" y="162">4</text>
+    <rect class="c4" x="308" y="144" width="34" height="26" rx="5" /><text class="t4" x="325" y="162">4</text>
+    <rect class="c4" x="80" y="174" width="34" height="26" rx="5" /><text class="t4" x="97" y="192">4</text>
+    <rect class="c4" x="308" y="174" width="34" height="26" rx="5" /><text class="t4" x="325" y="192">4</text>
+    <rect class="c4" x="80" y="204" width="34" height="26" rx="5" /><text class="t4" x="97" y="222">4</text>
+    <rect class="c4" x="308" y="204" width="34" height="26" rx="5" /><text class="t4" x="325" y="222">4</text>
+    <rect class="c4" x="80" y="234" width="34" height="26" rx="5" /><text class="t4" x="97" y="252">4</text>
+    <rect class="c4" x="308" y="234" width="34" height="26" rx="5" /><text class="t4" x="325" y="252">4</text>
+  </g>
+
+  <!-- Layer 1 (ring of 3s, nearest = 1) -->
+  <g class="l1">
+    <rect class="c3" x="118" y="114" width="34" height="26" rx="5" /><text class="t3" x="135" y="132">3</text>
+    <rect class="c3" x="156" y="114" width="34" height="26" rx="5" /><text class="t3" x="173" y="132">3</text>
+    <rect class="c3" x="194" y="114" width="34" height="26" rx="5" /><text class="t3" x="211" y="132">3</text>
+    <rect class="c3" x="232" y="114" width="34" height="26" rx="5" /><text class="t3" x="249" y="132">3</text>
+    <rect class="c3" x="270" y="114" width="34" height="26" rx="5" /><text class="t3" x="287" y="132">3</text>
+
+    <rect class="c3" x="118" y="234" width="34" height="26" rx="5" /><text class="t3" x="135" y="252">3</text>
+    <rect class="c3" x="156" y="234" width="34" height="26" rx="5" /><text class="t3" x="173" y="252">3</text>
+    <rect class="c3" x="194" y="234" width="34" height="26" rx="5" /><text class="t3" x="211" y="252">3</text>
+    <rect class="c3" x="232" y="234" width="34" height="26" rx="5" /><text class="t3" x="249" y="252">3</text>
+    <rect class="c3" x="270" y="234" width="34" height="26" rx="5" /><text class="t3" x="287" y="252">3</text>
+
+    <rect class="c3" x="118" y="144" width="34" height="26" rx="5" /><text class="t3" x="135" y="162">3</text>
+    <rect class="c3" x="270" y="144" width="34" height="26" rx="5" /><text class="t3" x="287" y="162">3</text>
+    <rect class="c3" x="118" y="174" width="34" height="26" rx="5" /><text class="t3" x="135" y="192">3</text>
+    <rect class="c3" x="270" y="174" width="34" height="26" rx="5" /><text class="t3" x="287" y="192">3</text>
+    <rect class="c3" x="118" y="204" width="34" height="26" rx="5" /><text class="t3" x="135" y="222">3</text>
+    <rect class="c3" x="270" y="204" width="34" height="26" rx="5" /><text class="t3" x="287" y="222">3</text>
+  </g>
+
+  <!-- Layer 2 (ring of 2s, nearest = 2) -->
+  <g class="l2">
+    <rect class="c2" x="156" y="144" width="34" height="26" rx="5" /><text class="t2" x="173" y="162">2</text>
+    <rect class="c2" x="194" y="144" width="34" height="26" rx="5" /><text class="t2" x="211" y="162">2</text>
+    <rect class="c2" x="232" y="144" width="34" height="26" rx="5" /><text class="t2" x="249" y="162">2</text>
+    <rect class="c2" x="156" y="174" width="34" height="26" rx="5" /><text class="t2" x="173" y="192">2</text>
+    <rect class="c2" x="232" y="174" width="34" height="26" rx="5" /><text class="t2" x="249" y="192">2</text>
+    <rect class="c2" x="156" y="204" width="34" height="26" rx="5" /><text class="t2" x="173" y="222">2</text>
+    <rect class="c2" x="194" y="204" width="34" height="26" rx="5" /><text class="t2" x="211" y="222">2</text>
+    <rect class="c2" x="232" y="204" width="34" height="26" rx="5" /><text class="t2" x="249" y="222">2</text>
+  </g>
+
+  <!-- Layer 3 (center: 1, nearest = 3) -->
+  <g class="l3">
+    <rect class="c1" x="194" y="174" width="34" height="26" rx="5" /><text class="t1" x="211" y="192">1</text>
+  </g>
+
+  <!-- Vertical Divider -->
+  <line class="divider" x1="368" y1="74" x2="368" y2="300" />
+
+  <!-- Right Panel Top: 4-Border Distance Formula -->
+  <rect class="panel" x="386" y="76" width="390" height="112" rx="8" />
+  <text class="panel-title" x="402" y="96">Approach 2: 4-Border Distance (nearest = min)</text>
+  <text class="mono-sm" x="402" y="116">top=i  bottom=size-1-i  left=j  right=size-1-j</text>
+  <text class="mono-sm" x="402" y="133">value = n - min(min(top, bottom), min(left, right))</text>
+
+  <!-- Ring Pills -->
+  <rect class="c4" x="402" y="144" width="78" height="22" rx="5" />
+  <text class="pill-txt" x="441" y="159" fill="#79c0ff">d=0 → 4</text>
+  <rect class="c3" x="490" y="144" width="78" height="22" rx="5" />
+  <text class="pill-txt" x="529" y="159" fill="#7ee787">d=1 → 3</text>
+  <rect class="c2" x="578" y="144" width="78" height="22" rx="5" />
+  <text class="pill-txt" x="617" y="159" fill="#f2cc60">d=2 → 2</text>
+  <rect class="c1" x="666" y="144" width="78" height="22" rx="5" />
+  <text class="pill-txt" x="705" y="159" fill="#e2c5ff">d=3 → 1</text>
+
+  <text class="muted" x="402" y="179">Touch ANY border ⇒ d = 0 ⇒ outermost ring prints n</text>
+
+  <!-- Right Panel Bottom: Dual Chebyshev Formula -->
+  <rect class="panel" x="386" y="200" width="390" height="98" rx="8" />
+  <text class="panel-title" x="402" y="220">Approach 3: Chebyshev Distance from Center</text>
+  <text class="mono-sm" x="402" y="239">center = n - 1 (= 3)   |   size = 2 * n - 1 (= 7)</text>
+  <text class="mono-sm" x="402" y="256">dist = max(abs(i - center), abs(j - center))</text>
+  <text class="warn" x="402" y="273">value = 1 + dist   (min for borders vs max for center)</text>
+  <text class="muted" x="402" y="289">Trailing space after EVERY cell | O(N^2) time | O(1) space</text>
+</svg>
