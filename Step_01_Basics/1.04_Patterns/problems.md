@@ -2,7 +2,7 @@
 
 > **Striver's Reference:** Step 1 → Patterns
 
-## 📊 Progress: 19 / 22
+## 📊 Progress: 22 / 22 ✅
 
 | # | Problem | Difficulty | Notes | Solution | Status |
 |:---:|---------|:----------:|----------|----------|:------:|
@@ -25,9 +25,9 @@
 | 17 | Pattern 17 — Centered Alphabet Pyramid | 🟢 Basic | [Notes](./17_pattern_17_centered_alphabet_pyramid.md) | [Code](./solutions/pattern_17.cpp) | ✅ |
 | 18 | Pattern 18 — Reverse Alphabet Triangle | 🟢 Basic | [Notes](./18_pattern_18_reverse_alphabet_triangle.md) | [Code](./solutions/pattern_18.cpp) | ✅ |
 | 19 | Pattern 19 — Symmetric Star Pattern | 🟢 Basic | [Notes](./19_pattern_19_symmetric_star_pattern.md) | [Code](./solutions/pattern_19.cpp) | ✅ |
-| 20 | Pattern 20 — Alpha-Triangle | 🔵 Core | — | [Code](./solutions/pattern_20.cpp) | 🔒 |
-| 21 | Pattern 21 — Symmetric-Void Pattern | 🔵 Core | — | [Code](./solutions/pattern_21.cpp) | 🔒 |
-| 22 | Pattern 22 — Number Pattern | 🔵 Core | — | [Code](./solutions/pattern_22.cpp) | 🔒 |
+| 20 | Pattern 20 — Butterfly Star Pattern | 🔵 Core | [Notes](./20_pattern_20_butterfly_star_pattern.md) | [Code](./solutions/pattern_20.cpp) | ✅ |
+| 21 | Pattern 21 — Hollow Square Star Pattern | 🔵 Core | [Notes](./21_pattern_21_hollow_square_star_pattern.md) | [Code](./solutions/pattern_21.cpp) | ✅ |
+| 22 | Pattern 22 — Nested Number Square Pattern | 🔵 Core | [Notes](./22_pattern_22_nested_number_square.md) | [Code](./solutions/pattern_22.cpp) | ✅ |
 
 ---
 
