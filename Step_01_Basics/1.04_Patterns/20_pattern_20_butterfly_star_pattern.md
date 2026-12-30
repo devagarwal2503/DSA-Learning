@@ -71,8 +71,9 @@ Think of the pattern as **two triangular wings closing in toward each other** un
      ```
    - Total rows: `n + (n - 1) = 2 * n - 1`.
 
-3. **Comparison with Pattern 19 (Symmetric Void):**  
-   Pattern 19 starts *solid* (`stars = n, spaces = 0`) and opens a void in the middle, then closes it back (`2 * n` rows, middle repeated twice). Pattern 20 is the exact inverse: it starts with the *widest gap* (`stars = 1, spaces = 2 * n - 2`), closes the gap to `0` at the center, then widens it again (`2 * n - 1` rows, **single** middle row).
+> [!IMPORTANT]
+> **Comparison with Pattern 19 (Symmetric Void):**  
+> Pattern 19 starts *solid* (`stars = n, spaces = 0`) and opens a void in the middle, then closes it back (`2 * n` rows, middle repeated twice). Pattern 20 is the exact inverse: it starts with the *widest gap* (`stars = 1, spaces = 2 * n - 2`), closes the gap to `0` at the center, then widens it again (`2 * n - 1` rows, **single** middle row).
 
 ---
 
@@ -167,14 +168,20 @@ Instead of splitting into two outer loops, drive all `2 * n - 1` rows with **one
 | `4` | Yes | `6 - 4 = 2` | `2` | `**  **` | `2(2) + 2 = 6` | No | `2 + 2 = 4` |
 | `5` | Yes | `6 - 5 = 1` | `4` | `*    *` | `2(1) + 4 = 6` | No | `4 + 2 = 6` (unused) |
 
-**Visual Diagram (`n = 3`):**
-```text
-Row 1:  *  |        |  *     (1 star, 4 spaces, 1 star)  -> spaces: 4 -> 2
-Row 2:  ** |    |  **        (2 stars, 2 spaces, 2 stars)-> spaces: 2 -> 0
-Row 3:  ***|    |***         (3 stars, 0 spaces, 3 stars)-> spaces: 0 -> 2  <-- Middle Row
-Row 4:  ** |    |  **        (2 stars, 2 spaces, 2 stars)-> spaces: 2 -> 4
-Row 5:  *  |        |  *     (1 star, 4 spaces, 1 star)  -> spaces: 4 -> 6 (loop ends)
-        <----- width = 6 ---->
+![Pattern 20 butterfly star pattern matrix for n = 4 showing single middle row and spaces transition](./assets/20_pattern_20_butterfly.svg)
+
+```mermaid
+flowchart TD
+    A["Start: Read n, spaces = 2 * n - 2"] --> B["Outer loop: i = 1 .. 2 * n - 1"]
+    B --> C["stars = (i > n) ? (2 * n - i) : i"]
+    C --> D["Print stars '*' + spaces ' ' + stars '*' + '\\n'"]
+    D --> E{"i < n? (strict '<'!)"}
+    E -- Yes --> F["spaces -= 2 (shrink gap)"]
+    E -- No --> G["spaces += 2 (at i=n: 0 -> 2)"]
+    F --> H{"i + 1 <= 2 * n - 1?"}
+    G --> H
+    H -- Yes --> B
+    H -- No --> I["Done: 2 * n - 1 rows x 2 * n cols"]
 ```
 
 #### Clean Commented C++ Code
@@ -323,6 +330,18 @@ int main() {
 2. **Updating `spaces` with `i <= n` instead of `i < n` (Classic Bug):**  
    - If you mistakenly write `if (i <= n) spaces -= 2;`, then at the middle row (`i = n`), `spaces` drops from `0` to `-2`!
    - On row `n + 1`, the space loop executes `0` times, causing the wings to stay glued together instead of opening back up, shifting the entire lower half off by 2 spaces.
+
+> [!WARNING]
+> **Two classic bugs in Pattern 20:**
+> ```diff
+> - for (int i = 1; i <= 2 * n; i++) {      // Bug: duplicates middle row (Pattern 19 has 2*n rows)
+> + for (int i = 1; i <= 2 * n - 1; i++) {  // Fix: single middle row (2*n - 1 rows)
+>       ...
+> -     if (i <= n) spaces -= 2;              // Bug: at i=n, spaces drops 0 -> -2!
+> +     if (i < n)  spaces -= 2;              // Fix: at i=n, hits else -> 0 + 2 = 2
+>       else        spaces += 2;
+>   }
+> ```
 
 3. **Printing `2 * n` Rows (Duplicating the Middle Row):**  
    - Pattern 19 has `2 * n` rows (middle repeated twice). Pattern 20 specifies `2 * n - 1` rows (middle printed **once**). Stopping the loop at `2 * n` or starting the lower half at `n` instead of `n - 1` will fail strict judge output comparisons.
