@@ -43,7 +43,7 @@ Because wall-clock time fluctuates from machine to machine, **Time Complexity is
      0   10   20   30                   0   10   20   40
 ```
 
-Both machines exhibit a **linear growth rate** — time grows proportionally to `N`. Note that the exact slope between two measured points depends on the machine, while asymptotic complexity captures the overall growth shape.
+Both machines exhibit a **linear growth rate** — time grows proportionally to `N`. Note that the exact slope between two measured points depends on the machine, while asymptotic complexity captures the overall growth shape. *(Fact-check note: on the video whiteboard around `05:27`, Striver plots `(10, 1s), (20, 2s), (40, 3s)` for the MacBook — a truly constant linear slope doubling with `N` would be `(10, 1s), (20, 2s), (30, 3s)` / `(40, 4s)`.)*
 
 ---
 
@@ -86,8 +86,9 @@ for (int i = 1; i <= N; i++) {
 
 Counting manually:
 * Initialization (`i = 1`): `1` step.
-* Each iteration does roughly `3` operations: **check** (`i <= N`), **execute/print** (`cout << "Raj"`), **increment** (`i++`).
-* Total: `T(N) = 3N + 1` (for the final failed check it is `3N + 2`).
+* Each of the `N` iterations does roughly `3` operations: **check** (`i <= N`), **execute/print** (`cout << "Raj"`), **increment** (`i++`).
+* Final failed loop check (`i == N + 1`): `1` step.
+* Total: `T(N) = 1 + 3N + 1 = 3N + 2`.
 * At `N = 10`, `T(10) = 32`. At `N = 100`, `T(100) = 302`.
 
 As `N` grows, work grows in direct proportion to `N`.
@@ -127,15 +128,10 @@ For `T(N) = 3N + 2` whenever `N ≥ 1`:
 * `3N ≤ 3N + 2 ≤ 5N` → bounded below by `3N` and above by `5N`, so **`T(N) = Θ(N)`**.
 * A loose upper bound like `O(N^2)` is technically true for a linear algorithm, but **`O(N)`** is the most informative and expected answer.
 
-```text
-  Work T(N)
-    ^                /  c2 * g(N)  --> Upper Bound: Big-O (O)
-    |              /  ~ T(N)       --> Actual function
-    |            /  . c1 * g(N)    --> Lower Bound: Big-Omega (Ω)
-    |          /  .
-    |        /  .    When both bounds match g(N) ==> Big-Theta (Θ)
-    +----------------------> N (for all N >= N0)
-```
+![Asymptotic bounds Big-O, Big-Omega, Big-Theta and 2.5D recursive call stack](./assets/01_space_and_bounds.svg)
+
+> [!IMPORTANT]
+> **Bounds ≠ Input Cases:** Around `17:54` in the lecture, Striver informally associates `O` with worst case, `Ω` with best case, and `Θ` with average case as an interview shorthand. Strictly speaking (as confirmed by the article), **bounds** (`O`, `Ω`, `Θ`) limit growth mathematically, while **cases** (Best, Average, Worst) specify which inputs of size `N` you analyze.
 
 *(Note on interviews: Big-O is overwhelmingly what coding interviews and DSA rounds ask for. Formal limit derivations for `Ω` and `Θ` are typically only needed for university exams.)*
 
@@ -158,7 +154,7 @@ else                 cout << "Grade A";
 
 * **Best Case (`marks = 10`):** First condition matches immediately → `1 check + 1 print` ≈ **`O(2)`** operations.
 * **Worst Case (`marks = 70`):** Fails all 3 checks, enters `else` → `3 checks + 1 print` ≈ **`O(4)`** operations.
-* **Average Case:** Lies between best and worst.
+* **Average Case:** Depends on the **probability distribution of inputs** (in the video around `13:19`, Striver casually says `(best + worst) / 2`, which only holds for symmetric uniform cases — not in general).
 * Always report the **worst case** (`O(4)`, i.e., `O(1)` constant) unless specifically asked for best/average.
 
 #### Example B: Linear Search on `marks = [85, 72, 91, 80]` (From Article)
@@ -180,23 +176,9 @@ else                 cout << "Grade A";
 | `O(N^2)` | Quadratic | Nested loops over all pairs of elements | `64 → 256` (`4×` work) |
 | `O(N^3)` | Cubic | Three nested loops (triplets) | `512 → 4096` (`8×` work) |
 | `O(2^N)` | Exponential | Include/exclude subsets of `N` items | `256 → 65536` (squares!) |
-| `O(N!)` | Factorial | All permutations/orderings of `N` distinct items | Explodes rapidly (`4! = 24`) |
+| `O(N!)` | Factorial | All permutations/orderings of `N` distinct items | Explodes (`4! = 24`, `8! = 40,320`, `16! ≈ 2.1 × 10^13`) |
 
-```text
-  Growth Comparison (conceptual shapes; vertical scale varies per class)
-
-  Work
-   ^     O(N!)  O(2^N)    O(N^2)
-   |       |     /         /        O(N log N)
-   |       |    /         /       /
-   |       |   /         /      /   O(N)
-   |       |  /        /      /   /
-   |       | /       /      /   /      O(log N) (flattens out)
-   |       |/      /      /   /    .--'
-   |       |     /      /   /  .--'
-   |       +-----------------------------  O(1) (flat horizontal)
-   +---------------------------------------> Input Size N
-```
+![Time complexity growth curves and 1-second online judge constraint table](./assets/01_complexity_growth_curves.svg)
 
 #### What Does `O(log N)` Mean?
 For powers of 2, `log2 N` is simply the number of times you can halve `N` to reach `1`:
@@ -247,6 +229,7 @@ Extra variable:   c = a + b   --> Auxiliary Space = O(1)
 Total Space:      a, b, c     --> O(3) = O(1) constant space
 ```
 
+> [!IMPORTANT]
 > **Crucial Interview & Software Engineering Rule:**  
 > You might be tempted to write `b = a + b;` to save one variable `c`. **Never mutate the given input data unless the interviewer explicitly asks you to modify it in place!** In real software engineering, other modules may depend on the original input remaining untouched. Using an extra `O(N)` array vs. mutating input (`O(2N)` vs `O(N)`) is almost always preferred unless in-place modification is requested.
 
@@ -255,7 +238,7 @@ Total Space:      a, b, c     --> O(3) = O(1) constant space
 | Storage Pattern | Space Complexity |
 | --- | --- |
 | Fixed number of ordinary variables | `O(1)` |
-| New 1D array/vector of size `N` (`int a[N];`) | `O(N)` |
+| New 1D vector of size `N` (`vector<int> a(N);` — avoid non-standard VLA `int a[N];`) | `O(N)` |
 | 2D matrix of `N` rows and `M` columns | `O(N × M)` |
 | Square 2D matrix of `N × N` | `O(N^2)` |
 | Recursion call stack of max depth `D` (`O(1)` per frame) | `O(D)` |
@@ -266,24 +249,20 @@ Total Space:      a, b, c     --> O(3) = O(1) constant space
 
 Every unfinished recursive call allocates a **stack frame** (local variables + return address). For `marks = [85, 72, 91, 80]`:
 
-```text
-Call Stack at deepest point (index == 4):
-+-------------------------+
-| countMarks(marks, 4)    |  <- Base case returns 0
-+-------------------------+
-| countMarks(marks, 3)    |  <- Waiting for 1 + ...
-+-------------------------+
-| countMarks(marks, 2)    |  <- Waiting for 1 + ...
-+-------------------------+
-| countMarks(marks, 1)    |  <- Waiting for 1 + ...
-+-------------------------+
-| countMarks(marks, 0)    |  <- Waiting for 1 + ...
-+-------------------------+
-Total active frames: N + 1   ==>  Stack Space = Θ(N)
+```mermaid
+flowchart TD
+    F0["countMarks(marks, 0)  [waiting: 1 + ...]"] --> F1["countMarks(marks, 1)  [waiting: 1 + ...]"]
+    F1 --> F2["countMarks(marks, 2)  [waiting: 1 + ...]"]
+    F2 --> F3["countMarks(marks, 3)  [waiting: 1 + ...]"]
+    F3 --> F4["countMarks(marks, 4)  [base case → 0]"]
+    F4 -. "returns 0" .-> F3
+    F3 -. "returns 1" .-> F2
+    F2 -. "returns 2" .-> F1
+    F1 -. "returns 3" .-> F0
 ```
 
 * **Recurrence:** `T(N) = T(N - 1) + O(1)` → `N + 1` calls × `O(1)` work = **`Θ(N)` time**.
-* **Space:** Depends on **maximum active stack depth × memory per frame** (not total calls made over the entire execution). Here, depth is `N + 1` → **`Θ(N)` auxiliary space**. All frames share a reference to the original vector rather than copying it.
+* **Space:** Depends on **maximum active stack depth × memory per frame** (not total calls made over the entire execution). Here, depth is `N + 1` → **`Θ(N)` auxiliary space**. All frames share a reference to the original vector rather than copying it. *(Deep recursion can overflow the call stack — in production, prefer `.size()` or an iterative loop.)*
 
 ---
 
@@ -302,7 +281,7 @@ Complexity depends on **what happens internally**, not how few lines of code you
 | C++ `std::sort` | `O(N log N)` comparisons guaranteed |
 | C++ `std::vector::push_back` | **`O(1)` amortized** (occasional `O(N)` reallocation, linear total over `N` appends) |
 
-**Amortized Analysis** evaluates total cost across a **sequence of operations** (no probability assumptions needed). Even though resizing a dynamic array occasionally costs `O(N)`, `N` consecutive `push_back` calls take `O(N)` total time, making each append **`O(1)` amortized**.
+**Amortized Analysis** evaluates total cost across a **sequence of operations** (no probability assumptions needed). When `std::vector` doubles its capacity (`1 → 2 → 4 → 8 → ...`), total element copies across `N` appends are `< 2N` (linear), so `N` consecutive `push_back` calls take `O(N)` total time — **`O(1)` amortized** per append.
 
 #### Time–Space Tradeoff Example (Checking Duplicates)
 
@@ -321,11 +300,25 @@ On platforms like LeetCode, GeeksforGeeks, and CodeStudio, your code runs on the
 
 Most online judge servers execute roughly **`10^8` (100 million) basic operations per second**:
 
-```text
-  1 second  ≈   1 × 10^8 operations
-  2 seconds ≈   2 × 10^8 operations   (NOT 10^16!)
-  5 seconds ≈   5 × 10^8 operations   (NOT 10^40!)
-```
+> [!WARNING]
+> **Linear Scaling with Seconds (Common Trap):**
+> ```text
+>   1 second  ≈   1 × 10^8 operations
+>   2 seconds ≈   2 × 10^8 operations   (NOT (10^8)^2 = 10^16!)
+>   5 seconds ≈   5 × 10^8 operations   (NOT (10^8)^5 = 10^40!)
+> ```
+
+> [!TIP]
+> **Constraints → Target Complexity Cheat Sheet (`1s` Time Limit):**
+> | Max `N` | Acceptable Worst-Case | Typical Technique |
+> | --- | --- | --- |
+> | `N <= 10` | `O(N!)` | Permutations / backtracking |
+> | `N <= 20–25` | `O(2^N)` | Subsets / bitmask DP |
+> | `N <= 400` | `O(N^3)` | Floyd-Warshall / 3 nested loops |
+> | `N <= 5,000` | `O(N^2)` | Nested loops / 2D DP |
+> | `N <= 10^6` | `O(N log N)` | Sorting / heaps / divide & conquer |
+> | `N <= 10^8` | `O(N)` | Single pass / two pointers / hashing |
+> | `N <= 10^18` | `O(log N)` or `O(1)` | Binary search / math formula |
 
 When a problem states **`Time Limit = 1s`**, your worst-case complexity (after plugging in the maximum constraint for `N`) should stay roughly within **`O(10^8)`** operations to avoid Time Limit Exceeded (TLE).
 
