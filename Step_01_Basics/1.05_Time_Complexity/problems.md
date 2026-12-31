@@ -2,12 +2,12 @@
 
 > **Striver's Reference:** Step 1 → Time Complexity (1 topic)
 
-## 📊 Progress: 0 / 1
+## 📊 Progress: 1 / 1 ✅
 
 | # | Topic / Article | Difficulty | Platform | Link | Notes | Status |
 |:---:|---------|:----------:|:--------:|------|----------|:------:|
-| 01 | Theory with Examples | 🔵 Core | takeUforward | [Sheet](https://takeuforward.org/strivers-a2z-dsa-course/strivers-a2z-dsa-course-sheet-2/) | [Notes](./notes.md) | 📖 |
+| 01 | Theory with Examples | 🔵 Core | takeUforward | [Article](https://takeuforward.org/blogs/data-structure-and-algorithm/dsa-learning-resources/time-and-space-complexity-explained-with-examples?source=strivers-a2z-dsa-sheet) · [Video](https://youtu.be/FPu9Uld7W-E) | [Deep Dive](./01_time_and_space_complexity.md) | ✅ |
 
 ---
 
-> 📝 **Notes:** See [notes.md](./notes.md) for Time & Space Complexity analysis rules.
+> 📝 **Notes:** See [notes.md](./notes.md) for the quick-navigation hub and [01_time_and_space_complexity.md](./01_time_and_space_complexity.md) for full details.
