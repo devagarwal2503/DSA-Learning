@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" role="img" aria-label="Time complexity asymptotic growth curves comparing O of 1 through O of N factorial alongside maximum safe N for a 1-second online judge time limit">
+  <defs>
+    <style>
+      .card { fill: #0d1117; stroke: #30363d; stroke-width: 1.5; }
+      .panel { fill: #161b22; stroke: #30363d; stroke-width: 1; }
+      .title { fill: #e6edf3; font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 16px; font-weight: 700; }
+      .subtitle { fill: #8b949e; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }
+      .axis { stroke: #484f58; stroke-width: 1.5; }
+      .grid { stroke: #21262d; stroke-width: 1; stroke-dasharray: 3 3; }
+      .axis-lbl { fill: #8b949e; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; font-weight: 600; }
+      .curve-lbl { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 700; }
+      .panel-title { fill: #e6edf3; font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; }
+      .tbl-hdr { fill: #8b949e; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 700; }
+      .tbl-row { fill: #c9d1d9; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; }
+      .warn { fill: #ffa198; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; font-weight: 700; }
+      .muted { fill: #8b949e; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.8px; }
+      .divider { stroke: #30363d; stroke-width: 1; }
+
+      .curve { fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 520; stroke-dashoffset: 0; }
+      @keyframes drawCurve {
+        0% { stroke-dashoffset: 520; opacity: 0.4; }
+        35%, 90% { stroke-dashoffset: 0; opacity: 1; }
+        100% { stroke-dashoffset: 520; opacity: 0.35; }
+      }
+      .anim-c { animation: drawCurve 6.5s infinite ease-in-out; }
+      @media (prefers-reduced-motion: reduce) {
+        .anim-c { animation: none; stroke-dashoffset: 0; }
+      }
+    </style>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect class="card" x="1" y="1" width="798" height="318" rx="12" />
+
+  <!-- Header -->
+  <text class="title" x="26" y="30">Time Complexity Growth Curves &amp; Online Judge Limits</text>
+  <text class="subtitle" x="26" y="49">Asymptotic growth SHAPES as N increases  |  1 second ≈ 10^8 basic operations</text>
+  <line class="divider" x1="24" y1="61" x2="776" y2="61" />
+
+  <!-- Left Panel: Growth Curves -->
+  <text class="axis-lbl" x="62" y="80">Operations</text>
+  <!-- Grid -->
+  <line class="grid" x1="62" y1="90" x2="430" y2="90" />
+  <line class="grid" x1="62" y1="134" x2="430" y2="134" />
+  <line class="grid" x1="62" y1="178" x2="430" y2="178" />
+  <line class="grid" x1="62" y1="222" x2="430" y2="222" />
+  <line class="grid" x1="154" y1="90" x2="154" y2="268" />
+  <line class="grid" x1="246" y1="90" x2="246" y2="268" />
+  <line class="grid" x1="338" y1="90" x2="338" y2="268" />
+
+  <!-- Axes -->
+  <line class="axis" x1="62" y1="88" x2="62" y2="268" />
+  <line class="axis" x1="62" y1="268" x2="432" y2="268" />
+  <text class="axis-lbl" x="348" y="284">Input Size N →</text>
+
+  <!-- Curves -->
+  <path class="curve anim-c" stroke="#3fb950" d="M62,256 L424,256" />
+  <path class="curve anim-c" stroke="#79c0ff" d="M62,268 Q128,220 220,210 T424,198" />
+  <path class="curve anim-c" stroke="#58a6ff" d="M62,268 L424,158" />
+  <path class="curve anim-c" stroke="#e3b341" d="M62,268 Q228,224 410,96" />
+  <path class="curve anim-c" stroke="#f78166" d="M62,268 Q186,256 266,90" />
+  <path class="curve anim-c" stroke="#d2a8ff" d="M62,268 Q144,264 176,90" />
+  <path class="curve anim-c" stroke="#ff7b72" d="M62,268 Q108,266 124,90" />
+
+  <!-- Curve Labels (spaced cleanly, zero overlap) -->
+  <text class="curve-lbl" fill="#ff7b72" x="128" y="102">O(N!)</text>
+  <text class="curve-lbl" fill="#d2a8ff" x="182" y="102">O(2^N)</text>
+  <text class="curve-lbl" fill="#f78166" x="272" y="102">O(N^2)</text>
+  <text class="curve-lbl" fill="#e3b341" x="350" y="122">O(N log N)</text>
+  <text class="curve-lbl" fill="#58a6ff" x="392" y="152">O(N)</text>
+  <text class="curve-lbl" fill="#79c0ff" x="366" y="192">O(log N)</text>
+  <text class="curve-lbl" fill="#3fb950" x="392" y="249">O(1)</text>
+
+  <text class="muted" x="62" y="300">Conceptual shapes (vertical scale differs per class; compare curves, not raw height)</text>
+
+  <!-- Vertical Divider -->
+  <line class="divider" x1="448" y1="74" x2="448" y2="300" />
+
+  <!-- Right Panel: Max Safe N Table -->
+  <rect class="panel" x="466" y="76" width="310" height="222" rx="8" />
+  <text class="panel-title" x="482" y="96">1s Time Limit → Max Safe N (≈ 10^8 ops)</text>
+  <text class="tbl-hdr" x="482" y="116">Max N</text>
+  <text class="tbl-hdr" x="572" y="116">Target</text>
+  <text class="tbl-hdr" x="664" y="116">Rough Ops</text>
+  <line class="divider" x1="482" y1="122" x2="760" y2="122" />
+
+  <text class="tbl-row" x="482" y="139">N &lt;= 10</text>
+  <text class="curve-lbl" fill="#ff7b72" x="572" y="139">O(N!)</text>
+  <text class="muted" x="664" y="139">3.6 × 10^6</text>
+
+  <text class="tbl-row" x="482" y="156">N &lt;= 20–25</text>
+  <text class="curve-lbl" fill="#d2a8ff" x="572" y="156">O(2^N)</text>
+  <text class="muted" x="664" y="156">3.3 × 10^7</text>
+
+  <text class="tbl-row" x="482" y="173">N &lt;= 400</text>
+  <text class="curve-lbl" fill="#f78166" x="572" y="173">O(N^3)</text>
+  <text class="muted" x="664" y="173">6.4 × 10^7</text>
+
+  <text class="tbl-row" x="482" y="190">N &lt;= 5,000</text>
+  <text class="curve-lbl" fill="#f78166" x="572" y="190">O(N^2)</text>
+  <text class="muted" x="664" y="190">2.5 × 10^7</text>
+
+  <text class="tbl-row" x="482" y="207">N &lt;= 10^6</text>
+  <text class="curve-lbl" fill="#e3b341" x="572" y="207">O(N log N)</text>
+  <text class="muted" x="664" y="207">2.0 × 10^7</text>
+
+  <text class="tbl-row" x="482" y="224">N &lt;= 10^8</text>
+  <text class="curve-lbl" fill="#58a6ff" x="572" y="224">O(N)</text>
+  <text class="muted" x="664" y="224">single pass</text>
+
+  <text class="tbl-row" x="482" y="241">N &lt;= 10^18</text>
+  <text class="curve-lbl" fill="#3fb950" x="572" y="241">O(log N)/O(1)</text>
+  <text class="muted" x="664" y="241">≤ 60 steps</text>
+
+  <line class="divider" x1="482" y1="252" x2="760" y2="252" />
+  <text class="warn" x="482" y="270">2s ≈ 2 × 10^8 ops   (NOT (10^8)^2 = 10^16!)</text>
+  <text class="muted" x="482" y="286">5s ≈ 5 × 10^8 ops   (scales linearly with seconds)</text>
+</svg>
