@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" role="img" aria-label="C++ STL Container Picker decision map comparing sequence, adaptor, associative, and unordered containers with lookup and insert complexities">
+  <defs>
+    <style>
+      .card { fill: #0d1117; stroke: #30363d; stroke-width: 1.5; }
+      .col { fill: #161b22; stroke: #30363d; stroke-width: 1; }
+      .title { fill: #e6edf3; font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 16px; font-weight: 700; }
+      .subtitle { fill: #8b949e; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }
+      .col-hdr { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 11.5px; font-weight: 700; }
+      .item-box { fill: #0d1117; stroke: #30363d; stroke-width: 1; }
+      .name { fill: #e6edf3; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; }
+      .desc { fill: #8b949e; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; }
+      .badge-g { fill: #132f20; stroke: #3fb950; stroke-width: 0.9; }
+      .badge-b { fill: #132a46; stroke: #58a6ff; stroke-width: 0.9; }
+      .badge-p { fill: #2d1f47; stroke: #d2a8ff; stroke-width: 0.9; }
+      .badge-y { fill: #33270d; stroke: #e3b341; stroke-width: 0.9; }
+      .bg-txt { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9px; font-weight: 700; text-anchor: middle; }
+      .divider { stroke: #30363d; stroke-width: 1; }
+      .muted { fill: #8b949e; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; }
+    </style>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect class="card" x="1" y="1" width="798" height="318" rx="12" />
+
+  <!-- Header -->
+  <text class="title" x="26" y="30">C++ STL Container Quick-Picker</text>
+  <text class="subtitle" x="26" y="49">Choose by: ordering  ·  duplicates  ·  access pattern  ·  worst-case guarantee</text>
+  <line class="divider" x1="24" y1="61" x2="776" y2="61" />
+
+  <!-- Column 1: Sequence -->
+  <rect class="col" x="24" y="74" width="178" height="206" rx="8" />
+  <text class="col-hdr" fill="#79c0ff" x="38" y="95">SEQUENCE (LINEAR)</text>
+
+  <rect class="item-box" x="34" y="106" width="158" height="36" rx="5" />
+  <text class="name" x="42" y="121">vector&lt;T&gt;</text>
+  <rect class="badge-g" x="128" y="110" width="56" height="14" rx="3" />
+  <text class="bg-txt" fill="#7ee787" x="156" y="120">O(1)* push</text>
+  <text class="desc" x="42" y="135">contiguous · arr[i]</text>
+
+  <rect class="item-box" x="34" y="148" width="158" height="36" rx="5" />
+  <text class="name" x="42" y="163">deque&lt;T&gt;</text>
+  <rect class="badge-g" x="128" y="152" width="56" height="14" rx="3" />
+  <text class="bg-txt" fill="#7ee787" x="156" y="162">O(1) ends</text>
+  <text class="desc" x="42" y="177">push/pop front &amp; back</text>
+
+  <rect class="item-box" x="34" y="190" width="158" height="36" rx="5" />
+  <text class="name" x="42" y="205">list&lt;T&gt;</text>
+  <rect class="badge-g" x="128" y="194" width="56" height="14" rx="3" />
+  <text class="bg-txt" fill="#7ee787" x="156" y="204">O(1) node</text>
+  <text class="desc" x="42" y="219">doubly linked · no [i]</text>
+
+  <rect class="item-box" x="34" y="232" width="158" height="36" rx="5" />
+  <text class="name" x="42" y="247">string</text>
+  <rect class="badge-g" x="128" y="236" width="56" height="14" rx="3" />
+  <text class="bg-txt" fill="#7ee787" x="156" y="246">O(1)* push</text>
+  <text class="desc" x="42" y="261">char sequence · s[i]</text>
+
+  <!-- Column 2: Adaptors -->
+  <rect class="col" x="214" y="74" width="178" height="206" rx="8" />
+  <text class="col-hdr" fill="#d2a8ff" x="228" y="95">CONTAINER ADAPTORS</text>
+
+  <rect class="item-box" x="224" y="106" width="158" height="40" rx="5" />
+  <text class="name" x="232" y="121">stack&lt;T&gt;</text>
+  <rect class="badge-p" x="320" y="110" width="54" height="14" rx="3" />
+  <text class="bg-txt" fill="#e2c5ff" x="347" y="120">O(1) LIFO</text>
+  <text class="desc" x="232" y="137">push · top · pop (void)</text>
+
+  <rect class="item-box" x="224" y="154" width="158" height="40" rx="5" />
+  <text class="name" x="232" y="169">queue&lt;T&gt;</text>
+  <rect class="badge-p" x="320" y="158" width="54" height="14" rx="3" />
+  <text class="bg-txt" fill="#e2c5ff" x="347" y="168">O(1) FIFO</text>
+  <text class="desc" x="232" y="185">push · front/back · pop</text>
+
+  <rect class="item-box" x="224" y="202" width="158" height="66" rx="5" />
+  <text class="name" x="232" y="218">priority_queue&lt;T&gt;</text>
+  <rect class="badge-b" x="232" y="224" width="142" height="14" rx="3" />
+  <text class="bg-txt" fill="#79c0ff" x="303" y="234">O(log N)* push / pop</text>
+  <text class="desc" x="232" y="250">default: max-heap</text>
+  <text class="desc" x="232" y="262">greater&lt;T&gt;: min-heap</text>
+
+  <!-- Column 3: Ordered (Tree) -->
+  <rect class="col" x="404" y="74" width="182" height="206" rx="8" />
+  <text class="col-hdr" fill="#7ee787" x="418" y="95">ORDERED (BST TREE)</text>
+
+  <rect class="item-box" x="414" y="106" width="162" height="36" rx="5" />
+  <text class="name" x="422" y="121">set&lt;T&gt;</text>
+  <rect class="badge-b" x="514" y="110" width="54" height="14" rx="3" />
+  <text class="bg-txt" fill="#79c0ff" x="541" y="120">O(log N)</text>
+  <text class="desc" x="422" y="135">unique · sorted · bounds</text>
+
+  <rect class="item-box" x="414" y="148" width="162" height="36" rx="5" />
+  <text class="name" x="422" y="163">multiset&lt;T&gt;</text>
+  <rect class="badge-b" x="514" y="152" width="54" height="14" rx="3" />
+  <text class="bg-txt" fill="#79c0ff" x="541" y="162">O(log N)</text>
+  <text class="desc" x="422" y="177">dups ok · erase(it) = 1</text>
+
+  <rect class="item-box" x="414" y="190" width="162" height="36" rx="5" />
+  <text class="name" x="422" y="205">map&lt;K,V&gt;</text>
+  <rect class="badge-b" x="518" y="194" width="52" height="14" rx="3" />
+  <text class="bg-txt" fill="#79c0ff" x="544" y="204">O(log N)</text>
+  <text class="desc" x="422" y="219">unique keys · sorted K</text>
+
+  <rect class="item-box" x="414" y="232" width="162" height="36" rx="5" />
+  <text class="name" x="422" y="247">multimap&lt;K,V&gt;</text>
+  <rect class="badge-b" x="518" y="236" width="52" height="14" rx="3" />
+  <text class="bg-txt" fill="#79c0ff" x="544" y="246">O(log N)</text>
+  <text class="desc" x="422" y="261">dup keys · equal_range</text>
+
+  <!-- Column 4: Unordered (Hash) -->
+  <rect class="col" x="598" y="74" width="178" height="206" rx="8" />
+  <text class="col-hdr" fill="#f2cc60" x="612" y="95">UNORDERED (HASH)</text>
+
+  <rect class="item-box" x="608" y="106" width="158" height="66" rx="5" />
+  <text class="name" x="616" y="124">unordered_set&lt;T&gt;</text>
+  <rect class="badge-y" x="616" y="131" width="142" height="15" rx="3" />
+  <text class="bg-txt" fill="#f2cc60" x="687" y="142">avg O(1) · worst O(N)</text>
+  <text class="desc" x="616" y="160">unique · no lower/upper</text>
+
+  <rect class="item-box" x="608" y="182" width="158" height="66" rx="5" />
+  <text class="name" x="616" y="200">unordered_map&lt;K,V&gt;</text>
+  <rect class="badge-y" x="616" y="207" width="142" height="15" rx="3" />
+  <text class="bg-txt" fill="#f2cc60" x="687" y="218">avg O(1) · worst O(N)</text>
+  <text class="desc" x="616" y="236">freq counting · no bounds</text>
+
+  <text class="muted" x="612" y="264">⚠ No custom hash for pair</text>
+
+  <!-- Footer -->
+  <text class="muted" x="26" y="300">* Amortized O(1) (geometric doubling).   Use ordered set/map when worst-case O(log N) or bounds are needed.</text>
+</svg>
